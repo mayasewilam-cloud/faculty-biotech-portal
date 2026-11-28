@@ -40,6 +40,8 @@ interface TasksTableViewProps {
   currentUser: User | null;
   statusFilter?: string;
   onStatusFilterChange?: (status: string) => void;
+  committeeFilter?: number | null;
+  onCommitteeFilterChange?: (committeeId: number | null) => void;
   onSelectTask: (task: Task) => void;
   onUpdateTask: (task: Task) => void;
   onRequestDeanMeeting?: (task: Task) => void;
@@ -70,6 +72,8 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
   currentUser,
   statusFilter = 'all',
   onStatusFilterChange,
+  committeeFilter = null,
+  onCommitteeFilterChange,
   onSelectTask,
   onUpdateTask,
   onRequestDeanMeeting,
@@ -325,6 +329,9 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
 
       // Category Filter (Fall 2026 Categories)
       if (selectedCategory !== 'all' && t.category !== selectedCategory) return false;
+
+      // Committee Filter
+      if (committeeFilter && t.committee_id !== committeeFilter) return false;
 
       // Status Filter
       if (selectedStatus === 'done' && t.status !== 'done') return false;
@@ -677,6 +684,20 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
           gap: '12px',
         }}
       >
+        {committeeFilter && (
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 12px', borderRadius: '8px', background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.3)', fontSize: '0.8rem', fontWeight: 700, color: 'var(--accent-blue)' }}>
+            <span>🏛️ Showing tasks for Committee #{committeeFilter}</span>
+            {onCommitteeFilterChange && (
+              <button
+                type="button"
+                onClick={() => onCommitteeFilterChange(null)}
+                style={{ background: 'none', border: 'none', color: 'var(--accent-blue)', cursor: 'pointer', fontWeight: 800, fontSize: '0.78rem' }}
+              >
+                ✕ Clear filter
+              </button>
+            )}
+          </div>
+        )}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
           <div style={{ position: 'relative', flex: '1 1 260px' }}>
             <Search size={15} style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', color: 'var(--text-secondary)' }} />

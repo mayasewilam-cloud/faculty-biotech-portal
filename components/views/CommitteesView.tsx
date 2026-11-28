@@ -309,7 +309,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
           )}
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(440px, 1fr))', gap: '22px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: '22px' }}>
           {filteredCommittees.map((comm) => (
             <div
               key={comm.id}
@@ -351,6 +351,19 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                     }}>
                       {(comm.category || 'standing').toUpperCase()}
                     </span>
+                    {isUserInCommittee(comm) && (
+                      <span style={{
+                        background: 'rgba(16, 185, 129, 0.14)',
+                        color: '#10b981',
+                        fontSize: '0.75rem',
+                        fontWeight: 800,
+                        padding: '3px 10px',
+                        borderRadius: '999px',
+                        border: '1px solid rgba(16, 185, 129, 0.35)',
+                      }}>
+                        ✓ Your Committee
+                      </span>
+                    )}
                   </div>
 
                   {/* Actions for Dean: Edit & Delete */}
@@ -609,7 +622,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                 <button
                   type="button"
                   className="btn btn-secondary"
-                  onClick={() => onViewCommitteeMeetings(comm.name.split(' ')[0])}
+                  onClick={() => onViewCommitteeMeetings(comm.name)}
                   style={{ flex: 1, fontSize: '0.875rem', padding: '10px 14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontWeight: 700 }}
                 >
                   <FileText size={16} />

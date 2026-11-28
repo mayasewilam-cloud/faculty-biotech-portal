@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Meeting, User, DeanAvailabilitySlot } from '@/types';
 import {
   Calendar,
@@ -34,6 +34,7 @@ interface MeetingsViewProps {
   onApproveMeetingSlot?: (meetingId: number, optionId: string, notes?: string) => Promise<void>;
   onDeclineMeeting?: (meetingId: number, notes?: string) => Promise<void>;
   deanSlots?: DeanAvailabilitySlot[];
+  initialSearchQuery?: string;
 }
 
 export const MeetingsView: React.FC<MeetingsViewProps> = ({
@@ -50,10 +51,19 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
   onApproveMeetingSlot,
   onDeclineMeeting,
   deanSlots = [],
+  initialSearchQuery = '',
 }) => {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
   const [meetingSection, setMeetingSection] = useState<'upcoming' | 'past' | 'records'>('records');
   const [typeFilter, setTypeFilter] = useState<'all' | 'committee' | 'faculty_board' | 'departmental' | 'presidential_delegation'>('all');
+
+  useEffect(() => {
+    if (initialSearchQuery) {
+      setSearchQuery(initialSearchQuery);
+      setMeetingSection('records');
+      setTypeFilter('all');
+    }
+  }, [initialSearchQuery]);
 
   const isDeanOrAdmin =
     currentUser?.role === 'admin' ||
@@ -86,12 +96,24 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
   const todayStart = new Date();
   todayStart.setHours(0, 0, 0, 0);
 
+  const isDocumentedRecord = (m: Meeting) => {
+    if (m.status === 'pending_dean_approval' || m.status === 'rejected') return false;
+    return (
+      m.status === 'completed' ||
+      m.status === 'action_items_pending' ||
+      m.status === 'approved' ||
+      Boolean(m.minutes_body && m.minutes_body.trim().length > 0) ||
+      Boolean(m.decisions && m.decisions.length > 0)
+    );
+  };
+
   const upcomingCount = meetings.filter(m => m.date && new Date(m.date) >= todayStart).length;
   const pastCount = meetings.filter(m => m.date && new Date(m.date) < todayStart).length;
-  const recordsCount = meetings.length;
+  const recordsCount = meetings.filter(isDocumentedRecord).length;
 
   // Filtered meetings
   const filteredMeetings = meetings.filter(m => {
+    if (meetingSection === 'records' && !isDocumentedRecord(m)) return false;
     if (meetingSection === 'upcoming' && m.date && new Date(m.date) < todayStart) return false;
     if (meetingSection === 'past' && m.date && new Date(m.date) >= todayStart) return false;
     if (typeFilter !== 'all' && m.type !== typeFilter) return false;

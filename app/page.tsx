@@ -188,6 +188,8 @@ export default function DashboardPage() {
 
   // Filters for Tasks (Applicable across all portals)
   const [statusFilter, setStatusFilter] = useState('all');
+  const [taskCommitteeFilter, setTaskCommitteeFilter] = useState<number | null>(null);
+  const [meetingInitialSearch, setMeetingInitialSearch] = useState('');
   const [deptFilter, setDeptFilter] = useState('all');
   const [hatFilter, setHatFilter] = useState('all');
   const [pillarFilter, setPillarFilter] = useState('all');
@@ -2395,6 +2397,8 @@ export default function DashboardPage() {
             currentUser={currentUser}
             statusFilter={statusFilter}
             onStatusFilterChange={setStatusFilter}
+            committeeFilter={taskCommitteeFilter}
+            onCommitteeFilterChange={setTaskCommitteeFilter}
             onSelectTask={(task) => setSelectedTask(task)}
             onUpdateTask={(task) => {
               setSelectedTask(task);
@@ -2463,9 +2467,11 @@ export default function DashboardPage() {
                   setIsNewTaskOpen(true);
                 }}
                 onViewCommitteeTasks={(committeeId) => {
+                  setTaskCommitteeFilter(committeeId);
                   setActiveTab('tasks');
                 }}
                 onViewCommitteeMeetings={(committeeName) => {
+                  setMeetingInitialSearch(committeeName);
                   setActiveTab('meetings');
                 }}
                 onScheduleCommitteeMeeting={(committee) => {
@@ -2623,6 +2629,7 @@ export default function DashboardPage() {
                 onApproveMeetingSlot={handleApproveMeetingSlot}
                 onDeclineMeeting={handleDeclineMeeting}
                 deanSlots={deanSlots}
+                initialSearchQuery={meetingInitialSearch}
               />
           </div>
         )}

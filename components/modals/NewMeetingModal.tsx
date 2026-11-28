@@ -42,8 +42,28 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
   meetings = [],
   tasks = [],
 }) => {
+  const isDeanOrAdmin =
+    currentUser?.role === 'admin' ||
+    currentUser?.role === 'dean' ||
+    currentUser?.role === 'vice_dean' ||
+    [99, 6496, 6591].includes(currentUser?.id || 0);
+
+  const allowedCommittees = isDeanOrAdmin
+    ? committees
+    : committees.filter(
+        (c) =>
+          currentUser &&
+          (c.chair_id === currentUser.id ||
+            c.rapporteur_id === currentUser.id ||
+            (c.members || []).some((m) => m.user_id === currentUser.id))
+      );
+
+  const canCreateCommitteeMeeting = isDeanOrAdmin || allowedCommittees.length > 0;
+
   const [title, setTitle] = useState('');
-  const [type, setType] = useState<'pre_presidential' | 'post_presidential' | 'presidential_delegation' | 'faculty_board' | 'committee' | 'departmental' | 'external'>('committee');
+  const [type, setType] = useState<'pre_presidential' | 'post_presidential' | 'presidential_delegation' | 'faculty_board' | 'committee' | 'departmental' | 'external'>(
+    canCreateCommitteeMeeting ? 'committee' : 'departmental'
+  );
   const [hatId, setHatId] = useState<string>('');
   const [committeeId, setCommitteeId] = useState<string>('');
   const [date, setDate] = useState(() => new Date().toISOString().split('T')[0]);
@@ -417,7 +437,9 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
                   }
                 }}
               >
-                <option value="committee">🏛️ Committee Meeting</option>
+                {canCreateCommitteeMeeting && (
+                  <option value="committee">🏛️ Committee Meeting</option>
+                )}
                 <option value="faculty_board">🎓 Faculty Board & Executive Council</option>
                 <option value="departmental">👥 Departmental / Team Meeting</option>
                 <option value="presidential_delegation">🤝 Presidential / External Delegation</option>
@@ -429,11 +451,12 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
               <select
                 className="form-select"
                 value={committeeId}
+                disabled={!canCreateCommitteeMeeting}
                 onChange={(e) => {
                   const val = e.target.value;
                   setCommitteeId(val);
                   if (val) {
-                    const c = committees.find((x) => x.id === Number(val));
+                    const c = allowedCommittees.find((x) => x.id === Number(val));
                     if (c) {
                       setType('committee');
                       setChair(`${c.chair_title ? c.chair_title + ' ' : ''}${c.chair_name}`.trim());
@@ -446,7 +469,7 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
                 }}
               >
                 <option value="">None (General Faculty / Independent Meeting)</option>
-                {committees.map(c => (
+                {allowedCommittees.map(c => (
                   <option key={c.id} value={c.id}>
                     {c.icon || '🏛️'} {c.name} ({c.code})
                   </option>

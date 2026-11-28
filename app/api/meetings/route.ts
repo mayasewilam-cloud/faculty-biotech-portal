@@ -2,6 +2,7 @@
 import { NextResponse } from 'next/server';
 import {
   getAllMeetings,
+  getAllCommittees,
   getMeetingById,
   createMeeting,
   updateMeeting,
@@ -49,6 +50,7 @@ export async function POST(req: Request) {
     const {
       title,
       type = 'departmental',
+      committee_id = null,
       hat_id = null,
       hat_name = null,
       date = new Date().toISOString(),
@@ -71,6 +73,35 @@ export async function POST(req: Request) {
 
     if (!title || typeof title !== 'string' || !title.trim()) {
       return NextResponse.json({ error: 'Meeting title is required' }, { status: 400 });
+    }
+
+    const isDeanOrAdmin =
+      user.role === 'admin' ||
+      user.role === 'dean' ||
+      user.role === 'vice_dean' ||
+      [99, 6496, 6591].includes(user.id);
+
+    if (!isDeanOrAdmin && (type === 'committee' || committee_id)) {
+      const committees = await getAllCommittees();
+      const isUserInComm = (c: any) =>
+        c.chair_id === user.id ||
+        c.rapporteur_id === user.id ||
+        (c.members || []).some((m: any) => m.user_id === user.id);
+
+      if (committee_id) {
+        const target = committees.find((c) => c.id === Number(committee_id));
+        if (!target || !isUserInComm(target)) {
+          return NextResponse.json(
+            { error: 'Only appointed members of this committee can schedule or record committee sessions.' },
+            { status: 403 }
+          );
+        }
+      } else if (!committees.some(isUserInComm)) {
+        return NextResponse.json(
+          { error: 'Only committee members can schedule or record committee sessions.' },
+          { status: 403 }
+        );
+      }
     }
 
     if (is_dean_request && (!Array.isArray(time_options) || time_options.length < 3)) {
