@@ -1751,3 +1751,22 @@ table.custom-table tr:last-child td, table.table tr:last-child td {
     font-size: 0.74rem !important;
   }
 }
+
+@media (max-width: 768px) {
+  .tasks-hero-banner {
+    padding: 16px 14px !important;
+    gap: 14px !important;
+    justify-content: center !important;
+    text-align: center !important;
+  }
+
+  .tasks-hero-banner > div {
+    width: 100%;
+    justify-content: center !important;
+  }
+
+  .tasks-hero-actions {
+    width: 100%;
+    justify-content: center !important;
+  }
+}

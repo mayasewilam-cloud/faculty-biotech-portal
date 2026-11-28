@@ -502,6 +502,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
     <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
       {/* ── 1. INSTITUTIONAL HEADER BANNER ── */}
       <div
+        className="tasks-hero-banner"
         style={{
           background: 'linear-gradient(135deg, #072618 0%, #154734 50%, #0c3322 100%)',
           color: '#ffffff',
@@ -612,7 +613,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
         </div>
 
         {/* Right: Actions */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', zIndex: 1 }}>
+        <div className="tasks-hero-actions" style={{ display: 'flex', alignItems: 'center', gap: '8px', zIndex: 1, flexWrap: 'wrap' }}>
           <button
             onClick={handleSyncSheet}
             disabled={localSyncing}
@@ -914,7 +915,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
 
       {/* ── 3. MODERN COLOR-CODED TASKS TABLE (GENEROUS SPACING & GOOD TYPOGRAPHY) ── */}
       <div
-        className="glass-card"
+        className="glass-card tasks-hero-banner"
         style={{
           padding: 0,
           borderRadius: '16px',
