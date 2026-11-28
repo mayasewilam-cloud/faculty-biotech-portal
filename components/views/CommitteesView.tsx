@@ -438,7 +438,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                 )}
 
                 {/* Leadership: Chair & Rapporteur */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '16px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '10px', marginBottom: '16px' }}>
                   <div style={{ padding: '10px 12px', background: 'var(--status-progress-bg)', borderRadius: '8px', border: '1px solid var(--status-progress-border)' }}>
                     <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'var(--status-progress)', fontWeight: 800 }}>Committee Chair</div>
                     <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '2px' }}>{comm.chair_name}</div>

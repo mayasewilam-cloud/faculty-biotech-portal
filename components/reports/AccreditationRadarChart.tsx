@@ -350,7 +350,7 @@ export const AccreditationRadarChart: React.FC<AccreditationRadarChartProps> = (
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'minmax(320px, 460px) 1fr',
+          gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
           gap: '24px',
           alignItems: 'start',
         }}

@@ -368,11 +368,6 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
                         <span style={{ fontSize: '0.8rem', background: 'rgba(139, 92, 246, 0.15)', color: 'var(--status-revision)', padding: '3px 10px', borderRadius: '6px', fontWeight: 800, border: '1px solid rgba(139, 92, 246, 0.3)' }}>
                           Requested by {m.created_by_name}
                         </span>
-                        {m.hat_name && (
-                          <span style={{ fontSize: '0.8rem', background: 'rgba(59, 130, 246, 0.15)', color: 'var(--status-progress)', padding: '3px 10px', borderRadius: '6px', fontWeight: 700, border: '1px solid rgba(59, 130, 246, 0.3)' }}>
-                            {m.hat_name}
-                          </span>
-                        )}
                       </div>
                       <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', margin: '6px 0 0 0', lineHeight: 1.5 }}>
                         {m.objective}
