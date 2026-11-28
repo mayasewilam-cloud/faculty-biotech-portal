@@ -378,6 +378,46 @@ export async function PUT(req: Request) {
     }
 
     // Update meeting details
+    const existing = await getMeetingById(Number(meeting_id));
+    if (!existing) {
+      return NextResponse.json({ error: 'Meeting not found' }, { status: 404 });
+    }
+
+    const isDeanOrAdmin =
+      user.role === 'admin' ||
+      user.role === 'dean' ||
+      user.role === 'vice_dean' ||
+      [99, 6496, 6591].includes(user.id);
+
+    if (!isDeanOrAdmin && existing.created_by_id !== user.id) {
+      let isCommitteeAuthorized = false;
+      if (existing.type === 'committee' || (existing as any).committee_id) {
+        const committees = await getAllCommittees();
+        const isUserInComm = (c: any) =>
+          c.chair_id === user.id ||
+          c.rapporteur_id === user.id ||
+          (c.members || []).some((m: any) => m.user_id === user.id);
+
+        const targetCommId = (existing as any).committee_id;
+        if (targetCommId) {
+          const target = committees.find((c) => c.id === Number(targetCommId));
+          isCommitteeAuthorized = Boolean(target && isUserInComm(target));
+        } else {
+          const matchedByTitle = committees.find((c) => existing.title?.startsWith(`[${c.name}]`));
+          isCommitteeAuthorized = matchedByTitle
+            ? isUserInComm(matchedByTitle)
+            : committees.some(isUserInComm);
+        }
+      }
+
+      if (!isCommitteeAuthorized) {
+        return NextResponse.json(
+          { error: 'Only the meeting creator, appointed committee members, or Dean/Admin can edit this meeting.' },
+          { status: 403 }
+        );
+      }
+    }
+
     const updated = await updateMeeting(Number(meeting_id), updateData);
     if (!updated) {
       return NextResponse.json({ error: 'Meeting not found' }, { status: 404 });
