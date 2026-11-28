@@ -52,7 +52,8 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
   deanSlots = [],
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const [typeFilter, setTypeFilter] = useState<'all' | 'presidential_delegation' | 'faculty_board' | 'committee' | 'departmental'>('all');
+  const [meetingSection, setMeetingSection] = useState<'upcoming' | 'past' | 'records'>('records');
+  const [typeFilter, setTypeFilter] = useState<'all' | 'committee' | 'faculty_board' | 'departmental' | 'presidential_delegation'>('all');
 
   const isDeanOrAdmin =
     currentUser?.role === 'admin' ||
@@ -82,8 +83,17 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
   const [approvingId, setApprovingId] = useState<number | null>(null);
   const [deanNotesInput, setDeanNotesInput] = useState<{ [id: number]: string }>({});
 
+  const todayStart = new Date();
+  todayStart.setHours(0, 0, 0, 0);
+
+  const upcomingCount = meetings.filter(m => m.date && new Date(m.date) >= todayStart).length;
+  const pastCount = meetings.filter(m => m.date && new Date(m.date) < todayStart).length;
+  const recordsCount = meetings.length;
+
   // Filtered meetings
   const filteredMeetings = meetings.filter(m => {
+    if (meetingSection === 'upcoming' && m.date && new Date(m.date) < todayStart) return false;
+    if (meetingSection === 'past' && m.date && new Date(m.date) >= todayStart) return false;
     if (typeFilter !== 'all' && m.type !== typeFilter) return false;
     if (!searchQuery.trim()) return true;
 
@@ -206,7 +216,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
               </button>
             )}
 
-            {/* 3. Record New Session / MoM */}
+            {/* 3. Record Meeting */}
             <button
               className="btn btn-secondary"
               onClick={onOpenCreateMeeting}
@@ -223,9 +233,37 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
               }}
             >
               <Plus size={18} />
-              <span>Record New Session (MoM)</span>
+              <span>Record Meeting</span>
             </button>
           </div>
+        </div>
+
+        {/* Clear Meeting Section Tabs: Record of Meetings | Past Meetings | Upcoming */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '16px', paddingBottom: '12px', borderBottom: '1px solid var(--border)' }}>
+          <button
+            type="button"
+            className={`btn btn-sm ${meetingSection === 'records' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => setMeetingSection('records')}
+            style={{ fontWeight: 800, padding: '7px 14px', borderRadius: '8px' }}
+          >
+            📚 Record of Meetings ({recordsCount})
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${meetingSection === 'past' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => setMeetingSection('past')}
+            style={{ fontWeight: 800, padding: '7px 14px', borderRadius: '8px' }}
+          >
+            🕒 Past Meetings ({pastCount})
+          </button>
+          <button
+            type="button"
+            className={`btn btn-sm ${meetingSection === 'upcoming' ? 'btn-primary' : 'btn-secondary'}`}
+            onClick={() => setMeetingSection('upcoming')}
+            style={{ fontWeight: 800, padding: '7px 14px', borderRadius: '8px' }}
+          >
+            📅 Upcoming &amp; Active ({upcomingCount})
+          </button>
         </div>
 
         {/* Metrics Cards */}
@@ -450,11 +488,11 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
             </button>
             <button
               type="button"
-              className={`btn btn-sm ${typeFilter === 'presidential_delegation' ? 'btn-primary' : 'btn-secondary'}`}
-              onClick={() => setTypeFilter('presidential_delegation')}
+              className={`btn btn-sm ${typeFilter === 'committee' ? 'btn-primary' : 'btn-secondary'}`}
+              onClick={() => setTypeFilter('committee')}
               style={{ fontSize: '0.785rem', padding: '6px 12px' }}
             >
-              🤝 Presidential ({presidentialCount})
+              🏛️ Committee ({committeeSessionCount})
             </button>
             <button
               type="button"
@@ -462,15 +500,23 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
               onClick={() => setTypeFilter('faculty_board')}
               style={{ fontSize: '0.785rem', padding: '6px 12px' }}
             >
-              🏛️ Faculty Board ({facultyBoardCount})
+              🎓 Faculty Board ({facultyBoardCount})
             </button>
             <button
               type="button"
-              className={`btn btn-sm ${typeFilter === 'committee' ? 'btn-primary' : 'btn-secondary'}`}
-              onClick={() => setTypeFilter('committee')}
+              className={`btn btn-sm ${typeFilter === 'departmental' ? 'btn-primary' : 'btn-secondary'}`}
+              onClick={() => setTypeFilter('departmental')}
               style={{ fontSize: '0.785rem', padding: '6px 12px' }}
             >
-              🏛️ Committees ({committeeSessionCount})
+              👥 Departmental ({meetings.filter(m => m.type === 'departmental').length})
+            </button>
+            <button
+              type="button"
+              className={`btn btn-sm ${typeFilter === 'presidential_delegation' ? 'btn-primary' : 'btn-secondary'}`}
+              onClick={() => setTypeFilter('presidential_delegation')}
+              style={{ fontSize: '0.785rem', padding: '6px 12px' }}
+            >
+              🤝 Presidential ({presidentialCount})
             </button>
           </div>
         </div>

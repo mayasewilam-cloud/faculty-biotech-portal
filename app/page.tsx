@@ -2149,25 +2149,24 @@ export default function DashboardPage() {
               </span>
             </button>
 
-            {/* Committees & Meetings */}
+            {/* Committees */}
             <button
               onClick={() => {
-                setActiveTab('governance');
+                setActiveTab('committees');
                 fetchCommittees();
-                fetchMeetings();
               }}
               style={{
                 padding: '12px 18px',
                 background: 'none',
                 border: 'none',
                 color:
-                  activeTab === 'governance' || activeTab === 'committees' || activeTab === 'meetings'
+                  activeTab === 'committees' || activeTab === 'governance'
                     ? theme === 'dark'
                       ? '#fde047'
                       : '#b45309'
                     : 'var(--text-secondary)',
                 borderBottom:
-                  activeTab === 'governance' || activeTab === 'committees' || activeTab === 'meetings'
+                  activeTab === 'committees' || activeTab === 'governance'
                     ? '2px solid #eab308'
                     : '2px solid transparent',
                 fontWeight: 700,
@@ -2180,7 +2179,7 @@ export default function DashboardPage() {
               }}
             >
               <Award size={17} />
-              <span>Committees & Meetings</span>
+              <span>Committees</span>
               <span
                 className="tag-cat"
                 style={{
@@ -2191,7 +2190,52 @@ export default function DashboardPage() {
                   padding: '1px 7px',
                 }}
               >
-                {committees.length + meetings.length}
+                {committees.length}
+              </span>
+            </button>
+
+            {/* Meetings */}
+            <button
+              onClick={() => {
+                setActiveTab('meetings');
+                fetchMeetings();
+              }}
+              style={{
+                padding: '12px 18px',
+                background: 'none',
+                border: 'none',
+                color:
+                  activeTab === 'meetings'
+                    ? theme === 'dark'
+                      ? '#93c5fd'
+                      : '#1d4ed8'
+                    : 'var(--text-secondary)',
+                borderBottom:
+                  activeTab === 'meetings'
+                    ? '2px solid #3b82f6'
+                    : '2px solid transparent',
+                fontWeight: 700,
+                fontSize: '0.92rem',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              <Building2 size={17} />
+              <span>Meetings</span>
+              <span
+                className="tag-cat"
+                style={{
+                  background: 'rgba(59,130,246,0.15)',
+                  color: '#3b82f6',
+                  border: '1px solid rgba(59,130,246,0.3)',
+                  fontSize: '0.75rem',
+                  padding: '1px 7px',
+                }}
+              >
+                {meetings.length}
               </span>
             </button>
 
@@ -2390,10 +2434,9 @@ export default function DashboardPage() {
           />
         )}
 
-        {/* TAB: COMMITTEES & MEETINGS (merged governance tab) */}
-        {(activeTab === 'governance' || activeTab === 'committees' || activeTab === 'meetings') && (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '40px' }}>
-            {/* ── Section 1: Official Standing Committees ── */}
+        {/* TAB: OFFICIAL STANDING COMMITTEES */}
+        {(activeTab === 'governance' || activeTab === 'committees') && (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px', paddingBottom: '12px', borderBottom: '2px solid rgba(234,179,8,0.3)' }}>
                 <Award size={20} style={{ color: '#eab308' }} />
@@ -2423,7 +2466,7 @@ export default function DashboardPage() {
                   setActiveTab('tasks');
                 }}
                 onViewCommitteeMeetings={(committeeName) => {
-                  // already on same page
+                  setActiveTab('meetings');
                 }}
                 onScheduleCommitteeMeeting={(committee) => {
                   setEditingMeeting({
@@ -2538,8 +2581,12 @@ export default function DashboardPage() {
             {/* ── Divider ── */}
             <div style={{ borderTop: '1px solid var(--border)' }} />
 
-            {/* ── Section 2: Meetings, Delegations & MoM ── */}
-            <div>
+          </div>
+        )}
+
+        {/* TAB: MEETINGS (Record Meetings, Past Meetings, Record of Meetings) */}
+        {activeTab === 'meetings' && (
+          <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px', paddingBottom: '12px', borderBottom: '2px solid rgba(59,130,246,0.3)' }}>
                 <Building2 size={20} style={{ color: '#3b82f6' }} />
                 <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800 }}>Meetings & Presidential Delegations</h3>
@@ -2577,7 +2624,6 @@ export default function DashboardPage() {
                 onDeclineMeeting={handleDeclineMeeting}
                 deanSlots={deanSlots}
               />
-            </div>
           </div>
         )}
 
