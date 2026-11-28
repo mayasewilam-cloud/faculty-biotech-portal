@@ -404,6 +404,24 @@ export async function DELETE(req: Request) {
       return NextResponse.json({ error: 'Meeting ID is required' }, { status: 400 });
     }
 
+    const existing = await getMeetingById(Number(id));
+    if (!existing) {
+      return NextResponse.json({ error: 'Meeting not found' }, { status: 404 });
+    }
+
+    const isDeanOrAdmin =
+      user.role === 'admin' ||
+      user.role === 'dean' ||
+      user.role === 'vice_dean' ||
+      [99, 6496, 6591].includes(user.id);
+
+    if (!isDeanOrAdmin && existing.created_by_id !== user.id) {
+      return NextResponse.json(
+        { error: 'Only the meeting creator or Dean/Admin can delete this meeting record.' },
+        { status: 403 }
+      );
+    }
+
     await deleteMeeting(Number(id));
     return NextResponse.json({ success: true });
   } catch (err: any) {

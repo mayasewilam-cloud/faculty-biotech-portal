@@ -58,8 +58,8 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
   const [typeFilter, setTypeFilter] = useState<'all' | 'committee' | 'faculty_board' | 'departmental' | 'presidential_delegation'>('all');
 
   useEffect(() => {
+    setSearchQuery(initialSearchQuery);
     if (initialSearchQuery) {
-      setSearchQuery(initialSearchQuery);
       setMeetingSection('records');
       setTypeFilter('all');
     }
@@ -561,7 +561,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
           </button>
         </div>
       ) : (
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: '22px' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: '22px' }}>
           {filteredMeetings.map((meeting) => {
             const style = getTypeStyle(meeting.type);
             const totalAi = meeting.action_items?.length || 0;

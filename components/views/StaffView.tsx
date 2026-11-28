@@ -484,7 +484,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
               </div>
 
               {/* Cards Grid for this Department / Rank */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '18px' }}>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))', gap: '18px' }}>
                 {matchedUsers.map(renderMemberCard)}
               </div>
             </div>

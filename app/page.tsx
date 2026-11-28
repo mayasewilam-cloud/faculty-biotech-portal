@@ -2127,6 +2127,7 @@ export default function DashboardPage() {
             <button
               onClick={() => {
                 setStatusFilter('all');
+                setTaskCommitteeFilter(null);
                 setActiveTab('tasks');
               }}
               style={{
@@ -2199,6 +2200,7 @@ export default function DashboardPage() {
             {/* Meetings */}
             <button
               onClick={() => {
+                setMeetingInitialSearch('');
                 setActiveTab('meetings');
                 fetchMeetings();
               }}

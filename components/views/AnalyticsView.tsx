@@ -116,7 +116,7 @@ export const AnalyticsView: React.FC<AnalyticsViewProps> = ({
         </span>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '20px', marginBottom: '28px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 340px), 1fr))', gap: '20px', marginBottom: '28px' }}>
         {analytics.deptStats.map((dept, idx) => {
           const completionPct = dept.total > 0 ? Math.round((dept.done / dept.total) * 100) : 0;
           return (
