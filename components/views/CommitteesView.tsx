@@ -67,6 +67,19 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
     currentUser?.role === 'dean' ||
     currentUser?.role === 'vice_dean';
 
+  const isUserInCommittee = (comm: FacultyCommittee): boolean => {
+    if (!currentUser) return false;
+    return (
+      comm.chair_id === currentUser.id ||
+      comm.rapporteur_id === currentUser.id ||
+      (comm.members || []).some(m => m.user_id === currentUser.id)
+    );
+  };
+
+  const myCommittees = committees.filter(isUserInCommittee);
+  const canInitiateAnyCommitteeSession = isDeanOrAdmin || myCommittees.length > 0;
+  const defaultActionCommittee = isDeanOrAdmin ? committees[0] : myCommittees[0];
+
   const standingCount = committees.filter(c => c.category === 'standing').length;
   const statutoryCount = committees.filter(c => c.category === 'statutory').length;
   const councilCount = committees.filter(c => c.category === 'council').length;
@@ -118,56 +131,60 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            <button
-              className="btn btn-secondary"
-              onClick={() => {
-                if (committees.length > 0 && onScheduleMeetingWithDean) {
-                  onScheduleMeetingWithDean(committees[0]);
-                } else if (committees.length > 0) {
-                  onScheduleCommitteeMeeting(committees[0]);
-                }
-              }}
-              style={{
-                padding: '9px 16px',
-                fontWeight: 700,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '7px',
-                color: 'var(--accent-blue)',
-                borderColor: 'rgba(59, 130, 246, 0.4)',
-                backgroundColor: 'rgba(59, 130, 246, 0.08)',
-                fontSize: '0.85rem'
-              }}
-              title="Schedule an executive meeting with Dean Prof. Dr. Gehan Safwat"
-            >
-              <Calendar size={16} />
-              <span>{isDeanOrAdmin ? "Meet with Committee" : "Meet with Prof. Gehan"}</span>
-            </button>
+            {canInitiateAnyCommitteeSession && defaultActionCommittee && (
+              <>
+                <button
+                  className="btn btn-secondary"
+                  onClick={() => {
+                    if (onScheduleMeetingWithDean) {
+                      onScheduleMeetingWithDean(defaultActionCommittee);
+                    } else {
+                      onScheduleCommitteeMeeting(defaultActionCommittee);
+                    }
+                  }}
+                  style={{
+                    padding: '9px 16px',
+                    fontWeight: 700,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    color: 'var(--accent-blue)',
+                    borderColor: 'rgba(59, 130, 246, 0.4)',
+                    backgroundColor: 'rgba(59, 130, 246, 0.08)',
+                    fontSize: '0.85rem'
+                  }}
+                  title="Schedule an executive meeting with Dean Prof. Dr. Gehan Safwat"
+                >
+                  <Calendar size={16} />
+                  <span>{isDeanOrAdmin ? "Meet with Committee" : "Meet with Prof. Gehan"}</span>
+                </button>
 
-            <button
-              className="btn btn-secondary"
-              onClick={() => {
-                if (committees.length > 0 && onScheduleInformationSession) {
-                  onScheduleInformationSession(committees[0]);
-                } else if (committees.length > 0) {
-                  onScheduleCommitteeMeeting(committees[0]);
-                }
-              }}
-              style={{
-                padding: '9px 16px',
-                fontWeight: 700,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '7px',
-                color: '#10b981',
-                borderColor: 'rgba(16, 185, 129, 0.4)',
-                backgroundColor: 'rgba(16, 185, 129, 0.08)',
-                fontSize: '0.85rem'
-              }}
-              title="Schedule an information or briefing session for faculty and students"
-            >
-              <span>📢 Info Session to People</span>
-            </button>
+                <button
+                  className="btn btn-secondary"
+                  onClick={() => {
+                    if (onScheduleInformationSession) {
+                      onScheduleInformationSession(defaultActionCommittee);
+                    } else {
+                      onScheduleCommitteeMeeting(defaultActionCommittee);
+                    }
+                  }}
+                  style={{
+                    padding: '9px 16px',
+                    fontWeight: 700,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    color: '#10b981',
+                    borderColor: 'rgba(16, 185, 129, 0.4)',
+                    backgroundColor: 'rgba(16, 185, 129, 0.08)',
+                    fontSize: '0.85rem'
+                  }}
+                  title="Schedule an information or briefing session for faculty and students"
+                >
+                  <span>📢 Info Session to People</span>
+                </button>
+              </>
+            )}
 
             {isDeanOrAdmin && (
               <>
@@ -596,60 +613,64 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                   style={{ flex: 1, fontSize: '0.875rem', padding: '10px 14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontWeight: 700 }}
                 >
                   <FileText size={16} />
-                  <span>View Sessions & MoM</span>
+                  <span>View Record of Meetings</span>
                 </button>
 
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => onRecordCommitteeMoM ? onRecordCommitteeMoM(comm) : onScheduleCommitteeMeeting(comm)}
-                  style={{ fontSize: '0.875rem', padding: '10px 14px', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, backgroundColor: 'rgba(37, 99, 235, 0.1)', borderColor: 'rgba(37, 99, 235, 0.3)', color: 'var(--accent-blue)' }}
-                  title="Record & publish official Minutes of Meeting (MoM) for this committee"
-                >
-                  <FileText size={15} />
-                  <span>Record MoM</span>
-                </button>
+                {(isDeanOrAdmin || isUserInCommittee(comm)) && (
+                  <>
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => onRecordCommitteeMoM ? onRecordCommitteeMoM(comm) : onScheduleCommitteeMeeting(comm)}
+                      style={{ fontSize: '0.875rem', padding: '10px 14px', display: 'flex', alignItems: 'center', gap: '6px', fontWeight: 700, backgroundColor: 'rgba(37, 99, 235, 0.1)', borderColor: 'rgba(37, 99, 235, 0.3)', color: 'var(--accent-blue)' }}
+                      title="Record & publish official Minutes of Meeting (MoM) for this committee"
+                    >
+                      <FileText size={15} />
+                      <span>Record MoM</span>
+                    </button>
 
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => onScheduleMeetingWithDean ? onScheduleMeetingWithDean(comm) : onScheduleCommitteeMeeting(comm)}
-                  style={{
-                    fontSize: '0.825rem',
-                    padding: '8px 14px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    fontWeight: 700,
-                    color: 'var(--accent-blue)',
-                    borderColor: 'rgba(59, 130, 246, 0.35)',
-                    backgroundColor: 'rgba(59, 130, 246, 0.08)'
-                  }}
-                  title="Schedule / Request executive meeting with Dean Prof. Dr. Gehan Safwat"
-                >
-                  <Calendar size={15} />
-                  <span>{isDeanOrAdmin ? "Meet with Committee" : "Meet w/ Prof. Gehan"}</span>
-                </button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => onScheduleMeetingWithDean ? onScheduleMeetingWithDean(comm) : onScheduleCommitteeMeeting(comm)}
+                      style={{
+                        fontSize: '0.825rem',
+                        padding: '8px 14px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        fontWeight: 700,
+                        color: 'var(--accent-blue)',
+                        borderColor: 'rgba(59, 130, 246, 0.35)',
+                        backgroundColor: 'rgba(59, 130, 246, 0.08)'
+                      }}
+                      title="Schedule / Request executive meeting with Dean Prof. Dr. Gehan Safwat"
+                    >
+                      <Calendar size={15} />
+                      <span>{isDeanOrAdmin ? "Meet with Committee" : "Meet w/ Prof. Gehan"}</span>
+                    </button>
 
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  onClick={() => onScheduleInformationSession ? onScheduleInformationSession(comm) : onScheduleCommitteeMeeting(comm)}
-                  style={{
-                    fontSize: '0.825rem',
-                    padding: '8px 14px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                    fontWeight: 700,
-                    background: 'linear-gradient(135deg, #10b981, #059669)',
-                    borderColor: '#059669',
-                    boxShadow: '0 2px 8px rgba(16, 185, 129, 0.25)'
-                  }}
-                  title="Schedule an information session to give guidelines or announcements to faculty staff & students"
-                >
-                  <span>📢 Info Session to People</span>
-                </button>
+                    <button
+                      type="button"
+                      className="btn btn-primary"
+                      onClick={() => onScheduleInformationSession ? onScheduleInformationSession(comm) : onScheduleCommitteeMeeting(comm)}
+                      style={{
+                        fontSize: '0.825rem',
+                        padding: '8px 14px',
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        fontWeight: 700,
+                        background: 'linear-gradient(135deg, #10b981, #059669)',
+                        borderColor: '#059669',
+                        boxShadow: '0 2px 8px rgba(16, 185, 129, 0.25)'
+                      }}
+                      title="Schedule an information session to give guidelines or announcements to faculty staff & students"
+                    >
+                      <span>📢 Info Session to People</span>
+                    </button>
+                  </>
+                )}
               </div>
             </div>
           ))}
