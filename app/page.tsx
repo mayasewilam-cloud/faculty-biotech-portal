@@ -935,8 +935,11 @@ export default function DashboardPage() {
   };
 
   // ── Official Standing Committees Handlers ───────────────────
-  const handleOpenCreateCommittee = () => {
+  const [committeeDefaultCategory, setCommitteeDefaultCategory] = useState<FacultyCommittee['category']>('standing');
+
+  const handleOpenCreateCommittee = (defaultCategory?: FacultyCommittee['category']) => {
     setEditingCommittee(null);
+    setCommitteeDefaultCategory(defaultCategory || 'standing');
     setIsCreateCommitteeOpen(true);
   };
 
@@ -3128,6 +3131,7 @@ export default function DashboardPage() {
         }}
         committee={editingCommittee}
         currentUser={currentUser}
+        defaultCategory={committeeDefaultCategory}
         onSave={handleSaveCommittee}
         onDelete={handleDeleteCommittee}
       />

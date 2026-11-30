@@ -24,7 +24,7 @@ interface CommitteesViewProps {
   committees: FacultyCommittee[];
   currentUser: User | null;
   tasks?: Task[];
-  onOpenCreateCommittee: () => void;
+  onOpenCreateCommittee: (defaultCategory?: FacultyCommittee['category']) => void;
   onOpenEditCommittee: (committee: FacultyCommittee) => void;
   onDeleteCommittee: (committeeId: number, committeeName: string) => void;
   onOpenAddMember: (committee: FacultyCommittee) => void;
@@ -148,8 +148,27 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
             )}
 
             <button
+              className="btn btn-secondary"
+              onClick={() => onOpenCreateCommittee('delegation')}
+              style={{
+                padding: '9px 15px',
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                gap: '7px',
+                fontSize: '0.85rem',
+                color: '#a855f7',
+                borderColor: 'rgba(168, 85, 247, 0.4)',
+                backgroundColor: 'rgba(168, 85, 247, 0.08)',
+              }}
+              title="Add a Presidential Delegation team for a specific topic"
+            >
+              <span>🤝 Add Delegation Team</span>
+            </button>
+
+            <button
               className="btn btn-primary"
-              onClick={onOpenCreateCommittee}
+              onClick={() => onOpenCreateCommittee('standing')}
               style={{
                 background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)',
                 borderColor: '#2563eb',
@@ -248,9 +267,14 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
               ? `No official committees match "${searchQuery}". Try clearing search filters.`
               : 'No committees configured in this category.'}
           </p>
-            <button className="btn btn-primary" onClick={onOpenCreateCommittee}>
+          <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
+            <button className="btn btn-secondary" onClick={() => onOpenCreateCommittee('delegation')}>
+              🤝 Add Delegation Team
+            </button>
+            <button className="btn btn-primary" onClick={() => onOpenCreateCommittee('standing')}>
               + Add Committee
             </button>
+          </div>
         </div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: '22px' }}>
@@ -388,6 +412,13 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                     )}
                   </div>
                 </div>
+
+                {/* Topic / Description (especially helpful for Presidential Delegation teams) */}
+                {comm.description && (
+                  <p style={{ fontSize: '0.83rem', color: 'var(--text-secondary)', lineHeight: 1.5, margin: '0 0 14px 0' }}>
+                    {comm.description}
+                  </p>
+                )}
 
                 {/* Legal Decree Reference */}
                 {comm.decree_ref && (

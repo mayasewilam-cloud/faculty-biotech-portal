@@ -11,6 +11,7 @@ interface CommitteeModalProps {
   currentUser: User | null;
   onSave: (data: Partial<FacultyCommittee>) => Promise<void>;
   onDelete?: (committeeId: number, committeeName: string) => void;
+  defaultCategory?: FacultyCommittee['category'];
 }
 
 export const CommitteeModal: React.FC<CommitteeModalProps> = ({
@@ -20,6 +21,7 @@ export const CommitteeModal: React.FC<CommitteeModalProps> = ({
   currentUser,
   onSave,
   onDelete,
+  defaultCategory = 'standing',
 }) => {
   const [name, setName] = useState('');
   const [nameAr, setNameAr] = useState('');
@@ -59,7 +61,7 @@ export const CommitteeModal: React.FC<CommitteeModalProps> = ({
       setName('');
       setNameAr('');
       setCode('');
-      setCategory('standing');
+      setCategory(defaultCategory);
       setDecreeRef('');
       setChairName('');
       setChairTitle('');
@@ -67,12 +69,12 @@ export const CommitteeModal: React.FC<CommitteeModalProps> = ({
       setRapporteurTitle('');
       setDescription('');
       setMandatesText('');
-      setPillarCode('E');
-      setPillarName('Quality Assurance & Academic Governance');
-      setIcon('🏛️');
-      setColor('#3b82f6');
+      setPillarCode(defaultCategory === 'delegation' ? 'A' : 'E');
+      setPillarName(defaultCategory === 'delegation' ? 'Presidential Delegation & Strategic Coordination' : 'Quality Assurance & Academic Governance');
+      setIcon(defaultCategory === 'delegation' ? '🤝' : '🏛️');
+      setColor(defaultCategory === 'delegation' ? '#8b5cf6' : '#3b82f6');
     }
-  }, [committee, currentUser, isOpen]);
+  }, [committee, currentUser, isOpen, defaultCategory]);
 
   if (!isOpen) return null;
 
@@ -199,6 +201,9 @@ export const CommitteeModal: React.FC<CommitteeModalProps> = ({
                 <option value="standing">Standing Committee (دائمة)</option>
                 <option value="statutory">Statutory Board (مجلس/لجنة نظامية)</option>
                 <option value="council">Faculty Council (مجلس)</option>
+                <option value="delegation">🤝 Presidential Delegation Team (فريق وفد رئاسي)</option>
+                <option value="accreditation">🏅 National Accreditation Team</option>
+                <option value="quality_assurance">✅ Quality Assurance Team</option>
               </select>
             </div>
 
