@@ -17,27 +17,12 @@ import {
   enqueueNotificationEmail,
   processNotificationQueue,
 } from '@/lib/notifications';
+import { isDeanOrAdmin, isDeanMeetingCoordinator, isUserInCommittee } from '@/lib/permissions';
 
 const ASMAA_USER_ID = 5001;
 const ASMAA_EMAIL = 'asaleh@msa.edu.eg';
 const ASMAA_NAME = 'Ms. Asmaa Abdelhamid';
 const DEAN_GEHAN_ID = 6496;
-
-function isDeanMeetingCoordinator(user: any): boolean {
-  if (!user) return false;
-  const email = (user.email || '').toLowerCase();
-  return (
-    user.role === 'admin' ||
-    user.role === 'dean' ||
-    user.role === 'vice_dean' ||
-    user.id === 99 ||
-    user.id === 6496 ||
-    user.id === 6591 ||
-    user.id === ASMAA_USER_ID ||
-    email === ASMAA_EMAIL ||
-    email === 'asmaa.abdelhameed@msa.edu.eg'
-  );
-}
 
 // GET /api/meetings: Retrieve list of faculty meetings & MoMs
 export async function GET(req: Request) {
@@ -199,6 +184,7 @@ export async function POST(req: Request) {
         title: `New Dean Meeting Request: ${newMeeting.title}`,
         message: `${user.full_name} proposed 3 timing options: ${optionsSummary}. Please select and approve one slot.`,
         type: 'dean_meeting_request',
+        link: '/?tab=meetings',
       });
 
       const optionsHtmlList = (time_options || [])
@@ -413,6 +399,7 @@ export async function PUT(req: Request) {
           title: `Meeting Confirmed: ${meeting.title}`,
           message: `Your meeting with Prof. Dr. Gehan Safwat is confirmed for ${confirmedWhen}.${noteText}`,
           type: 'dean_meeting_approved',
+          link: '/?tab=meetings',
         });
 
         if (requesterUser.email) {
@@ -446,6 +433,7 @@ export async function PUT(req: Request) {
         title: `Confirmed Meeting: ${meeting.title}`,
         message: `You have a meeting with ${meeting.created_by_name} on ${confirmedWhen}.${noteText}`,
         type: 'dean_meeting_approved',
+        link: '/?tab=meetings',
       });
 
       await enqueueNotificationEmail({
@@ -522,6 +510,7 @@ export async function PUT(req: Request) {
             title: `Meeting Request Declined: ${meeting.title}`,
             message: dean_notes ? dean_notes.trim() : 'Your meeting request was declined. Please propose alternative timings.',
             type: 'dean_meeting_declined',
+            link: '/?tab=meetings',
           });
         }
       }

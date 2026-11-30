@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import { Task, Hat, User, AnalyticsData, Meeting, FacultyCommittee } from '@/types';
 import { calculateTaskMetrics, filterTasksByScope } from '@/lib/taskFilters';
+import { isUserInCommittee } from '@/lib/permissions';
 import {
   X,
   CheckCircle2,
@@ -891,6 +892,81 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
           </div>
         </div>
       </div>
+
+      {/* ── MY COMMITTEES, DELEGATIONS & TEAMS CARD ── */}
+      {(() => {
+        const activeBodies = committees.filter(c => c.code !== 'QAAC');
+        const myBodies = activeBodies.filter(c => isUserInCommittee(currentUser, c));
+        return (
+          <div className="glass-card" style={{ padding: '20px 24px', borderRadius: '16px', marginTop: '20px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '12px' }}>
+              <div>
+                <h3 style={{ fontSize: '1.05rem', fontWeight: 800, margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <span>🏛️</span>
+                  <span>My Committees, Delegations &amp; Teams ({myBodies.length})</span>
+                </h3>
+                <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: '2px 0 0 0' }}>
+                  Groups you belong to. You can declare membership on any committee, Presidential Delegation, or Accreditation/QA team anytime.
+                </p>
+              </div>
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => onNavigateToTab && onNavigateToTab('committees')}
+                  style={{ fontWeight: 700, fontSize: '0.78rem' }}
+                >
+                  Open Committees →
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => onNavigateToTab && onNavigateToTab('accreditation_qa')}
+                  style={{ fontWeight: 700, fontSize: '0.78rem' }}
+                >
+                  Accreditation &amp; QA →
+                </button>
+              </div>
+            </div>
+
+            {myBodies.length === 0 ? (
+              <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)', padding: '10px 14px', borderRadius: '10px', background: 'var(--bg-inset)', border: '1px dashed var(--border)' }}>
+                You haven&apos;t joined any committee, Presidential Delegation, or Accreditation/QA team yet. Visit <strong>Committees</strong> or <strong>Accreditation &amp; QA</strong> to declare your membership.
+              </div>
+            ) : (
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                {myBodies.map((b) => {
+                  const targetTab = b.category === 'accreditation' || b.category === 'quality_assurance' ? 'accreditation_qa' : 'committees';
+                  return (
+                    <button
+                      key={b.id}
+                      type="button"
+                      onClick={() => onNavigateToTab && onNavigateToTab(targetTab)}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '7px',
+                        padding: '7px 12px',
+                        borderRadius: '10px',
+                        background: 'var(--bg-inset)',
+                        border: `1px solid ${b.color || 'var(--border)'}`,
+                        color: 'var(--text-main)',
+                        fontSize: '0.82rem',
+                        fontWeight: 700,
+                        cursor: 'pointer',
+                      }}
+                    >
+                      <span>{b.icon || '🏛️'}</span>
+                      <span>{b.name}</span>
+                      <span style={{ fontSize: '0.72rem', opacity: 0.75 }}>({b.code})</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        );
+      })()}
 
       {/* ── FOLLOW-UP TASKS INSPECTION MODAL ── */}
       {showFollowUpModal && (

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { FacultyCommittee, User, Task } from '@/types';
+import { isDeanOrAdmin as checkDeanOrAdmin, isUserInCommittee as checkUserInCommittee } from '@/lib/permissions';
 import { CommitteeImportModal } from '@/components/modals/CommitteeImportModal';
 import { Upload } from 'lucide-react';
 import {
@@ -63,22 +64,9 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'standing' | 'statutory' | 'council' | 'delegation'>('all');
   const [committeeToDelete, setCommitteeToDelete] = useState<{ id: number; name: string } | null>(null);
 
-  const isDeanOrAdmin =
-    currentUser?.role === 'admin' ||
-    currentUser?.id === 99 ||
-    currentUser?.id === 6496 ||
-    currentUser?.id === 6591 ||
-    currentUser?.role === 'dean' ||
-    currentUser?.role === 'vice_dean';
+  const isDeanOrAdmin = checkDeanOrAdmin(currentUser);
 
-  const isUserInCommittee = (comm: FacultyCommittee): boolean => {
-    if (!currentUser) return false;
-    return (
-      comm.chair_id === currentUser.id ||
-      comm.rapporteur_id === currentUser.id ||
-      (comm.members || []).some(m => m.user_id === currentUser.id)
-    );
-  };
+  const isUserInCommittee = (comm: FacultyCommittee): boolean => checkUserInCommittee(currentUser, comm);
 
   const visibleCommittees = committees.filter(
     c => c.category !== 'accreditation' && c.category !== 'quality_assurance' && c.code !== 'QAAC'

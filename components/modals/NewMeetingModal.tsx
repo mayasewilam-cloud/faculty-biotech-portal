@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { FacultyCommittee, Hat, Meeting, Task, User } from '@/types';
+import { isDeanOrAdmin as checkDeanOrAdmin, isUserInCommittee } from '@/lib/permissions';
 import { INSTITUTIONAL_PILLARS } from '@/lib/pillar_catalog';
 import { generateDynamicAgenda } from '@/lib/agendaGenerator';
 import { X, Plus, Trash2, Calendar, MapPin, UserCheck, Shield, FileText, Zap, Award, Layers, Sparkles, Repeat } from 'lucide-react';
@@ -42,21 +43,11 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
   meetings = [],
   tasks = [],
 }) => {
-  const isDeanOrAdmin =
-    currentUser?.role === 'admin' ||
-    currentUser?.role === 'dean' ||
-    currentUser?.role === 'vice_dean' ||
-    [99, 6496, 6591].includes(currentUser?.id || 0);
+  const isDeanOrAdmin = checkDeanOrAdmin(currentUser);
 
   const allowedCommittees = isDeanOrAdmin
     ? committees
-    : committees.filter(
-        (c) =>
-          currentUser &&
-          (c.chair_id === currentUser.id ||
-            c.rapporteur_id === currentUser.id ||
-            (c.members || []).some((m) => m.user_id === currentUser.id))
-      );
+    : committees.filter((c) => isUserInCommittee(currentUser, c));
 
   const canCreateCommitteeMeeting = isDeanOrAdmin || allowedCommittees.length > 0;
 

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { FacultyCommittee, Meeting, User } from '@/types';
+import { isDeanOrAdmin as checkDeanOrAdmin, isUserInCommittee as checkUserInCommittee } from '@/lib/permissions';
 import {
   Award,
   Calendar,
@@ -45,11 +46,7 @@ export const AccreditationQAView: React.FC<AccreditationQAViewProps> = ({
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'accreditation' | 'quality_assurance'>('all');
   const [searchQuery, setSearchQuery] = useState('');
 
-  const isDeanOrAdmin =
-    currentUser?.role === 'admin' ||
-    currentUser?.role === 'dean' ||
-    currentUser?.role === 'vice_dean' ||
-    [99, 6496, 6591].includes(currentUser?.id || 0);
+  const isDeanOrAdmin = checkDeanOrAdmin(currentUser);
 
   const teams = committees.filter(
     (c) => c.category === 'accreditation' || c.category === 'quality_assurance'
@@ -59,14 +56,7 @@ export const AccreditationQAView: React.FC<AccreditationQAViewProps> = ({
     (t) => categoryFilter === 'all' || t.category === categoryFilter
   );
 
-  const isUserInTeam = (team: FacultyCommittee): boolean => {
-    if (!currentUser) return false;
-    return (
-      team.chair_id === currentUser.id ||
-      team.rapporteur_id === currentUser.id ||
-      (team.members || []).some((m) => m.user_id === currentUser.id)
-    );
-  };
+  const isUserInTeam = (team: FacultyCommittee): boolean => checkUserInCommittee(currentUser, team);
 
   const isUserExplicitMember = (team: FacultyCommittee): boolean => {
     if (!currentUser) return false;

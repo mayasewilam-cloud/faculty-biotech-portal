@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Meeting, User, DeanAvailabilitySlot } from '@/types';
+import { isDeanOrAdmin as checkDeanOrAdmin, isDeanMeetingCoordinator as checkDeanCoordinator } from '@/lib/permissions';
 import {
   Calendar,
   MapPin,
@@ -65,19 +66,8 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
     }
   }, [initialSearchQuery]);
 
-  const isDeanOrAdmin =
-    currentUser?.role === 'admin' ||
-    currentUser?.id === 99 ||
-    currentUser?.id === 6496 ||
-    currentUser?.id === 6591 ||
-    currentUser?.role === 'dean' ||
-    currentUser?.role === 'vice_dean';
-
-  const isDeanMeetingCoordinator =
-    isDeanOrAdmin ||
-    currentUser?.id === 5001 ||
-    currentUser?.email?.toLowerCase() === 'asaleh@msa.edu.eg' ||
-    currentUser?.email?.toLowerCase() === 'asmaa.abdelhameed@msa.edu.eg';
+  const isDeanOrAdmin = checkDeanOrAdmin(currentUser);
+  const isDeanMeetingCoordinator = checkDeanCoordinator(currentUser);
 
   // Metrics
   const totalMeetings = meetings.length;
@@ -325,9 +315,9 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
                 <span style={{ fontSize: '1.8rem' }}>📬</span>
                 <div>
                   <h4 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: 'var(--status-pending)' }}>
-                    {isDeanOrAdmin
-                      ? `Action Required: Pending Meeting Requests for Prof. Dr. Gehan (${pendingDeanMeetings.length})`
-                      : `Your Meeting Requests Pending Dean Confirmation (${pendingDeanMeetings.length})`}
+                    {isDeanMeetingCoordinator
+                      ? `Action Required: Select 1 of 3 Timings — Ms. Asmaa / Dean (${pendingDeanMeetings.length})`
+                      : `⏳ Awaiting Ms. Asmaa's Confirmation (${pendingDeanMeetings.length})`}
                   </h4>
                   <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', margin: '3px 0 0 0', fontWeight: 500 }}>
                     {isDeanOrAdmin

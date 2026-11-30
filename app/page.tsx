@@ -178,7 +178,24 @@ export default function DashboardPage() {
   const isDean = isSuperAdmin || currentUser?.role === 'dean' || currentUser?.role === 'vice_dean';
 
   // Tabs: Overview (Dean), Tasks, Committees & Meetings (governance), Calendar, Analytics, Logs, Staff
-  const [activeTab, setActiveTab] = useState<'overview' | 'tasks' | 'governance' | 'committees' | 'accreditation_qa' | 'meetings' | 'calendar' | 'weekly_report' | 'analytics' | 'logs' | 'staff'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'tasks' | 'governance' | 'committees' | 'accreditation_qa' | 'meetings' | 'calendar' | 'weekly_report' | 'analytics' | 'logs' | 'staff'>(() => {
+    if (typeof window !== 'undefined') {
+      const tabParam = new URLSearchParams(window.location.search).get('tab');
+      if (
+        tabParam === 'overview' ||
+        tabParam === 'tasks' ||
+        tabParam === 'committees' ||
+        tabParam === 'accreditation_qa' ||
+        tabParam === 'meetings' ||
+        tabParam === 'calendar' ||
+        tabParam === 'staff' ||
+        tabParam === 'logs'
+      ) {
+        return tabParam;
+      }
+    }
+    return 'overview';
+  });
 
   // Confidential Submission Requests & Review State
   const [isCreateSubmissionModalOpen, setIsCreateSubmissionModalOpen] = useState(false);
@@ -3375,6 +3392,64 @@ export default function DashboardPage() {
         </div>
       )}
 
+      {/* MOBILE BOTTOM NAVIGATION BAR */}
+      <nav className="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <button
+          type="button"
+          className={`mobile-bottom-nav-btn ${activeTab === 'overview' ? 'active' : ''}`}
+          onClick={() => setActiveTab('overview')}
+        >
+          <span>🏠</span>
+          <span>Overview</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-bottom-nav-btn ${activeTab === 'tasks' ? 'active' : ''}`}
+          onClick={() => {
+            setStatusFilter('all');
+            setTaskCommitteeFilter(null);
+            setActiveTab('tasks');
+          }}
+        >
+          <span>📋</span>
+          <span>Tasks</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-bottom-nav-btn ${activeTab === 'committees' || activeTab === 'governance' ? 'active' : ''}`}
+          onClick={() => {
+            setActiveTab('committees');
+            fetchCommittees();
+          }}
+        >
+          <span>🏛️</span>
+          <span>Committees</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-bottom-nav-btn ${activeTab === 'accreditation_qa' ? 'active' : ''}`}
+          onClick={() => {
+            setActiveTab('accreditation_qa');
+            fetchCommittees();
+            fetchMeetings();
+          }}
+        >
+          <span>🏅</span>
+          <span>Accr/QA</span>
+        </button>
+        <button
+          type="button"
+          className={`mobile-bottom-nav-btn ${activeTab === 'meetings' ? 'active' : ''}`}
+          onClick={() => {
+            setMeetingInitialSearch('');
+            setActiveTab('meetings');
+            fetchMeetings();
+          }}
+        >
+          <span>🤝</span>
+          <span>Meetings</span>
+        </button>
+      </nav>
     </div>
   );
 }

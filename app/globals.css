@@ -1769,4 +1769,50 @@ table.custom-table tr:last-child td, table.table tr:last-child td {
     width: 100%;
     justify-content: center !important;
   }
+
+  .mobile-bottom-nav {
+    display: flex !important;
+  }
+
+  main {
+    padding-bottom: 84px !important;
+  }
+}
+
+.mobile-bottom-nav {
+  display: none;
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  padding: 6px 4px env(safe-area-inset-bottom, 6px);
+  justify-content: space-around;
+  align-items: center;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.mobile-bottom-nav-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  min-width: 56px;
+}
+
+.mobile-bottom-nav-btn.active {
+  color: var(--accent-blue);
+  background: rgba(59, 130, 246, 0.12);
 }
