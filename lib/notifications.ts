@@ -12,6 +12,9 @@ export type NotificationType =
   | 'deadline_reminder'
   | 'revision_requested'
   | 'dean_approval'
+  | 'dean_meeting_request'
+  | 'dean_meeting_approved'
+  | 'dean_meeting_declined'
   | 'system';
 
 export type QueueItemStatus = 'pending' | 'processing' | 'sent' | 'failed' | 'permanently_failed';

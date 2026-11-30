@@ -9,8 +9,35 @@ import {
   deleteMeeting,
   convertMeetingActionItemToTask,
   execute,
+  queryFirst,
 } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
+import {
+  createInAppNotification,
+  enqueueNotificationEmail,
+  processNotificationQueue,
+} from '@/lib/notifications';
+
+const ASMAA_USER_ID = 5001;
+const ASMAA_EMAIL = 'asaleh@msa.edu.eg';
+const ASMAA_NAME = 'Ms. Asmaa Abdelhamid';
+const DEAN_GEHAN_ID = 6496;
+
+function isDeanMeetingCoordinator(user: any): boolean {
+  if (!user) return false;
+  const email = (user.email || '').toLowerCase();
+  return (
+    user.role === 'admin' ||
+    user.role === 'dean' ||
+    user.role === 'vice_dean' ||
+    user.id === 99 ||
+    user.id === 6496 ||
+    user.id === 6591 ||
+    user.id === ASMAA_USER_ID ||
+    email === ASMAA_EMAIL ||
+    email === 'asmaa.abdelhameed@msa.edu.eg'
+  );
+}
 
 // GET /api/meetings: Retrieve list of faculty meetings & MoMs
 export async function GET(req: Request) {
@@ -160,6 +187,47 @@ export async function POST(req: Request) {
           '127.0.0.1',
         ]
       );
+
+      // Notify Asmaa Abdelhamid (asaleh@msa.edu.eg) to choose 1 of the 3 proposed timings
+      const optionsSummary = (time_options || [])
+        .map((opt: any, idx: number) => `${idx + 1}. ${opt.date || ''} at ${opt.time_slot || 'TBD'} (${opt.location || "Dean's Office"})`)
+        .join(' | ');
+
+      await createInAppNotification({
+        userId: ASMAA_USER_ID,
+        userEmail: ASMAA_EMAIL,
+        title: `New Dean Meeting Request: ${newMeeting.title}`,
+        message: `${user.full_name} proposed 3 timing options: ${optionsSummary}. Please select and approve one slot.`,
+        type: 'dean_meeting_request',
+      });
+
+      const optionsHtmlList = (time_options || [])
+        .map(
+          (opt: any, idx: number) =>
+            `<li><strong>Option ${idx + 1}:</strong> ${opt.date || ''} — ${opt.time_slot || 'TBD'} (${opt.location || "Dean's Office"})</li>`
+        )
+        .join('');
+
+      await enqueueNotificationEmail({
+        recipientName: ASMAA_NAME,
+        recipientEmail: ASMAA_EMAIL,
+        subject: `[Action Required] Dean Meeting Request from ${user.full_name}: ${newMeeting.title}`,
+        bodyHtml: `
+          <div style="font-family: Arial, sans-serif; color: #0f172a; line-height: 1.6;">
+            <h2 style="color: #154734;">New Meeting Request for Prof. Dr. Gehan Safwat</h2>
+            <p><strong>Requested by:</strong> ${user.full_name}</p>
+            <p><strong>Subject:</strong> ${newMeeting.title}</p>
+            ${newMeeting.objective ? `<p><strong>Objective:</strong> ${newMeeting.objective}</p>` : ''}
+            <p><strong>3 Proposed Timing Options:</strong></p>
+            <ul>${optionsHtmlList}</ul>
+            <p>Please open the <strong>Meetings</strong> tab in the Faculty Portal to approve one of these 3 timings.</p>
+          </div>
+        `,
+        notificationType: 'dean_meeting_request',
+        idempotencyKey: `dean_meeting_req_${newMeeting.id}_${ASMAA_USER_ID}`,
+      });
+
+      await processNotificationQueue({ batchSize: 5 });
     }
 
     // If recurring, generate the scheduled series occurrences
@@ -275,9 +343,8 @@ export async function PUT(req: Request) {
 
     // Approve Dean Meeting Option (Select exactly 1 of 3 proposed slots)
     if (action === 'approve_dean_meeting_option') {
-      const isDeanOrAdmin = user.role === 'admin' || user.role === 'dean' || user.id === 6496 || user.id === 99;
-      if (!isDeanOrAdmin) {
-        return NextResponse.json({ error: 'Only Dean Prof. Dr. Gehan or authorized leadership can approve meeting slots' }, { status: 403 });
+      if (!isDeanMeetingCoordinator(user)) {
+        return NextResponse.json({ error: 'Only Ms. Asmaa Abdelhamid, Dean Prof. Dr. Gehan, or authorized leadership can approve meeting slots' }, { status: 403 });
       }
 
       const { approved_option_id, dean_notes } = body;
@@ -330,6 +397,78 @@ export async function PUT(req: Request) {
         ]
       );
 
+      // Notify & email both the requester AND Prof. Dr. Gehan Safwat
+      const confirmedTime = chosenOption.time_slot || 'Scheduled Time';
+      const confirmedWhen = `${finalDate} at ${confirmedTime} (${finalLocation})`;
+      const noteText = dean_notes ? ` Note: ${dean_notes.trim()}` : '';
+
+      const requesterUser: any = meeting.created_by_id
+        ? await queryFirst('SELECT id, full_name, email FROM users WHERE id = ?', [meeting.created_by_id])
+        : null;
+
+      if (requesterUser && requesterUser.id) {
+        await createInAppNotification({
+          userId: requesterUser.id,
+          userEmail: requesterUser.email,
+          title: `Meeting Confirmed: ${meeting.title}`,
+          message: `Your meeting with Prof. Dr. Gehan Safwat is confirmed for ${confirmedWhen}.${noteText}`,
+          type: 'dean_meeting_approved',
+        });
+
+        if (requesterUser.email) {
+          await enqueueNotificationEmail({
+            recipientName: requesterUser.full_name || meeting.created_by_name,
+            recipientEmail: requesterUser.email,
+            subject: `Meeting Confirmed: ${meeting.title} — ${finalDate} at ${confirmedTime}`,
+            bodyHtml: `
+              <div style="font-family: Arial, sans-serif; color: #0f172a; line-height: 1.6;">
+                <h2 style="color: #154734;">Your Meeting with Prof. Dr. Gehan Safwat is Confirmed</h2>
+                <p><strong>Subject:</strong> ${meeting.title}</p>
+                <p><strong>Day &amp; Time:</strong> ${finalDate} at ${confirmedTime}</p>
+                <p><strong>Location:</strong> ${finalLocation}</p>
+                <p><strong>Confirmed by:</strong> ${user.full_name}</p>
+                ${dean_notes ? `<p><strong>Notes:</strong> ${dean_notes.trim()}</p>` : ''}
+              </div>
+            `,
+            notificationType: 'dean_meeting_approved',
+            idempotencyKey: `dean_meeting_approved_req_${meeting.id}_${requesterUser.id}`,
+          });
+        }
+      }
+
+      const deanUser: any = await queryFirst('SELECT id, full_name, email FROM users WHERE id = ?', [DEAN_GEHAN_ID]);
+      const deanEmail = deanUser?.email || 'gehan.safwat@msa.edu.eg';
+      const deanName = deanUser?.full_name || 'Prof. Dr. Gehan Safwat';
+
+      await createInAppNotification({
+        userId: DEAN_GEHAN_ID,
+        userEmail: deanEmail,
+        title: `Confirmed Meeting: ${meeting.title}`,
+        message: `You have a meeting with ${meeting.created_by_name} on ${confirmedWhen}.${noteText}`,
+        type: 'dean_meeting_approved',
+      });
+
+      await enqueueNotificationEmail({
+        recipientName: deanName,
+        recipientEmail: deanEmail,
+        subject: `Meeting Scheduled: ${meeting.title} (${finalDate} at ${confirmedTime})`,
+        bodyHtml: `
+          <div style="font-family: Arial, sans-serif; color: #0f172a; line-height: 1.6;">
+            <h2 style="color: #154734;">Confirmed Meeting on Your Schedule</h2>
+            <p>Dear ${deanName},</p>
+            <p>You have a confirmed meeting with <strong>${meeting.created_by_name}</strong>:</p>
+            <p><strong>Subject:</strong> ${meeting.title}</p>
+            <p><strong>Day &amp; Time:</strong> ${finalDate} at ${confirmedTime}</p>
+            <p><strong>Location:</strong> ${finalLocation}</p>
+            ${dean_notes ? `<p><strong>Coordinator Notes:</strong> ${dean_notes.trim()}</p>` : ''}
+          </div>
+        `,
+        notificationType: 'dean_meeting_approved',
+        idempotencyKey: `dean_meeting_approved_dean_${meeting.id}_${DEAN_GEHAN_ID}`,
+      });
+
+      await processNotificationQueue({ batchSize: 5 });
+
       return NextResponse.json({
         success: true,
         message: `Meeting successfully confirmed for ${finalDate} at ${finalLocation}`,
@@ -340,9 +479,8 @@ export async function PUT(req: Request) {
 
     // Decline / Reject Dean Meeting Request
     if (action === 'decline_dean_meeting') {
-      const isDeanOrAdmin = user.role === 'admin' || user.role === 'dean' || user.id === 6496 || user.id === 99;
-      if (!isDeanOrAdmin) {
-        return NextResponse.json({ error: 'Only Dean Prof. Dr. Gehan or authorized leadership can decline requested meetings' }, { status: 403 });
+      if (!isDeanMeetingCoordinator(user)) {
+        return NextResponse.json({ error: 'Only Ms. Asmaa Abdelhamid, Dean Prof. Dr. Gehan, or authorized leadership can decline requested meetings' }, { status: 403 });
       }
 
       const { dean_notes } = body;
@@ -374,6 +512,19 @@ export async function PUT(req: Request) {
           '127.0.0.1',
         ]
       );
+
+      if (meeting.created_by_id) {
+        const requesterUser: any = await queryFirst('SELECT id, full_name, email FROM users WHERE id = ?', [meeting.created_by_id]);
+        if (requesterUser && requesterUser.id) {
+          await createInAppNotification({
+            userId: requesterUser.id,
+            userEmail: requesterUser.email,
+            title: `Meeting Request Declined: ${meeting.title}`,
+            message: dean_notes ? dean_notes.trim() : 'Your meeting request was declined. Please propose alternative timings.',
+            type: 'dean_meeting_declined',
+          });
+        }
+      }
 
       return NextResponse.json({
         success: true,

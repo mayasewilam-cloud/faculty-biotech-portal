@@ -73,6 +73,7 @@ const LEGACY_EMAIL_ALIASES: Record<string, string> = {
   "samer.ismail@msa.edu.eg": "ssmohamed@msa.edu.eg",
   "ingy.elhefny@msa.edu.eg": "imaher@msa.edu.eg",
   "ahmed.gomaa@msa.edu.eg": "aigomaa@msa.edu.eg",
+  "asmaa.abdelhameed@msa.edu.eg": "asaleh@msa.edu.eg",
   "fayrouz.sayed@msa.edu.eg": "fsayed@msa.edu.eg",
   "karima.nasr@msa.edu.eg": "kamnasreldein@msa.edu.eg",
   "mohamed.hodhod@msa.edu.eg": "mshodhod@msa.edu.eg",

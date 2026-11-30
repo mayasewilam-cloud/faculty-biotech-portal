@@ -73,6 +73,12 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
     currentUser?.role === 'dean' ||
     currentUser?.role === 'vice_dean';
 
+  const isDeanMeetingCoordinator =
+    isDeanOrAdmin ||
+    currentUser?.id === 5001 ||
+    currentUser?.email?.toLowerCase() === 'asaleh@msa.edu.eg' ||
+    currentUser?.email?.toLowerCase() === 'asmaa.abdelhameed@msa.edu.eg';
+
   // Metrics
   const totalMeetings = meetings.length;
   const presidentialCount = meetings.filter(m => m.type === 'presidential_delegation').length;
@@ -86,7 +92,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
   // Pending Meeting Requests for Dean Gehan (Proposing 3 Options)
   const pendingDeanMeetings = meetings.filter(m => {
     if (m.status !== 'pending_dean_approval') return false;
-    if (isDeanOrAdmin) return true;
+    if (isDeanMeetingCoordinator) return true;
     return m.created_by_id === currentUser?.id || m.attendees?.some(a => a.user_id === currentUser?.id);
   });
 
@@ -411,7 +417,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
                             </div>
                           </div>
 
-                          {isDeanOrAdmin && onApproveMeetingSlot && (
+                          {isDeanMeetingCoordinator && onApproveMeetingSlot && (
                             <button
                               type="button"
                               disabled={approvingId === m.id}
@@ -443,8 +449,8 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
                     </div>
                   </div>
 
-                  {/* Optional Notes from Dean */}
-                  {isDeanOrAdmin && (
+                  {/* Optional Notes from Dean / Coordinator */}
+                  {isDeanMeetingCoordinator && (
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginTop: '4px' }}>
                       <input
                         type="text"
