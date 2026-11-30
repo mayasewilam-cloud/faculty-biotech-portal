@@ -60,6 +60,7 @@ import { LogsView } from '@/components/views/LogsView';
 import { StaffView } from '@/components/views/StaffView';
 import { HatsView } from '@/components/views/HatsView';
 import { CommitteesView } from '@/components/views/CommitteesView';
+import { AccreditationQAView } from '@/components/views/AccreditationQAView';
 import { MeetingsView } from '@/components/views/MeetingsView';
 import { CalendarView } from '@/components/views/CalendarView';
 import { NewTaskModal, resolveTaskMemberUser } from '@/components/modals/NewTaskModal';
@@ -180,7 +181,7 @@ export default function DashboardPage() {
   const isDean = isSuperAdmin || currentUser?.role === 'dean' || currentUser?.role === 'vice_dean';
 
   // Tabs: Overview (Dean), Tasks, Committees & Meetings (governance), Calendar, Analytics, Logs, Staff
-  const [activeTab, setActiveTab] = useState<'overview' | 'hats' | 'tasks' | 'governance' | 'committees' | 'meetings' | 'calendar' | 'weekly_report' | 'analytics' | 'logs' | 'staff'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'hats' | 'tasks' | 'governance' | 'committees' | 'accreditation_qa' | 'meetings' | 'calendar' | 'weekly_report' | 'analytics' | 'logs' | 'staff'>('overview');
 
   // Confidential Submission Requests & Review State
   const [isCreateSubmissionModalOpen, setIsCreateSubmissionModalOpen] = useState(false);
@@ -969,6 +970,36 @@ export default function DashboardPage() {
   const handleOpenAddCommitteeMember = (committee: FacultyCommittee) => {
     setTargetCommitteeForMember(committee);
     setIsAddCommitteeMemberOpen(true);
+  };
+
+  const handleSelfJoinCommittee = async (committee: FacultyCommittee) => {
+    try {
+      const res = await fetch('/api/committees', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ committee_id: committee.id, action: 'self_join' }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to join');
+      await fetchCommittees();
+    } catch (err: any) {
+      alert(err.message || 'Error joining group');
+    }
+  };
+
+  const handleSelfLeaveCommittee = async (committee: FacultyCommittee) => {
+    try {
+      const res = await fetch('/api/committees', {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ committee_id: committee.id, action: 'self_leave' }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Failed to leave');
+      await fetchCommittees();
+    } catch (err: any) {
+      alert(err.message || 'Error leaving group');
+    }
   };
 
   const handleAddCommitteeMember = async (committeeId: number, member: any) => {
@@ -2193,8 +2224,42 @@ export default function DashboardPage() {
                   padding: '1px 7px',
                 }}
               >
-                {committees.length}
+                {committees.filter(c => c.category !== 'accreditation' && c.category !== 'quality_assurance').length}
               </span>
+            </button>
+
+            {/* National Accreditation & Quality Assurance */}
+            <button
+              onClick={() => {
+                setActiveTab('accreditation_qa');
+                fetchCommittees();
+                fetchMeetings();
+              }}
+              style={{
+                padding: '12px 18px',
+                background: 'none',
+                border: 'none',
+                color:
+                  activeTab === 'accreditation_qa'
+                    ? theme === 'dark'
+                      ? '#34d399'
+                      : '#047857'
+                    : 'var(--text-secondary)',
+                borderBottom:
+                  activeTab === 'accreditation_qa'
+                    ? '2px solid #10b981'
+                    : '2px solid transparent',
+                fontWeight: 700,
+                fontSize: '0.92rem',
+                cursor: 'pointer',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                whiteSpace: 'nowrap',
+              }}
+            >
+              <span>🏅</span>
+              <span>Accreditation &amp; QA</span>
             </button>
 
             {/* Meetings */}
@@ -2462,6 +2527,8 @@ export default function DashboardPage() {
                 onRemoveMember={(committeeId, userId, userName, committeeName) =>
                   handleRemoveCommitteeMember(committeeId, userId, userName)
                 }
+                onSelfJoinCommittee={handleSelfJoinCommittee}
+                onSelfLeaveCommittee={handleSelfLeaveCommittee}
                 onOpenCreateCommitteeTask={(committee) => {
                   setTargetCommitteeId(committee.id);
                   setDispatchMode('committee');
@@ -2634,6 +2701,78 @@ export default function DashboardPage() {
                 initialSearchQuery={meetingInitialSearch}
               />
           </div>
+        )}
+
+        {/* TAB: NATIONAL ACCREDITATION & QUALITY ASSURANCE SESSIONS */}
+        {activeTab === 'accreditation_qa' && (
+          <AccreditationQAView
+            committees={committees}
+            meetings={meetings}
+            currentUser={currentUser}
+            onSelfJoinTeam={handleSelfJoinCommittee}
+            onSelfLeaveTeam={handleSelfLeaveCommittee}
+            onScheduleSession={(team) => {
+              setEditingMeeting({
+                id: 0,
+                title: `[${team.name}] Information & Guidance Session`,
+                type: 'committee',
+                committee_id: team.id,
+                date: new Date().toISOString().split('T')[0],
+                location: 'Faculty Auditorium (Building A) / Hybrid Room 301',
+                chair: currentUser ? `${currentUser.title || ''} ${currentUser.full_name}`.trim() : team.chair_name,
+                rapporteur: `${team.rapporteur_title || ''} ${team.rapporteur_name || ''}`.trim(),
+                objective: `${team.name} session to share guidelines, standards, and updates with faculty staff and students.`,
+                agenda: [
+                  '1. Introduction & Session Objectives',
+                  '2. Key Guidelines, Standards & Practical Walkthrough',
+                  '3. Open Q&A and Action Items',
+                ],
+                attendees: (team.members || []).map((m) => ({
+                  user_id: m.user_id,
+                  name: m.name,
+                  email: '',
+                  role: m.role || 'Team Member',
+                  department: m.department || '',
+                  attended: true,
+                })),
+                status: 'scheduled',
+              } as any);
+              setIsCreateMeetingOpen(true);
+            }}
+            onRecordSessionMoM={(team) => {
+              setEditingMeeting({
+                id: 0,
+                title: `[${team.name}] Session Minutes & Summary`,
+                type: 'committee',
+                committee_id: team.id,
+                date: new Date().toISOString().split('T')[0],
+                location: 'Faculty Auditorium (Building A)',
+                chair: currentUser ? `${currentUser.title || ''} ${currentUser.full_name}`.trim() : team.chair_name,
+                rapporteur: `${team.rapporteur_title || ''} ${team.rapporteur_name || ''}`.trim(),
+                objective: `Official record of ${team.name} session delivered to participants.`,
+                agenda: [
+                  '1. Session Overview & Attendance',
+                  '2. Key Takeaways & Guidelines Covered',
+                  '3. Follow-up Actions',
+                ],
+                attendees: (team.members || []).map((m) => ({
+                  user_id: m.user_id,
+                  name: m.name,
+                  email: '',
+                  role: m.role || 'Team Member',
+                  department: m.department || '',
+                  attended: true,
+                })),
+                status: 'approved',
+              } as any);
+              setIsCreateMeetingOpen(true);
+            }}
+            onOpenInspectMoM={(m) => setInspectingMeeting(m)}
+            onOpenEditMeeting={(meeting) => {
+              setEditingMeeting(meeting);
+              setIsCreateMeetingOpen(true);
+            }}
+          />
         )}
 
         {/* TAB: WEEKLY DIRECTIVE & FOLLOW-UP TASKS (FALL 2026) */}

@@ -483,7 +483,18 @@ async function ensureInitialized(): Promise<void> {
       }
       if (Array.isArray(disk.logs)) g.__memoryLogs = disk.logs;
       if (Array.isArray(disk.meetings)) g.__memoryMeetings = disk.meetings;
-      if (Array.isArray(disk.committees)) g.__memoryCommittees = disk.committees;
+      if (Array.isArray(disk.committees)) {
+        const hasSelfDeclareTeams = disk.committees.some((c: any) => c.code === 'PDEC');
+        if (!hasSelfDeclareTeams) {
+          const cleared = disk.committees.map((c: any) => (c.id <= 7 ? { ...c, members: [] } : c));
+          const missing = OFFICIAL_FACULTY_COMMITTEES.filter(
+            (seed) => !cleared.some((c: any) => c.code === seed.code)
+          );
+          g.__memoryCommittees = [...cleared, ...missing];
+        } else {
+          g.__memoryCommittees = disk.committees;
+        }
+      }
       if (Array.isArray(disk.push_subscriptions)) g.__memorySubscriptions = disk.push_subscriptions;
       if (Array.isArray(disk.dean_availability_slots)) g.__memoryDeanSlots = disk.dean_availability_slots;
       if (Array.isArray(disk.password_reset_tokens)) g.__memoryPasswordResetTokens = disk.password_reset_tokens;

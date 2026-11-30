@@ -406,6 +406,47 @@ export async function ensurePgSchemaAndSeed(seeds: {
         );
       }
       await client.query(`SELECT setval(pg_get_serial_sequence('committees', 'id'), COALESCE((SELECT MAX(id) FROM committees), 1))`, []);
+    } else if (seeds.committees.length > 0) {
+      // One-time migration: clear legacy seeded members on 1..7 and add PDEC, NAT, QAT
+      const existingRows = await client.query('SELECT code FROM committees', []);
+      const existingCodes = new Set(existingRows.rows.map((r: any) => r.code));
+      if (!existingCodes.has('PDEC')) {
+        await client.query(`UPDATE committees SET members = '[]' WHERE id <= 7`, []);
+        for (const c of seeds.committees) {
+          if (!existingCodes.has(c.code)) {
+            await client.query(
+              `INSERT INTO committees (
+                id, code, name, name_ar, category, decree_ref, chair_id, chair_name, chair_title,
+                rapporteur_id, rapporteur_name, rapporteur_title, description, mandates,
+                pillar_code, pillar_name, icon, color, members
+              ) VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19)
+              ON CONFLICT (code) DO NOTHING`,
+              [
+                c.id,
+                c.code,
+                c.name,
+                c.name_ar || null,
+                c.category || 'standing',
+                c.decree_ref || null,
+                c.chair_id,
+                c.chair_name,
+                c.chair_title || null,
+                c.rapporteur_id,
+                c.rapporteur_name,
+                c.rapporteur_title || null,
+                c.description || null,
+                typeof c.mandates === 'string' ? c.mandates : JSON.stringify(c.mandates || []),
+                c.pillar_code || null,
+                c.pillar_name || null,
+                c.icon || '🏛️',
+                c.color || '#3b82f6',
+                typeof c.members === 'string' ? c.members : JSON.stringify(c.members || []),
+              ]
+            );
+          }
+        }
+        await client.query(`SELECT setval(pg_get_serial_sequence('committees', 'id'), COALESCE((SELECT MAX(id) FROM committees), 1))`, []);
+      }
     }
 
     // Seed Fall 2026 Tasks if empty

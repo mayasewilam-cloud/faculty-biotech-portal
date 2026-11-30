@@ -270,7 +270,7 @@ export interface FacultyCommittee {
   code: string;
   name: string;
   name_ar: string;
-  category: 'statutory' | 'standing' | 'council';
+  category: 'statutory' | 'standing' | 'council' | 'delegation' | 'accreditation' | 'quality_assurance';
   decree_ref: string;
   chair_id: number;
   chair_name: string;

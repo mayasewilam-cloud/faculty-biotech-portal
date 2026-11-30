@@ -119,18 +119,6 @@ export async function PUT(req: Request) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const isAuthorized =
-      user.role === 'admin' ||
-      user.id === 99 ||
-      user.id === 6496 ||
-      user.id === 6591 ||
-      user.role === 'dean' ||
-      user.role === 'vice_dean';
-
-    if (!isAuthorized) {
-      return NextResponse.json({ error: 'Permission denied. Only Dean or Vice Dean can modify official committees.' }, { status: 403 });
-    }
-
     const body = await req.json();
     const committeeId = body.id || body.committee_id;
     const targetUserId = body.user_id || body.member_id;
@@ -143,6 +131,40 @@ export async function PUT(req: Request) {
     const existing = await getCommitteeById(Number(committeeId));
     if (!existing) {
       return NextResponse.json({ error: 'Official committee not found' }, { status: 404 });
+    }
+
+    // Self-declaration: any logged-in user can immediately join or leave a committee / delegation / team
+    if (action === 'self_join') {
+      const currentMembers = existing.members || [];
+      if (!currentMembers.some(m => m.user_id === user.id)) {
+        currentMembers.push({
+          user_id: user.id,
+          name: user.title ? `${user.title} ${user.full_name}`.trim() : user.full_name,
+          title: user.title || 'Faculty Member',
+          role: existing.category === 'delegation' ? 'Delegation Member' : 'Member',
+          department: user.department || 'Academic Staff',
+        });
+      }
+      const updated = await updateCommittee(Number(committeeId), { members: currentMembers });
+      return NextResponse.json({ success: true, committee: updated });
+    }
+
+    if (action === 'self_leave') {
+      const filtered = (existing.members || []).filter(m => m.user_id !== user.id);
+      const updated = await updateCommittee(Number(committeeId), { members: filtered });
+      return NextResponse.json({ success: true, committee: updated });
+    }
+
+    const isAuthorized =
+      user.role === 'admin' ||
+      user.id === 99 ||
+      user.id === 6496 ||
+      user.id === 6591 ||
+      user.role === 'dean' ||
+      user.role === 'vice_dean';
+
+    if (!isAuthorized) {
+      return NextResponse.json({ error: 'Permission denied. Only Dean or Vice Dean can modify official committees.' }, { status: 403 });
     }
 
     // Member management actions

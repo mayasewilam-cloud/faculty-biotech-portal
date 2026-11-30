@@ -35,6 +35,8 @@ interface CommitteesViewProps {
   onRecordCommitteeMoM?: (committee: FacultyCommittee) => void;
   onOpenCreateCommitteeTask?: (committee: FacultyCommittee) => void;
   onViewCommitteeTasks?: (committeeId: number) => void;
+  onSelfJoinCommittee?: (committee: FacultyCommittee) => void;
+  onSelfLeaveCommittee?: (committee: FacultyCommittee) => void;
 }
 
 export const CommitteesView: React.FC<CommitteesViewProps> = ({
@@ -53,10 +55,12 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
   onRecordCommitteeMoM,
   onOpenCreateCommitteeTask,
   onViewCommitteeTasks,
+  onSelfJoinCommittee,
+  onSelfLeaveCommittee,
 }) => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
-  const [categoryFilter, setCategoryFilter] = useState<'all' | 'standing' | 'statutory' | 'council'>('all');
+  const [categoryFilter, setCategoryFilter] = useState<'all' | 'standing' | 'statutory' | 'council' | 'delegation'>('all');
   const [committeeToDelete, setCommitteeToDelete] = useState<{ id: number; name: string } | null>(null);
 
   const isDeanOrAdmin =
@@ -80,11 +84,16 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
   const canInitiateAnyCommitteeSession = isDeanOrAdmin || myCommittees.length > 0;
   const defaultActionCommittee = isDeanOrAdmin ? committees[0] : myCommittees[0];
 
-  const standingCount = committees.filter(c => c.category === 'standing').length;
-  const statutoryCount = committees.filter(c => c.category === 'statutory').length;
-  const councilCount = committees.filter(c => c.category === 'council').length;
+  const visibleCommittees = committees.filter(
+    c => c.category !== 'accreditation' && c.category !== 'quality_assurance'
+  );
 
-  const filteredCommittees = committees.filter(c => {
+  const standingCount = visibleCommittees.filter(c => c.category === 'standing').length;
+  const statutoryCount = visibleCommittees.filter(c => c.category === 'statutory').length;
+  const councilCount = visibleCommittees.filter(c => c.category === 'council').length;
+  const delegationCount = visibleCommittees.filter(c => c.category === 'delegation').length;
+
+  const filteredCommittees = visibleCommittees.filter(c => {
     if (categoryFilter !== 'all' && c.category !== categoryFilter) return false;
     if (!searchQuery.trim()) return true;
     const q = searchQuery.toLowerCase();
@@ -286,6 +295,14 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
             >
               🎓 Councils ({councilCount})
             </button>
+            <button
+              type="button"
+              className={`btn btn-sm ${categoryFilter === 'delegation' ? 'btn-primary' : 'btn-secondary'}`}
+              onClick={() => setCategoryFilter('delegation')}
+              style={{ fontSize: '0.785rem', padding: '6px 14px' }}
+            >
+              🤝 Presidential Delegations ({delegationCount})
+            </button>
           </div>
         </div>
       </div>
@@ -361,14 +378,38 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                         borderRadius: '999px',
                         border: '1px solid rgba(16, 185, 129, 0.35)',
                       }}>
-                        ✓ Your Committee
+                        ✓ {comm.category === 'delegation' ? 'In Delegation' : 'Your Committee'}
                       </span>
                     )}
                   </div>
 
-                  {/* Actions for Dean: Edit & Delete */}
-                  {isDeanOrAdmin && (
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
+                  {/* Self-Declare Membership + Dean Edit/Delete */}
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+                    {currentUser && onSelfJoinCommittee && onSelfLeaveCommittee && (
+                      (comm.members || []).some(m => m.user_id === currentUser.id) ? (
+                        <button
+                          type="button"
+                          onClick={() => onSelfLeaveCommittee(comm)}
+                          className="btn btn-sm btn-secondary"
+                          style={{ fontSize: '0.74rem', padding: '4px 10px', fontWeight: 700, color: 'var(--text-secondary)' }}
+                          title="Remove yourself from this group"
+                        >
+                          Leave
+                        </button>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={() => onSelfJoinCommittee(comm)}
+                          className="btn btn-sm btn-primary"
+                          style={{ fontSize: '0.74rem', padding: '4px 10px', fontWeight: 800 }}
+                          title={comm.category === 'delegation' ? 'Declare that you are part of the Presidential Delegation' : 'Declare that you are a member of this committee'}
+                        >
+                          ✋ {comm.category === 'delegation' ? "I'm in this Delegation" : "I'm in this Committee"}
+                        </button>
+                      )
+                    )}
+                    {isDeanOrAdmin && (
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                       <button
                         type="button"
                         onClick={() => onOpenEditCommittee(comm)}
@@ -399,8 +440,9 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                       >
                         <Trash2 size={14} />
                       </button>
-                    </div>
-                  )}
+                      </div>
+                    )}
+                  </div>
                 </div>
 
                 {/* Title & Arabic Title */}

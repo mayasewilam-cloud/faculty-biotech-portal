@@ -3,7 +3,7 @@ export interface FacultyCommittee {
   code: string;
   name: string;
   name_ar: string;
-  category: 'statutory' | 'standing' | 'council';
+  category: 'statutory' | 'standing' | 'council' | 'delegation' | 'accreditation' | 'quality_assurance';
   decree_ref: string;
   chair_id: number;
   chair_name: string;
@@ -51,14 +51,7 @@ export const OFFICIAL_FACULTY_COMMITTEES: FacultyCommittee[] = [
     pillar_name: 'Quality Assurance & Institutional Accreditation',
     icon: '🎓',
     color: '#3b82f6',
-    members: [
-      { user_id: 6496, name: 'Prof. Dr. Gehan Safwat', title: 'Prof. Dr.', role: 'Dean & Committee Chair', department: "Dean's Executive Office" },
-      { user_id: 6591, name: 'Prof. Dr. Amr Ageez', title: 'Prof. Dr.', role: 'Vice Dean & Rapporteur', department: "Dean's Executive Office" },
-      { user_id: 14191, name: 'Prof. Dr. Rania Amer', title: 'Prof. Dr.', role: 'Senior Quality Representative', department: 'Academic Staff' },
-      { user_id: 13537, name: 'Assoc. Prof. Dr. Nehal Fahmy', title: 'Assoc. Prof. Dr.', role: 'Accreditation Officer', department: 'Academic Staff' },
-      { user_id: 12228, name: 'Dr. Yasmine El-Gohary', title: 'Dr.', role: 'Quality Unit Coordinator', department: 'Academic Staff' },
-      { user_id: 9783, name: 'Dr. Noha Hegazy', title: 'Dr.', role: 'CLO Verification Lead', department: 'Academic Staff' }
-    ]
+    members: []
   },
   {
     id: 2,
@@ -84,14 +77,7 @@ export const OFFICIAL_FACULTY_COMMITTEES: FacultyCommittee[] = [
     pillar_name: 'Academic Preparation & Examination Moderation',
     icon: '📝',
     color: '#10b981',
-    members: [
-      { user_id: 7065, name: 'Prof. Dr. Ahmed Aref', title: 'Prof. Dr.', role: 'Control Board Lead', department: 'Academic Staff' },
-      { user_id: 14237, name: 'Assoc. Prof. Dr. Mostafa El-Deeb', title: 'Assoc. Prof. Dr.', role: 'Senior Examiner', department: 'Academic Staff' },
-      { user_id: 4916, name: 'Dr. Reham Osman', title: 'Dr.', role: 'Moderation Secretary', department: 'Academic Staff' },
-      { user_id: 12065, name: 'Dr. Mayar Mohamed', title: 'Dr.', role: 'Control Officer', department: 'Academic Staff' },
-      { user_id: 14686, name: 'Ms. Menna Hussein', title: 'Senior Registrar', role: 'Examinations Records Lead', department: 'Academic Administration' },
-      { user_id: 6591, name: 'Prof. Dr. Amr Ageez', title: 'Prof. Dr.', role: 'Vice Dean (Executive Oversight)', department: "Dean's Executive Office" }
-    ]
+    members: []
   },
   {
     id: 3,
@@ -117,13 +103,7 @@ export const OFFICIAL_FACULTY_COMMITTEES: FacultyCommittee[] = [
     pillar_name: 'Laboratories & Practical Training Infrastructure',
     icon: '🧪',
     color: '#f59e0b',
-    members: [
-      { user_id: 13480, name: 'Prof. Dr. Khaled El-Din', title: 'Prof. Dr.', role: 'Lab Directorate Lead', department: 'Academic Staff' },
-      { user_id: 6835, name: 'Assoc. Prof. Dr. Sherif Shawky', title: 'Assoc. Prof. Dr.', role: 'Biosafety Officer', department: 'Academic Staff' },
-      { user_id: 12600, name: 'Dr. Dina Mansour', title: 'Dr.', role: 'Equipment Logs Manager', department: 'Academic Staff' },
-      { user_id: 15720, name: 'Eng. Mahmoud Hassan', title: 'Eng.', role: 'Chief Laboratory Engineer', department: 'Laboratories & Research Stations' },
-      { user_id: 15683, name: 'Ms. Salma Adel', title: 'Research Specialist', role: 'Chemical Inventory Specialist', department: 'Laboratories & Research Stations' }
-    ]
+    members: []
   },
   {
     id: 4,
@@ -149,13 +129,7 @@ export const OFFICIAL_FACULTY_COMMITTEES: FacultyCommittee[] = [
     pillar_name: 'Curriculum Benchmarking & Program Architecture',
     icon: '📚',
     color: '#8b5cf6',
-    members: [
-      { user_id: 14191, name: 'Prof. Dr. Rania Amer', title: 'Prof. Dr.', role: 'Curriculum Chair', department: 'Academic Staff' },
-      { user_id: 13537, name: 'Assoc. Prof. Dr. Nehal Fahmy', title: 'Assoc. Prof. Dr.', role: 'Rapporteur', department: 'Academic Staff' },
-      { user_id: 7065, name: 'Prof. Dr. Ahmed Aref', title: 'Prof. Dr.', role: 'Academic Member', department: 'Academic Staff' },
-      { user_id: 4916, name: 'Dr. Reham Osman', title: 'Dr.', role: 'Module Specialist', department: 'Academic Staff' },
-      { user_id: 6496, name: 'Prof. Dr. Gehan Safwat', title: 'Prof. Dr.', role: 'Dean (Advisor)', department: "Dean's Executive Office" }
-    ]
+    members: []
   },
   {
     id: 5,
@@ -181,12 +155,7 @@ export const OFFICIAL_FACULTY_COMMITTEES: FacultyCommittee[] = [
     pillar_name: 'Scientific Research & Postgraduate Studies',
     icon: '🔬',
     color: '#ec4899',
-    members: [
-      { user_id: 6496, name: 'Prof. Dr. Gehan Safwat', title: 'Prof. Dr.', role: 'Council Chair / Dean', department: "Dean's Executive Office" },
-      { user_id: 13480, name: 'Prof. Dr. Khaled El-Din', title: 'Prof. Dr.', role: 'Research Secretary', department: 'Academic Staff' },
-      { user_id: 14191, name: 'Prof. Dr. Rania Amer', title: 'Prof. Dr.', role: 'Senior Research Fellow', department: 'Academic Staff' },
-      { user_id: 6835, name: 'Assoc. Prof. Dr. Sherif Shawky', title: 'Assoc. Prof. Dr.', role: 'Ethics Reviewer', department: 'Academic Staff' }
-    ]
+    members: []
   },
   {
     id: 6,
@@ -212,13 +181,7 @@ export const OFFICIAL_FACULTY_COMMITTEES: FacultyCommittee[] = [
     pillar_name: 'Student Academic Advising & Support Services',
     icon: '👥',
     color: '#06b6d4',
-    members: [
-      { user_id: 6591, name: 'Prof. Dr. Amr Ageez', title: 'Prof. Dr.', role: 'Committee Chair / Vice Dean', department: "Dean's Executive Office" },
-      { user_id: 6417, name: 'Dr. Tamer Salem', title: 'Dr.', role: 'Chief Academic Advisor', department: 'Academic Staff' },
-      { user_id: 9580, name: 'Dr. Heba Gamal', title: 'Dr.', role: 'Advising Lead', department: 'Academic Staff' },
-      { user_id: 15714, name: 'Ms. Aya Tarek', title: 'Senior TA', role: 'Student Liaison Officer', department: 'Assisting Staff (TAs & LAs)' },
-      { user_id: 14686, name: 'Ms. Menna Hussein', title: 'Senior Registrar', role: 'Student Records Secretary', department: 'Academic Administration' }
-    ]
+    members: []
   },
   {
     id: 7,
@@ -244,11 +207,81 @@ export const OFFICIAL_FACULTY_COMMITTEES: FacultyCommittee[] = [
     pillar_name: 'Planning, Outreach & Community Engagement',
     icon: '🌍',
     color: '#14b8a6',
-    members: [
-      { user_id: 14237, name: 'Assoc. Prof. Dr. Mostafa El-Deeb', title: 'Assoc. Prof. Dr.', role: 'Committee Chair', department: 'Academic Staff' },
-      { user_id: 12698, name: 'Dr. Radwa Ahmed', title: 'Dr.', role: 'Outreach Coordinator', department: 'Academic Staff' },
-      { user_id: 14686, name: 'Ms. Menna Hussein', title: 'Senior Registrar', role: 'Logistics Coordinator', department: 'Academic Administration' },
-      { user_id: 15684, name: 'Mr. Omar Khaled', title: 'Research Specialist', role: 'Event Coordinator', department: 'Laboratories & Research Stations' }
-    ]
+    members: []
+  },
+  {
+    id: 8,
+    code: 'PDEC',
+    name: 'Presidential Delegation Team',
+    name_ar: 'فريق الوفود الرئاسية بالجامعة',
+    category: 'delegation',
+    decree_ref: 'Dean Executive Mandate - University Presidency Liaison',
+    chair_id: 6496,
+    chair_name: 'Prof. Dr. Gehan Safwat',
+    chair_title: 'Dean of Faculty',
+    rapporteur_id: 6591,
+    rapporteur_name: 'Prof. Dr. Amr Ageez',
+    rapporteur_title: 'Vice Dean for Academic Affairs',
+    description: 'Faculty representatives who meet with the University President as official delegations. Members can declare their participation here to coordinate delegation briefings and presidential meeting records.',
+    mandates: [
+      'Represent the Faculty of Biotechnology in official meetings with the University President',
+      'Prepare pre-presidential briefing dossiers and post-presidential action follow-ups',
+      'Coordinate strategic faculty proposals and executive approvals with University leadership'
+    ],
+    pillar_code: 'A',
+    pillar_name: 'Executive Leadership & Presidential Coordination',
+    icon: '🤝',
+    color: '#8b5cf6',
+    members: []
+  },
+  {
+    id: 9,
+    code: 'NAT',
+    name: 'National Accreditation Team',
+    name_ar: 'فريق الاعتماد القومي (NAQAAE)',
+    category: 'accreditation',
+    decree_ref: 'NAQAAE Institutional & Program Accreditation Mandate',
+    chair_id: 6496,
+    chair_name: 'Prof. Dr. Gehan Safwat',
+    chair_title: 'Dean of Faculty',
+    rapporteur_id: 6591,
+    rapporteur_name: 'Prof. Dr. Amr Ageez',
+    rapporteur_title: 'Vice Dean for Academic Affairs',
+    description: 'National Accreditation Team responsible for delivering accreditation awareness, self-study preparation, and compliance sessions to faculty staff and students.',
+    mandates: [
+      'Deliver National Accreditation (NAQAAE) orientation and awareness sessions to staff and students',
+      'Guide departments on accreditation standards, evidence files, and self-study documentation',
+      'Track national accreditation readiness milestones and peer-review visits'
+    ],
+    pillar_code: 'E',
+    pillar_name: 'National Accreditation & Institutional Compliance',
+    icon: '🏅',
+    color: '#2563eb',
+    members: []
+  },
+  {
+    id: 10,
+    code: 'QAT',
+    name: 'Quality Assurance Team',
+    name_ar: 'فريق ضمان الجودة بالكلية',
+    category: 'quality_assurance',
+    decree_ref: 'Faculty Quality Assurance Unit Charter',
+    chair_id: 6496,
+    chair_name: 'Prof. Dr. Gehan Safwat',
+    chair_title: 'Dean of Faculty',
+    rapporteur_id: 6591,
+    rapporteur_name: 'Prof. Dr. Amr Ageez',
+    rapporteur_title: 'Vice Dean for Academic Affairs',
+    description: 'Quality Assurance Team responsible for delivering rubric design, ILO/CLO mapping, course file, and quality assurance training sessions to faculty staff and students.',
+    mandates: [
+      'Deliver Quality Assurance training, rubric design, and course specification sessions to people',
+      'Support faculty with ILO/CLO alignment, exam blueprints, and continuous improvement reports',
+      'Publish session materials and official records of QA briefings'
+    ],
+    pillar_code: 'B',
+    pillar_name: 'Quality Assurance & Academic Standards',
+    icon: '✅',
+    color: '#10b981',
+    members: []
   }
 ];
