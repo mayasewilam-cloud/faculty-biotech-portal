@@ -80,12 +80,8 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
     );
   };
 
-  const myCommittees = committees.filter(isUserInCommittee);
-  const canInitiateAnyCommitteeSession = isDeanOrAdmin || myCommittees.length > 0;
-  const defaultActionCommittee = isDeanOrAdmin ? committees[0] : myCommittees[0];
-
   const visibleCommittees = committees.filter(
-    c => c.category !== 'accreditation' && c.category !== 'quality_assurance'
+    c => c.category !== 'accreditation' && c.category !== 'quality_assurance' && c.code !== 'QAAC'
   );
 
   const standingCount = visibleCommittees.filter(c => c.category === 'standing').length;
@@ -131,69 +127,15 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                 padding: '3px 12px',
                 borderRadius: '999px',
               }}>
-                {committees.length} Statutory Bodies
+                {visibleCommittees.length} Statutory Bodies
               </span>
             </div>
             <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-              Institutional governance bodies established under University and Faculty Council bylaws. Chaired by the Dean or executive leadership, these committees govern quality assurance, examination moderation, biosafety protocols, academic advising, and curriculum benchmarking.
+              Institutional governance bodies established under University and Faculty Council bylaws. Declare your membership on any committee or Presidential Delegation below to coordinate meetings, info sessions, and MoMs.
             </p>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
-            {canInitiateAnyCommitteeSession && defaultActionCommittee && (
-              <>
-                <button
-                  className="btn btn-secondary"
-                  onClick={() => {
-                    if (onScheduleMeetingWithDean) {
-                      onScheduleMeetingWithDean(defaultActionCommittee);
-                    } else {
-                      onScheduleCommitteeMeeting(defaultActionCommittee);
-                    }
-                  }}
-                  style={{
-                    padding: '9px 16px',
-                    fontWeight: 700,
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '7px',
-                    color: 'var(--accent-blue)',
-                    borderColor: 'rgba(59, 130, 246, 0.4)',
-                    backgroundColor: 'rgba(59, 130, 246, 0.08)',
-                    fontSize: '0.85rem'
-                  }}
-                  title="Schedule an executive meeting with Dean Prof. Dr. Gehan Safwat"
-                >
-                  <Calendar size={16} />
-                  <span>{isDeanOrAdmin ? "Meet with Committee" : "Meet with Prof. Gehan"}</span>
-                </button>
-
-                <button
-                  className="btn btn-secondary"
-                  onClick={() => {
-                    if (onScheduleInformationSession) {
-                      onScheduleInformationSession(defaultActionCommittee);
-                    } else {
-                      onScheduleCommitteeMeeting(defaultActionCommittee);
-                    }
-                  }}
-                  style={{
-                    padding: '9px 16px',
-                    fontWeight: 700,
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '7px',
-                    color: '#10b981',
-                    borderColor: 'rgba(16, 185, 129, 0.4)',
-                    backgroundColor: 'rgba(16, 185, 129, 0.08)',
-                    fontSize: '0.85rem'
-                  }}
-                  title="Schedule an information or briefing session for faculty and students"
-                >
-                  <span>📢 Info Session to People</span>
-                </button>
-              </>
-            )}
 
             {isDeanOrAdmin && (
               <>
@@ -269,7 +211,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
               onClick={() => setCategoryFilter('all')}
               style={{ fontSize: '0.785rem', padding: '6px 14px' }}
             >
-              All Committees ({committees.length})
+              All Committees ({visibleCommittees.length})
             </button>
             <button
               type="button"

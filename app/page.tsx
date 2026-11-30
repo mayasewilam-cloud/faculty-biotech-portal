@@ -58,7 +58,6 @@ import { Header } from '@/components/navigation/Header';
 import { AnalyticsView } from '@/components/views/AnalyticsView';
 import { LogsView } from '@/components/views/LogsView';
 import { StaffView } from '@/components/views/StaffView';
-import { HatsView } from '@/components/views/HatsView';
 import { CommitteesView } from '@/components/views/CommitteesView';
 import { AccreditationQAView } from '@/components/views/AccreditationQAView';
 import { MeetingsView } from '@/components/views/MeetingsView';
@@ -181,7 +180,7 @@ export default function DashboardPage() {
   const isDean = isSuperAdmin || currentUser?.role === 'dean' || currentUser?.role === 'vice_dean';
 
   // Tabs: Overview (Dean), Tasks, Committees & Meetings (governance), Calendar, Analytics, Logs, Staff
-  const [activeTab, setActiveTab] = useState<'overview' | 'hats' | 'tasks' | 'governance' | 'committees' | 'accreditation_qa' | 'meetings' | 'calendar' | 'weekly_report' | 'analytics' | 'logs' | 'staff'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'tasks' | 'governance' | 'committees' | 'accreditation_qa' | 'meetings' | 'calendar' | 'weekly_report' | 'analytics' | 'logs' | 'staff'>('overview');
 
   // Confidential Submission Requests & Review State
   const [isCreateSubmissionModalOpen, setIsCreateSubmissionModalOpen] = useState(false);
@@ -2224,7 +2223,7 @@ export default function DashboardPage() {
                   padding: '1px 7px',
                 }}
               >
-                {committees.filter(c => c.category !== 'accreditation' && c.category !== 'quality_assurance').length}
+                {committees.filter(c => c.category !== 'accreditation' && c.category !== 'quality_assurance' && c.code !== 'QAAC').length}
               </span>
             </button>
 
@@ -2484,38 +2483,10 @@ export default function DashboardPage() {
           />
         )}
 
-        {/* HATS VIEW REMOVED — REDIRECTS TO COMMITTEES */}
-        {activeTab === 'hats' && (
-          <HatsView
-            hats={hats}
-            tasks={tasks}
-            currentUser={currentUser}
-            hatSearchQuery={hatSearchQuery}
-            setHatSearchQuery={setHatSearchQuery}
-            onOpenCreateHat={handleOpenCreateHat}
-            onOpenEditHat={handleOpenEditHat}
-            onDeleteHat={handleDeleteHat}
-            onQuickDispatchToHat={handleQuickDispatchToHat}
-            onOpenAddMember={handleOpenAddMember}
-            onRemoveMemberFromHat={handleRemoveMemberFromHat}
-            onViewHatTasks={(hatId) => {
-              setHatFilter(String(hatId));
-              setActiveTab('tasks');
-            }}
-          />
-        )}
-
         {/* TAB: OFFICIAL STANDING COMMITTEES */}
         {(activeTab === 'governance' || activeTab === 'committees') && (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             <div>
-              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '20px', paddingBottom: '12px', borderBottom: '2px solid rgba(234,179,8,0.3)' }}>
-                <Award size={20} style={{ color: '#eab308' }} />
-                <h3 style={{ margin: 0, fontSize: '1.15rem', fontWeight: 800 }}>Official Standing Committees</h3>
-                <span style={{ fontSize: '0.75rem', fontWeight: 700, padding: '2px 8px', borderRadius: '999px', background: 'rgba(234,179,8,0.15)', color: '#eab308' }}>
-                  {committees.length} Statutory Bodies
-                </span>
-              </div>
               <CommitteesView
                 committees={committees}
                 currentUser={currentUser}

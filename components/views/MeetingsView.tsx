@@ -54,7 +54,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
   initialSearchQuery = '',
 }) => {
   const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
-  const [meetingSection, setMeetingSection] = useState<'upcoming' | 'past' | 'records'>('records');
+  const [meetingSection, setMeetingSection] = useState<'upcoming' | 'records'>('records');
   const [typeFilter, setTypeFilter] = useState<'all' | 'committee' | 'faculty_board' | 'departmental' | 'presidential_delegation'>('all');
 
   useEffect(() => {
@@ -107,15 +107,13 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
     );
   };
 
-  const upcomingCount = meetings.filter(m => m.date && new Date(m.date) >= todayStart).length;
-  const pastCount = meetings.filter(m => m.date && new Date(m.date) < todayStart).length;
+  const upcomingCount = meetings.filter(m => (m.date && new Date(m.date) >= todayStart) || m.status === 'pending_dean_approval').length;
   const recordsCount = meetings.filter(isDocumentedRecord).length;
 
   // Filtered meetings
   const filteredMeetings = meetings.filter(m => {
     if (meetingSection === 'records' && !isDocumentedRecord(m)) return false;
-    if (meetingSection === 'upcoming' && m.date && new Date(m.date) < todayStart) return false;
-    if (meetingSection === 'past' && m.date && new Date(m.date) >= todayStart) return false;
+    if (meetingSection === 'upcoming' && !(m.status === 'pending_dean_approval' || (m.date && new Date(m.date) >= todayStart))) return false;
     if (typeFilter !== 'all' && m.type !== typeFilter) return false;
     if (!searchQuery.trim()) return true;
 
@@ -260,7 +258,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
           </div>
         </div>
 
-        {/* Clear Meeting Section Tabs: Record of Meetings | Past Meetings | Upcoming */}
+        {/* Clear Meeting Section Tabs: Record of Meetings | Upcoming & Pending */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '16px', paddingBottom: '12px', borderBottom: '1px solid var(--border)' }}>
           <button
             type="button"
@@ -272,19 +270,11 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
           </button>
           <button
             type="button"
-            className={`btn btn-sm ${meetingSection === 'past' ? 'btn-primary' : 'btn-secondary'}`}
-            onClick={() => setMeetingSection('past')}
-            style={{ fontWeight: 800, padding: '7px 14px', borderRadius: '8px' }}
-          >
-            🕒 Past Meetings ({pastCount})
-          </button>
-          <button
-            type="button"
             className={`btn btn-sm ${meetingSection === 'upcoming' ? 'btn-primary' : 'btn-secondary'}`}
             onClick={() => setMeetingSection('upcoming')}
             style={{ fontWeight: 800, padding: '7px 14px', borderRadius: '8px' }}
           >
-            📅 Upcoming &amp; Active ({upcomingCount})
+            📅 Upcoming &amp; Pending ({upcomingCount})
           </button>
         </div>
 
