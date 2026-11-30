@@ -447,6 +447,25 @@ export async function ensurePgSchemaAndSeed(seeds: {
         }
         await client.query(`SELECT setval(pg_get_serial_sequence('committees', 'id'), COALESCE((SELECT MAX(id) FROM committees), 1))`, []);
       }
+
+      // One-time migration: clear legacy seeded decree/chair/rapporteur/mandates on 1..10 so committee chairs can set them
+      const ecbRes = await client.query(`SELECT decree_ref, chair_name FROM committees WHERE code = 'ECB'`, []);
+      const ecbRow = ecbRes.rows[0];
+      if (ecbRow && (ecbRow.decree_ref === 'Faculty Council Statutory Bylaw - Article 42' || ecbRow.chair_name === 'Prof. Dr. Ahmed Aref')) {
+        await client.query(
+          `UPDATE committees
+           SET decree_ref = '',
+               chair_id = 0,
+               chair_name = '',
+               chair_title = '',
+               rapporteur_id = 0,
+               rapporteur_name = '',
+               rapporteur_title = '',
+               mandates = '[]'
+           WHERE id <= 10`,
+          []
+        );
+      }
     }
 
     // Seed Fall 2026 Tasks if empty

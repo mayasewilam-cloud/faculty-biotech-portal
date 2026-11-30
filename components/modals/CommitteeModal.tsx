@@ -60,11 +60,11 @@ export const CommitteeModal: React.FC<CommitteeModalProps> = ({
       setNameAr('');
       setCode('');
       setCategory('standing');
-      setDecreeRef('Faculty Council Decree - Statutory Academic Mandate');
-      setChairName(currentUser?.full_name || 'Prof. Dr. Gehan Safwat');
-      setChairTitle(currentUser?.title || 'Dean of Faculty');
-      setRapporteurName('Prof. Dr. Amr Ageez');
-      setRapporteurTitle('Vice Dean for Academic Affairs');
+      setDecreeRef('');
+      setChairName('');
+      setChairTitle('');
+      setRapporteurName('');
+      setRapporteurTitle('');
       setDescription('');
       setMandatesText('');
       setPillarCode('E');

@@ -126,7 +126,6 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
 
             {isDeanOrAdmin && (
-              <>
                 <button
                   type="button"
                   className="btn btn-secondary"
@@ -146,27 +145,27 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                   <Upload size={15} />
                   <span>Import File / CSV</span>
                 </button>
-
-                <button
-                  className="btn btn-primary"
-                  onClick={onOpenCreateCommittee}
-                style={{
-                  background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)',
-                  borderColor: '#2563eb',
-                  boxShadow: '0 4px 16px rgba(59, 130, 246, 0.35)',
-                  padding: '9px 16px',
-                  fontWeight: 700,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  fontSize: '0.85rem'
-                }}
-              >
-                <Plus size={16} />
-                <span>Create Official Committee</span>
-              </button>
-              </>
             )}
+
+            <button
+              className="btn btn-primary"
+              onClick={onOpenCreateCommittee}
+              style={{
+                background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)',
+                borderColor: '#2563eb',
+                boxShadow: '0 4px 16px rgba(59, 130, 246, 0.35)',
+                padding: '9px 16px',
+                fontWeight: 700,
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                fontSize: '0.85rem'
+              }}
+              title="Add a committee if it is not listed"
+            >
+              <Plus size={16} />
+              <span>Add Committee</span>
+            </button>
           </div>
         </div>
 
@@ -249,11 +248,9 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
               ? `No official committees match "${searchQuery}". Try clearing search filters.`
               : 'No committees configured in this category.'}
           </p>
-          {isDeanOrAdmin && (
             <button className="btn btn-primary" onClick={onOpenCreateCommittee}>
-              + Create Committee
+              + Add Committee
             </button>
-          )}
         </div>
       ) : (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 380px), 1fr))', gap: '22px' }}>
@@ -338,12 +335,12 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                         </button>
                       )
                     )}
-                    {isDeanOrAdmin && (
+                    {(isDeanOrAdmin || isUserInCommittee(comm)) && (
                       <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
                       <button
                         type="button"
                         onClick={() => onOpenEditCommittee(comm)}
-                        title="Edit Committee"
+                        title="Edit Committee (Decree, Chair, Rapporteur & Mandates)"
                         style={{
                           background: 'var(--bg-inset)',
                           border: '1px solid var(--border)',
@@ -355,6 +352,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                       >
                         <Edit2 size={14} />
                       </button>
+                      {isDeanOrAdmin && (
                       <button
                         type="button"
                         onClick={() => setCommitteeToDelete({ id: comm.id, name: comm.name })}
@@ -370,6 +368,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                       >
                         <Trash2 size={14} />
                       </button>
+                      )}
                       </div>
                     )}
                   </div>
@@ -409,8 +408,8 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                   </div>
                 )}
 
-                {/* Leadership: Chair & Rapporteur (hidden for self-declared Delegation groups) */}
-                {comm.category !== 'delegation' && (
+                {/* Leadership: Chair & Rapporteur (shown once set by committee chair or Dean) */}
+                {comm.category !== 'delegation' && (comm.chair_name || comm.rapporteur_name) && (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '10px', marginBottom: '16px' }}>
                   <div style={{ padding: '10px 12px', background: 'var(--status-progress-bg)', borderRadius: '8px', border: '1px solid var(--status-progress-border)' }}>
                     <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'var(--status-progress)', fontWeight: 800 }}>Committee Chair</div>

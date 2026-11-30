@@ -8,6 +8,7 @@ import {
   deleteCommittee,
 } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
+import { isDeanOrAdmin, isUserInCommittee } from '@/lib/permissions';
 
 // GET /api/committees: Return official standing committees of the Faculty of Biotechnology
 export async function GET(req: Request) {
@@ -38,24 +39,12 @@ export async function GET(req: Request) {
   }
 }
 
-// POST /api/committees: Create new official faculty committee
+// POST /api/committees: Create new faculty committee (any authenticated user can add a missing committee)
 export async function POST(req: Request) {
   try {
     const user = await getCurrentUser();
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
-    const isAuthorized =
-      user.role === 'admin' ||
-      user.id === 99 ||
-      user.id === 6496 ||
-      user.id === 6591 ||
-      user.role === 'dean' ||
-      user.role === 'vice_dean';
-
-    if (!isAuthorized) {
-      return NextResponse.json({ error: 'Permission denied. Only Dean or Vice Dean can create official faculty committees.' }, { status: 403 });
     }
 
     const body = await req.json();
@@ -65,12 +54,12 @@ export async function POST(req: Request) {
       code,
       category = 'standing',
       decree_ref = '',
-      chair_id = user.id,
-      chair_name = user.full_name,
-      chair_title = user.title || 'Dean of Faculty',
-      rapporteur_id = user.id,
-      rapporteur_name = user.full_name,
-      rapporteur_title = 'Committee Rapporteur',
+      chair_id = 0,
+      chair_name = '',
+      chair_title = '',
+      rapporteur_id = 0,
+      rapporteur_name = '',
+      rapporteur_title = '',
       description = '',
       mandates = [],
       pillar_code = 'A',
@@ -84,25 +73,37 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Committee name and unique code are required' }, { status: 400 });
     }
 
+    const initialMembers = Array.isArray(members) && members.length > 0
+      ? members
+      : [
+          {
+            user_id: user.id,
+            name: user.title ? `${user.title} ${user.full_name}`.trim() : user.full_name,
+            title: user.title || 'Faculty Member',
+            role: 'Member',
+            department: user.department || 'Academic Staff',
+          },
+        ];
+
     const created = await createCommittee({
       name: name.trim(),
       name_ar: name_ar.trim(),
       code: code.trim().toUpperCase(),
       category,
       decree_ref: decree_ref.trim(),
-      chair_id: Number(chair_id),
-      chair_name,
-      chair_title,
-      rapporteur_id: Number(rapporteur_id),
-      rapporteur_name,
-      rapporteur_title,
+      chair_id: Number(chair_id) || 0,
+      chair_name: chair_name.trim(),
+      chair_title: chair_title.trim(),
+      rapporteur_id: Number(rapporteur_id) || 0,
+      rapporteur_name: rapporteur_name.trim(),
+      rapporteur_title: rapporteur_title.trim(),
       description: description.trim(),
       mandates: Array.isArray(mandates) ? mandates : [],
       pillar_code,
       pillar_name,
       icon,
       color,
-      members: Array.isArray(members) ? members : [],
+      members: initialMembers,
     });
 
     return NextResponse.json({ success: true, committee: created }, { status: 201 });
@@ -155,16 +156,10 @@ export async function PUT(req: Request) {
       return NextResponse.json({ success: true, committee: updated });
     }
 
-    const isAuthorized =
-      user.role === 'admin' ||
-      user.id === 99 ||
-      user.id === 6496 ||
-      user.id === 6591 ||
-      user.role === 'dean' ||
-      user.role === 'vice_dean';
+    const isAuthorized = isDeanOrAdmin(user) || isUserInCommittee(user, existing);
 
     if (!isAuthorized) {
-      return NextResponse.json({ error: 'Permission denied. Only Dean or Vice Dean can modify official committees.' }, { status: 403 });
+      return NextResponse.json({ error: 'Permission denied. Only committee members/chair or Dean/Admin can edit committee details.' }, { status: 403 });
     }
 
     // Member management actions

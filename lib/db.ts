@@ -485,15 +485,34 @@ async function ensureInitialized(): Promise<void> {
       if (Array.isArray(disk.meetings)) g.__memoryMeetings = disk.meetings;
       if (Array.isArray(disk.committees)) {
         const hasSelfDeclareTeams = disk.committees.some((c: any) => c.code === 'PDEC');
+        let loadedCommittees = disk.committees;
         if (!hasSelfDeclareTeams) {
-          const cleared = disk.committees.map((c: any) => (c.id <= 7 ? { ...c, members: [] } : c));
+          const cleared = loadedCommittees.map((c: any) => (c.id <= 7 ? { ...c, members: [] } : c));
           const missing = OFFICIAL_FACULTY_COMMITTEES.filter(
             (seed) => !cleared.some((c: any) => c.code === seed.code)
           );
-          g.__memoryCommittees = [...cleared, ...missing];
-        } else {
-          g.__memoryCommittees = disk.committees;
+          loadedCommittees = [...cleared, ...missing];
         }
+        // Clear legacy decree/chair/rapporteur/mandates on seeded committees so chairs can set them
+        const ecb = loadedCommittees.find((c: any) => c.code === 'ECB');
+        if (ecb && (ecb.decree_ref === 'Faculty Council Statutory Bylaw - Article 42' || ecb.chair_name === 'Prof. Dr. Ahmed Aref')) {
+          loadedCommittees = loadedCommittees.map((c: any) =>
+            c.id <= 10
+              ? {
+                  ...c,
+                  decree_ref: '',
+                  chair_id: 0,
+                  chair_name: '',
+                  chair_title: '',
+                  rapporteur_id: 0,
+                  rapporteur_name: '',
+                  rapporteur_title: '',
+                  mandates: [],
+                }
+              : c
+          );
+        }
+        g.__memoryCommittees = loadedCommittees;
       }
       if (Array.isArray(disk.push_subscriptions)) g.__memorySubscriptions = disk.push_subscriptions;
       if (Array.isArray(disk.dean_availability_slots)) g.__memoryDeanSlots = disk.dean_availability_slots;
