@@ -259,7 +259,7 @@ export interface Meeting {
   coordinator_id?: number | null;
   coordinator_name?: string | null;
   rejection_reason?: string | null;
-  status: 'draft' | 'approved' | 'action_items_pending' | 'completed' | 'pending_dean_approval' | 'rejected';
+  status: 'draft' | 'scheduled' | 'approved' | 'action_items_pending' | 'completed' | 'pending_dean_approval' | 'rejected';
   created_at: string;
   created_by_id: number;
   created_by_name: string;

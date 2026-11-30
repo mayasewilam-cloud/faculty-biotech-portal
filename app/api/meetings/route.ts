@@ -51,6 +51,7 @@ export async function POST(req: Request) {
       title,
       type = 'departmental',
       committee_id = null,
+      committee_name = null,
       hat_id = null,
       hat_name = null,
       date = new Date().toISOString(),
@@ -116,6 +117,8 @@ export async function POST(req: Request) {
     const newMeeting = await createMeeting({
       title: title.trim(),
       type,
+      committee_id: committee_id ? Number(committee_id) : null,
+      committee_name: committee_name || null,
       hat_id: hat_id ? Number(hat_id) : null,
       hat_name,
       date: initialDate,
@@ -187,6 +190,8 @@ export async function POST(req: Request) {
         const child = await createMeeting({
           title: `${title.trim()} (Session #${i + 1})`,
           type,
+          committee_id: committee_id ? Number(committee_id) : null,
+          committee_name: committee_name || null,
           hat_id: hat_id ? Number(hat_id) : null,
           hat_name,
           date: nextDate.toISOString(),

@@ -10,6 +10,7 @@ import {
   MapPin,
   Plus,
   Search,
+  Trash2,
   UserCheck,
   UserMinus,
   UserPlus,
@@ -26,6 +27,7 @@ interface AccreditationQAViewProps {
   onRecordSessionMoM: (team: FacultyCommittee) => void;
   onOpenInspectMoM: (meeting: Meeting) => void;
   onOpenEditMeeting?: (meeting: Meeting) => void;
+  onDeleteMeeting?: (meetingId: number, meetingTitle: string) => void;
 }
 
 export const AccreditationQAView: React.FC<AccreditationQAViewProps> = ({
@@ -38,6 +40,7 @@ export const AccreditationQAView: React.FC<AccreditationQAViewProps> = ({
   onRecordSessionMoM,
   onOpenInspectMoM,
   onOpenEditMeeting,
+  onDeleteMeeting,
 }) => {
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'accreditation' | 'quality_assurance'>('all');
   const [searchQuery, setSearchQuery] = useState('');
@@ -411,6 +414,17 @@ export const AccreditationQAView: React.FC<AccreditationQAViewProps> = ({
                         style={{ fontWeight: 700 }}
                       >
                         Edit
+                      </button>
+                    )}
+                    {(isDeanOrAdmin || session.created_by_id === currentUser?.id) && onDeleteMeeting && (
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-secondary"
+                        onClick={() => onDeleteMeeting(session.id, session.title)}
+                        style={{ color: 'var(--status-overdue)', borderColor: 'var(--status-overdue-border)', padding: '6px 10px' }}
+                        title="Delete Session"
+                      >
+                        <Trash2 size={14} />
                       </button>
                     )}
                   </div>

@@ -421,7 +421,8 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                   </div>
                 )}
 
-                {/* Leadership: Chair & Rapporteur */}
+                {/* Leadership: Chair & Rapporteur (hidden for self-declared Delegation groups) */}
+                {comm.category !== 'delegation' && (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '10px', marginBottom: '16px' }}>
                   <div style={{ padding: '10px 12px', background: 'var(--status-progress-bg)', borderRadius: '8px', border: '1px solid var(--status-progress-border)' }}>
                     <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'var(--status-progress)', fontWeight: 800 }}>Committee Chair</div>
@@ -435,6 +436,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                     <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '2px', fontWeight: 500 }}>{comm.rapporteur_title}</div>
                   </div>
                 </div>
+                )}
 
                 {/* Mandates */}
                 {comm.mandates && comm.mandates.length > 0 && (

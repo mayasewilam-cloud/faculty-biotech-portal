@@ -67,8 +67,6 @@ import { BulkStatusModal } from '@/components/modals/BulkStatusModal';
 import { BulkPriorityModal } from '@/components/modals/BulkPriorityModal';
 import { UpdateTaskModal } from '@/components/modals/UpdateTaskModal';
 import { TaskInspectionDrawer } from '@/components/modals/TaskInspectionDrawer';
-import { HatModal } from '@/components/modals/HatModal';
-import { AddMemberModal } from '@/components/modals/AddMemberModal';
 import { MomInspectionModal } from '@/components/modals/MomInspectionModal';
 import { NewMeetingModal } from '@/components/modals/NewMeetingModal';
 import { CommitteeModal } from '@/components/modals/CommitteeModal';
@@ -2743,6 +2741,7 @@ export default function DashboardPage() {
               setEditingMeeting(meeting);
               setIsCreateMeetingOpen(true);
             }}
+            onDeleteMeeting={handleDeleteMeeting}
           />
         )}
 
@@ -3025,49 +3024,6 @@ export default function DashboardPage() {
         currentUser={currentUser}
         allUsers={allUsers}
         onSubTaskCreated={fetchTasks}
-      />
-
-      {/* MODAL: CREATE OR EDIT HAT GROUP */}
-      <HatModal
-        isOpen={isCreateHatOpen || isEditHatOpen}
-        isEdit={isEditHatOpen}
-        onClose={() => {
-          setIsCreateHatOpen(false);
-          setIsEditHatOpen(false);
-        }}
-        onSubmit={handleSaveHat}
-        hatFormName={hatFormName}
-        setHatFormName={setHatFormName}
-        hatFormDesc={hatFormDesc}
-        setHatFormDesc={setHatFormDesc}
-        hatFormIcon={hatFormIcon}
-        setHatFormIcon={setHatFormIcon}
-        hatFormColor={hatFormColor}
-        setHatFormColor={setHatFormColor}
-        isSavingHat={isSavingHat}
-      />
-
-      {/* MODAL: ADD MEMBER TO HAT */}
-      <AddMemberModal
-        isOpen={isAddMemberOpen && !!targetHatForMember}
-        onClose={() => setIsAddMemberOpen(false)}
-        targetHat={targetHatForMember}
-        onSubmit={handleAddMemberToHat}
-        memberSearchQuery={memberSearchQuery}
-        setMemberSearchQuery={setMemberSearchQuery}
-        newMemberUserId={newMemberUserId}
-        setNewMemberUserId={setNewMemberUserId}
-        newMemberRoleInHat={newMemberRoleInHat}
-        setNewMemberRoleInHat={setNewMemberRoleInHat}
-        leadershipUsers={leadershipUsers}
-        profUsers={profUsers}
-        drUsers={drUsers}
-        laUsers={laUsers}
-        taUsers={taUsers}
-        raN112Users={raN112Users}
-        prototypingRaUsers={prototypingRaUsers}
-        adminCadreUsers={adminCadreUsers}
-        isAddingMember={isAddingMember}
       />
 
       {/* MODAL: MINUTES OF MEETING (MoM) VIEWER */}

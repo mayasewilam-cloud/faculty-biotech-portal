@@ -264,6 +264,12 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
           };
         });
 
+      const isUnrecordedScheduled =
+        editingMeeting?.status === 'scheduled' &&
+        !minutesBody.trim() &&
+        cleanDecisions.length === 0 &&
+        cleanActionItems.length === 0;
+
       const payload = {
         title: title.trim(),
         type,
@@ -281,7 +287,11 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
         minutes_body: minutesBody.trim(),
         decisions: cleanDecisions,
         action_items: cleanActionItems,
-        status: cleanActionItems.length > 0 ? 'action_items_pending' : 'approved',
+        status: isUnrecordedScheduled
+          ? 'scheduled'
+          : cleanActionItems.length > 0
+          ? 'action_items_pending'
+          : 'approved',
         recurrence: recurrencePattern !== 'none' ? {
           pattern: recurrencePattern,
           interval: recurrencePattern === 'biweekly' ? 2 : 1,
