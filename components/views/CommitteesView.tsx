@@ -69,6 +69,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
   const [committeeToDelete, setCommitteeToDelete] = useState<{ id: number; name: string } | null>(null);
   const [selectedCommitteeForRecords, setSelectedCommitteeForRecords] = useState<FacultyCommittee | null>(null);
   const [committeeMeetingsTab, setCommitteeMeetingsTab] = useState<'upcoming' | 'past' | 'records'>('records');
+  const [expandedCommitteeIds, setExpandedCommitteeIds] = useState<Record<number, boolean>>({});
 
   const isDeanOrAdmin = checkDeanOrAdmin(currentUser);
 
@@ -121,12 +122,9 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                 padding: '3px 12px',
                 borderRadius: '999px',
               }}>
-                {visibleCommittees.length} Statutory Bodies
+                {visibleCommittees.length} Bodies
               </span>
             </div>
-            <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-              Institutional governance bodies established under University and Faculty Council bylaws. Declare your membership on any committee or Presidential Delegation below to coordinate meetings, info sessions, and MoMs.
-            </p>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap' }}>
@@ -426,64 +424,133 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                   </p>
                 )}
 
-                {/* Legal Decree Reference */}
-                {comm.decree_ref && (
-                  <div style={{
-                    padding: '8px 14px',
-                    background: 'var(--bg-inset)',
-                    borderRadius: '8px',
-                    borderLeft: `3px solid ${comm.color || '#3b82f6'}`,
-                    border: '1px solid var(--border)',
-                    borderLeftWidth: '4px',
-                    marginBottom: '16px',
-                    fontSize: '0.85rem',
-                    color: 'var(--text-secondary)',
-                    lineHeight: 1.5,
-                  }}>
-                    <span style={{ fontWeight: 800, color: 'var(--text-main)' }}>Decree: </span>
-                    {comm.decree_ref}
-                  </div>
-                )}
+                {/* Collapsible Details & Deliverables Toggle */}
+                {(() => {
+                  const commTasks = (tasks || []).filter(t => t.committee_id === comm.id);
+                  const pendingTasks = commTasks.filter(t => t.status !== 'done');
+                  const hasDetails = Boolean(
+                    comm.decree_ref ||
+                    (comm.category !== 'delegation' && (comm.chair_name || comm.rapporteur_name)) ||
+                    (comm.mandates && comm.mandates.length > 0) ||
+                    commTasks.length > 0
+                  );
+                  const isExpanded = Boolean(expandedCommitteeIds[comm.id]);
+                  if (!hasDetails) return null;
+                  return (
+                    <div style={{ marginBottom: '14px' }}>
+                      <button
+                        type="button"
+                        onClick={() => setExpandedCommitteeIds(prev => ({ ...prev, [comm.id]: !prev[comm.id] }))}
+                        style={{
+                          width: '100%',
+                          padding: '8px 12px',
+                          borderRadius: '8px',
+                          background: 'var(--bg-inset)',
+                          border: '1px solid var(--border)',
+                          color: 'var(--text-secondary)',
+                          fontSize: '0.78rem',
+                          fontWeight: 700,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        <span>{isExpanded ? '▾ Hide Details & Deliverables' : `▸ Details & Deliverables (${commTasks.length})`}</span>
+                        {pendingTasks.length > 0 && (
+                          <span style={{ fontSize: '0.7rem', background: 'var(--status-pending-bg)', color: 'var(--status-pending)', padding: '1px 7px', borderRadius: '999px' }}>
+                            {pendingTasks.length} Pending
+                          </span>
+                        )}
+                      </button>
 
-                {/* Leadership: Chair & Rapporteur (shown once set by committee chair or Dean) */}
-                {comm.category !== 'delegation' && (comm.chair_name || comm.rapporteur_name) && (
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '10px', marginBottom: '16px' }}>
-                  <div style={{ padding: '10px 12px', background: 'var(--status-progress-bg)', borderRadius: '8px', border: '1px solid var(--status-progress-border)' }}>
-                    <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'var(--status-progress)', fontWeight: 800 }}>Committee Chair</div>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '2px' }}>{comm.chair_name}</div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '2px', fontWeight: 500 }}>{comm.chair_title}</div>
-                  </div>
+                      {isExpanded && (
+                        <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                          {comm.decree_ref && (
+                            <div style={{
+                              padding: '8px 12px',
+                              background: 'var(--bg-inset)',
+                              borderRadius: '8px',
+                              border: '1px solid var(--border)',
+                              borderLeftWidth: '4px',
+                              borderLeftColor: comm.color || '#3b82f6',
+                              fontSize: '0.82rem',
+                              color: 'var(--text-secondary)',
+                            }}>
+                              <strong style={{ color: 'var(--text-main)' }}>Decree: </strong>{comm.decree_ref}
+                            </div>
+                          )}
 
-                  <div style={{ padding: '10px 12px', background: 'var(--status-revision-bg)', borderRadius: '8px', border: '1px solid var(--status-revision-border)' }}>
-                    <div style={{ fontSize: '0.75rem', textTransform: 'uppercase', color: 'var(--status-revision)', fontWeight: 800 }}>Rapporteur</div>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '2px' }}>{comm.rapporteur_name}</div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '2px', fontWeight: 500 }}>{comm.rapporteur_title}</div>
-                  </div>
-                </div>
-                )}
+                          {comm.category !== 'delegation' && (comm.chair_name || comm.rapporteur_name) && (
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 180px), 1fr))', gap: '10px' }}>
+                              <div style={{ padding: '10px 12px', background: 'var(--status-progress-bg)', borderRadius: '8px', border: '1px solid var(--status-progress-border)' }}>
+                                <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', color: 'var(--status-progress)', fontWeight: 800 }}>Committee Chair</div>
+                                <div style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '2px' }}>{comm.chair_name}</div>
+                                <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', marginTop: '2px' }}>{comm.chair_title}</div>
+                              </div>
+                              <div style={{ padding: '10px 12px', background: 'var(--status-revision-bg)', borderRadius: '8px', border: '1px solid var(--status-revision-border)' }}>
+                                <div style={{ fontSize: '0.72rem', textTransform: 'uppercase', color: 'var(--status-revision)', fontWeight: 800 }}>Rapporteur</div>
+                                <div style={{ fontSize: '0.9rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '2px' }}>{comm.rapporteur_name}</div>
+                                <div style={{ fontSize: '0.76rem', color: 'var(--text-secondary)', marginTop: '2px' }}>{comm.rapporteur_title}</div>
+                              </div>
+                            </div>
+                          )}
 
-                {/* Mandates */}
-                {comm.mandates && comm.mandates.length > 0 && (
-                  <div style={{ marginBottom: '16px' }}>
-                    <div style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--text-secondary)', fontWeight: 800, marginBottom: '8px' }}>
-                      Statutory Mandates
-                    </div>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                      {comm.mandates.slice(0, 3).map((mandate, idx) => (
-                        <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
-                          <Check size={16} color={comm.color || '#3b82f6'} style={{ marginTop: '2px', flexShrink: 0 }} />
-                          <span>{mandate}</span>
+                          {comm.mandates && comm.mandates.length > 0 && (
+                            <div>
+                              <div style={{ fontSize: '0.76rem', textTransform: 'uppercase', color: 'var(--text-secondary)', fontWeight: 800, marginBottom: '6px' }}>
+                                Mandates
+                              </div>
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                                {comm.mandates.slice(0, 3).map((mandate, idx) => (
+                                  <div key={idx} style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+                                    <Check size={14} color={comm.color || '#3b82f6'} style={{ marginTop: '2px', flexShrink: 0 }} />
+                                    <span>{mandate}</span>
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+
+                          {commTasks.length > 0 && (
+                            <div style={{ padding: '10px 12px', background: 'var(--bg-inset)', borderRadius: '8px', border: '1px solid var(--border)' }}>
+                              <div style={{ fontSize: '0.76rem', textTransform: 'uppercase', color: 'var(--text-secondary)', fontWeight: 800, marginBottom: '6px' }}>
+                                Deliverables ({commTasks.length})
+                              </div>
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
+                                {commTasks.slice(0, 3).map(task => (
+                                  <div key={task.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.78rem', gap: '8px' }}>
+                                    <span style={{ color: 'var(--text-main)', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '220px' }}>
+                                      • {task.title}
+                                    </span>
+                                    <span style={{ color: task.status === 'done' ? 'var(--status-done)' : 'var(--text-secondary)', fontSize: '0.72rem', flexShrink: 0 }}>
+                                      {task.status === 'done' ? '✓ Done' : new Date(task.deadline).toLocaleDateString()}
+                                    </span>
+                                  </div>
+                                ))}
+                                {commTasks.length > 3 && onViewCommitteeTasks && (
+                                  <button
+                                    type="button"
+                                    onClick={() => onViewCommitteeTasks(comm.id)}
+                                    style={{ background: 'none', border: 'none', color: 'var(--accent-blue)', cursor: 'pointer', fontSize: '0.74rem', textAlign: 'left', padding: '2px 0', fontWeight: 700 }}
+                                  >
+                                    + View all {commTasks.length} deliverables →
+                                  </button>
+                                )}
+                              </div>
+                            </div>
+                          )}
                         </div>
-                      ))}
+                      )}
                     </div>
-                  </div>
-                )}
+                  );
+                })()}
 
-                {/* Appointed Faculty Members */}
-                <div style={{ marginBottom: '18px' }}>
+                {/* Members */}
+                <div style={{ marginBottom: '14px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                    <span style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--text-secondary)', fontWeight: 800 }}>
-                      Official Appointed Members ({comm.members?.length || 0})
+                    <span style={{ fontSize: '0.78rem', textTransform: 'uppercase', color: 'var(--text-secondary)', fontWeight: 800 }}>
+                      Members ({comm.members?.length || 0})
                     </span>
 
                     {isDeanOrAdmin && (
@@ -552,69 +619,6 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                 </div>
               </div>
 
-              {/* Statutory Deliverables & Tasks Block */}
-              {(() => {
-                const commTasks = (tasks || []).filter(t => t.committee_id === comm.id);
-                const pendingTasks = commTasks.filter(t => t.status !== 'done');
-                return (
-                  <div style={{
-                    marginBottom: '16px',
-                    padding: '12px 14px',
-                    background: 'var(--bg-inset)',
-                    borderRadius: '8px',
-                    border: '1px solid var(--border)'
-                  }}>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <FileText size={14} color="var(--accent-blue)" />
-                        <span style={{ fontSize: '0.8rem', textTransform: 'uppercase', color: 'var(--text-secondary)', fontWeight: 800 }}>
-                          Statutory Deliverables ({commTasks.length})
-                        </span>
-                      </div>
-                      {pendingTasks.length > 0 ? (
-                        <span style={{ fontSize: '0.72rem', background: 'var(--status-pending-bg)', color: 'var(--status-pending)', border: '1px solid var(--status-pending-border)', padding: '2px 8px', borderRadius: '999px', fontWeight: 700 }}>
-                          {pendingTasks.length} Pending
-                        </span>
-                      ) : commTasks.length > 0 ? (
-                        <span style={{ fontSize: '0.72rem', background: 'var(--status-done-bg)', color: 'var(--status-done)', border: '1px solid var(--status-done-border)', padding: '2px 8px', borderRadius: '999px', fontWeight: 700 }}>
-                          All Completed
-                        </span>
-                      ) : (
-                        <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>No tasks assigned</span>
-                      )}
-                    </div>
-
-                    {commTasks.length > 0 ? (
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                        {commTasks.slice(0, 3).map(task => (
-                          <div key={task.id} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.8rem', gap: '8px' }}>
-                            <span style={{ color: 'var(--text-main)', fontWeight: 600, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', maxWidth: '240px' }}>
-                              • {task.title}
-                            </span>
-                            <span style={{ color: task.status === 'done' ? 'var(--status-done)' : 'var(--text-secondary)', fontSize: '0.75rem', flexShrink: 0 }}>
-                              {task.status === 'done' ? '✓ Completed' : new Date(task.deadline).toLocaleDateString()}
-                            </span>
-                          </div>
-                        ))}
-                        {commTasks.length > 3 && onViewCommitteeTasks && (
-                          <button
-                            type="button"
-                            onClick={() => onViewCommitteeTasks(comm.id)}
-                            style={{ background: 'none', border: 'none', color: 'var(--accent-blue)', cursor: 'pointer', fontSize: '0.75rem', textAlign: 'left', padding: '2px 0', fontWeight: 700 }}
-                          >
-                            + View all {commTasks.length} deliverables →
-                          </button>
-                        )}
-                      </div>
-                    ) : (
-                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
-                        No statutory deliverables currently queued for this committee.
-                      </div>
-                    )}
-                  </div>
-                );
-              })()}
-
               {/* Actions Footer */}
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', paddingTop: '16px', borderTop: '1px solid var(--border)', flexWrap: 'wrap' }}>
                 {onOpenCreateCommitteeTask && isDeanOrAdmin && (
@@ -673,7 +677,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                       title="Schedule / Request executive meeting with Dean Prof. Dr. Gehan Safwat"
                     >
                       <Calendar size={15} />
-                      <span>{isDeanOrAdmin ? "Meet with Committee" : "Meet w/ Prof. Gehan"}</span>
+                      <span>{isDeanOrAdmin ? "Meet Committee" : "Meet Dean"}</span>
                     </button>
 
                     <button
@@ -693,7 +697,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                       }}
                       title="Schedule an information session to give guidelines or announcements to faculty staff & students"
                     >
-                      <span>📢 Info Session to People</span>
+                      <span>📢 Info Session</span>
                     </button>
                   </>
                 )}

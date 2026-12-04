@@ -113,9 +113,6 @@ export const AccreditationQAView: React.FC<AccreditationQAViewProps> = ({
                 {teamSessions.length} Sessions
               </span>
             </div>
-            <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
-              Dedicated hub for the <strong>National Accreditation Team</strong> and <strong>Quality Assurance Team</strong> to announce, schedule, and record awareness &amp; training sessions for faculty staff and students. Team members can declare their membership immediately below.
-            </p>
           </div>
         </div>
 

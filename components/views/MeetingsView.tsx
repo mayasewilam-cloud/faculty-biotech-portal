@@ -184,12 +184,9 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
                 padding: '3px 12px',
                 borderRadius: '999px',
               }}>
-                {totalMeetings} Formal Sessions
+                {totalMeetings} Sessions
               </span>
             </div>
-            <p style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-              View upcoming &amp; new meetings, past sessions, and official Minutes of Meeting (MoM) across Faculty Board councils, departmental sessions, committees, and Presidential Delegations.
-            </p>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
@@ -204,15 +201,16 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
                     : 'linear-gradient(135deg, #10b981, #059669)',
                   borderColor: isDeanOrAdmin ? '#1e6b4c' : '#059669',
                   boxShadow: '0 4px 14px rgba(16, 185, 129, 0.3)',
-                  padding: '10px 16px',
+                  padding: '9px 14px',
                   fontWeight: 700,
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '8px',
+                  gap: '7px',
+                  fontSize: '0.85rem',
                 }}
               >
-                <Calendar size={18} />
-                <span>{isDeanOrAdmin ? "📅 Schedule Meeting at Dean's Convenience" : "📅 Request Meeting with Dean Gehan"}</span>
+                <Calendar size={16} />
+                <span>{isDeanOrAdmin ? "Schedule Meeting" : "Request Meeting"}</span>
               </button>
             )}
 
@@ -222,15 +220,16 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
                 className="btn btn-secondary"
                 onClick={onOpenDeanAvailabilitySettings}
                 style={{
-                  padding: '10px 16px',
+                  padding: '9px 14px',
                   fontWeight: 700,
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '8px',
+                  gap: '7px',
+                  fontSize: '0.85rem',
                 }}
               >
-                <Settings size={17} />
-                <span>Dean Availability Settings</span>
+                <Settings size={16} />
+                <span>Availability</span>
               </button>
             )}
 
@@ -243,15 +242,16 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
                 borderColor: '#7c3aed',
                 boxShadow: '0 4px 16px rgba(139, 92, 246, 0.25)',
                 color: '#fff',
-                padding: '10px 16px',
+                padding: '9px 14px',
                 fontWeight: 700,
                 display: 'flex',
                 alignItems: 'center',
-                gap: '8px',
+                gap: '7px',
+                fontSize: '0.85rem',
               }}
             >
-              <Plus size={18} />
-              <span>Record Meeting</span>
+              <Plus size={16} />
+              <span>Record MoM</span>
             </button>
           </div>
         </div>
@@ -282,28 +282,6 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
           >
             📚 Record of Meetings ({recordsCount})
           </button>
-        </div>
-
-        {/* Metrics Cards */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
-          <div style={{ padding: '14px 18px', borderRadius: '10px', backgroundColor: 'var(--bg-inset)', border: '1px solid var(--border)' }}>
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', textTransform: 'uppercase', fontWeight: 700 }}>Total Sessions</span>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '2px' }}>{totalMeetings}</div>
-          </div>
-          <div style={{ padding: '14px 18px', borderRadius: '10px', backgroundColor: 'rgba(139, 92, 246, 0.12)', border: '1px solid rgba(139, 92, 246, 0.3)' }}>
-            <span style={{ fontSize: '0.8rem', color: 'var(--status-revision)', textTransform: 'uppercase', fontWeight: 700 }}>🤝 Presidential Delegations</span>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--status-revision)', marginTop: '2px' }}>{presidentialCount}</div>
-          </div>
-          <div style={{ padding: '14px 18px', borderRadius: '10px', backgroundColor: 'rgba(59, 130, 246, 0.12)', border: '1px solid rgba(59, 130, 246, 0.3)' }}>
-            <span style={{ fontSize: '0.8rem', color: 'var(--status-progress)', textTransform: 'uppercase', fontWeight: 700 }}>🏛️ Faculty Board Councils</span>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: 'var(--status-progress)', marginTop: '2px' }}>{facultyBoardCount}</div>
-          </div>
-          <div style={{ padding: '14px 18px', borderRadius: '10px', backgroundColor: 'rgba(236, 72, 153, 0.12)', border: '1px solid rgba(236, 72, 153, 0.3)' }}>
-            <span style={{ fontSize: '0.8rem', color: '#db2777', textTransform: 'uppercase', fontWeight: 700 }}>⚡ Action Items Dispatched</span>
-            <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#db2777', marginTop: '2px' }}>
-              {convertedActionItems} <span style={{ fontSize: '0.9rem', color: 'var(--text-muted)', fontWeight: 600 }}>/ {totalActionItems} live tasks</span>
-            </div>
-          </div>
         </div>
 
         {/* PENDING DEAN MEETING REQUESTS (3 OPTIONS SELECTION) */}
