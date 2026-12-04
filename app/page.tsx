@@ -2509,6 +2509,8 @@ export default function DashboardPage() {
                 committees={committees}
                 currentUser={currentUser}
                 tasks={tasks}
+                meetings={meetings}
+                onOpenInspectMoM={(m) => setInspectingMeeting(m)}
                 onOpenCreateCommittee={handleOpenCreateCommittee}
                 onOpenEditCommittee={handleOpenEditCommittee}
                 onDeleteCommittee={handleDeleteCommittee}

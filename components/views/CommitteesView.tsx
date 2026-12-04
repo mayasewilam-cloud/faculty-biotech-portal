@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { FacultyCommittee, User, Task } from '@/types';
+import { FacultyCommittee, Meeting, User, Task } from '@/types';
 import { isDeanOrAdmin as checkDeanOrAdmin, isUserInCommittee as checkUserInCommittee } from '@/lib/permissions';
 import { CommitteeImportModal } from '@/components/modals/CommitteeImportModal';
 import { Upload } from 'lucide-react';
@@ -24,6 +24,8 @@ interface CommitteesViewProps {
   committees: FacultyCommittee[];
   currentUser: User | null;
   tasks?: Task[];
+  meetings?: Meeting[];
+  onOpenInspectMoM?: (meeting: Meeting) => void;
   onOpenCreateCommittee: (defaultCategory?: FacultyCommittee['category']) => void;
   onOpenEditCommittee: (committee: FacultyCommittee) => void;
   onDeleteCommittee: (committeeId: number, committeeName: string) => void;
@@ -44,6 +46,8 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
   committees,
   currentUser,
   tasks = [],
+  meetings = [],
+  onOpenInspectMoM,
   onOpenCreateCommittee,
   onOpenEditCommittee,
   onDeleteCommittee,
@@ -63,6 +67,8 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
   const [isImportModalOpen, setIsImportModalOpen] = useState(false);
   const [categoryFilter, setCategoryFilter] = useState<'all' | 'standing' | 'statutory' | 'council' | 'delegation'>('all');
   const [committeeToDelete, setCommitteeToDelete] = useState<{ id: number; name: string } | null>(null);
+  const [selectedCommitteeForRecords, setSelectedCommitteeForRecords] = useState<FacultyCommittee | null>(null);
+  const [committeeMeetingsTab, setCommitteeMeetingsTab] = useState<'upcoming' | 'past' | 'records'>('records');
 
   const isDeanOrAdmin = checkDeanOrAdmin(currentUser);
 
@@ -626,11 +632,14 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                 <button
                   type="button"
                   className="btn btn-secondary"
-                  onClick={() => onViewCommitteeMeetings(comm.name)}
+                  onClick={() => {
+                    setCommitteeMeetingsTab('records');
+                    setSelectedCommitteeForRecords(comm);
+                  }}
                   style={{ flex: 1, fontSize: '0.875rem', padding: '10px 14px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', fontWeight: 700 }}
                 >
                   <FileText size={16} />
-                  <span>View Record of Meetings</span>
+                  <span>View Meetings &amp; Records</span>
                 </button>
 
                 {(isDeanOrAdmin || isUserInCommittee(comm)) && (
@@ -778,6 +787,177 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
           </div>
         </div>
       )}
+      {/* ── INLINE MODAL: COMMITTEE MEETINGS & RECORDS (UPCOMING, PAST & MoM) ── */}
+      {selectedCommitteeForRecords && (() => {
+        const comm = selectedCommitteeForRecords;
+        const todayStart = new Date();
+        todayStart.setHours(0, 0, 0, 0);
+
+        const commMeetings = meetings.filter((m) => {
+          if ((m as any).committee_id === comm.id) return true;
+          const title = (m.title || '').toLowerCase();
+          return title.includes(comm.name.toLowerCase()) || title.includes(`[${comm.code.toLowerCase()}]`);
+        });
+
+        const isDocRecord = (m: Meeting) =>
+          m.status !== 'pending_dean_approval' &&
+          m.status !== 'rejected' &&
+          (m.status === 'completed' ||
+            m.status === 'action_items_pending' ||
+            m.status === 'approved' ||
+            Boolean(m.minutes_body && m.minutes_body.trim().length > 0) ||
+            Boolean(m.decisions && m.decisions.length > 0));
+
+        const upcomingList = commMeetings.filter(
+          (m) => m.status === 'pending_dean_approval' || m.status === 'scheduled' || (m.date && new Date(m.date) >= todayStart)
+        );
+        const pastList = commMeetings.filter((m) => m.date && new Date(m.date) < todayStart);
+        const recordsList = commMeetings.filter(isDocRecord);
+
+        const displayed =
+          committeeMeetingsTab === 'upcoming'
+            ? upcomingList
+            : committeeMeetingsTab === 'past'
+            ? pastList
+            : recordsList;
+
+        return (
+          <div
+            className="modal-overlay"
+            onClick={() => setSelectedCommitteeForRecords(null)}
+            style={{
+              position: 'fixed',
+              inset: 0,
+              background: 'rgba(5, 9, 20, 0.88)',
+              backdropFilter: 'blur(10px)',
+              zIndex: 10000,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: '16px',
+            }}
+          >
+            <div
+              className="modal-content"
+              onClick={(e) => e.stopPropagation()}
+              style={{
+                width: '96%',
+                maxWidth: '760px',
+                maxHeight: '88vh',
+                overflowY: 'auto',
+                padding: '24px',
+                borderRadius: '18px',
+                backgroundColor: 'var(--bg-secondary, #ffffff)',
+                border: '1.5px solid var(--border)',
+                boxShadow: '0 25px 60px rgba(0,0,0,0.5)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: '16px',
+                color: 'var(--text-main)',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' }}>
+                <div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                    <span style={{ fontSize: '1.4rem' }}>{comm.icon || '🏛️'}</span>
+                    <h3 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 800 }}>
+                      {comm.name} — Meetings &amp; Records
+                    </h3>
+                  </div>
+                  <p style={{ margin: '4px 0 0', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+                    View upcoming/new meetings, past sessions, and official Minutes of Meeting (MoM) for this group.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedCommitteeForRecords(null)}
+                  style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '4px' }}
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', paddingBottom: '12px', borderBottom: '1px solid var(--border)' }}>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${committeeMeetingsTab === 'upcoming' ? 'btn-primary' : 'btn-secondary'}`}
+                  onClick={() => setCommitteeMeetingsTab('upcoming')}
+                  style={{ fontWeight: 800 }}
+                >
+                  📅 Upcoming &amp; New ({upcomingList.length})
+                </button>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${committeeMeetingsTab === 'past' ? 'btn-primary' : 'btn-secondary'}`}
+                  onClick={() => setCommitteeMeetingsTab('past')}
+                  style={{ fontWeight: 800 }}
+                >
+                  🕒 Past Meetings ({pastList.length})
+                </button>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${committeeMeetingsTab === 'records' ? 'btn-primary' : 'btn-secondary'}`}
+                  onClick={() => setCommitteeMeetingsTab('records')}
+                  style={{ fontWeight: 800 }}
+                >
+                  📚 Record of Meetings ({recordsList.length})
+                </button>
+              </div>
+
+              {displayed.length === 0 ? (
+                <div style={{ padding: '32px', textAlign: 'center', color: 'var(--text-secondary)', fontSize: '0.88rem', background: 'var(--bg-inset)', borderRadius: '12px', border: '1px dashed var(--border)' }}>
+                  No {committeeMeetingsTab === 'upcoming' ? 'upcoming/new' : committeeMeetingsTab === 'past' ? 'past' : 'recorded MoM'} meetings found for {comm.name}.
+                </div>
+              ) : (
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+                  {displayed.map((m) => (
+                    <div
+                      key={m.id}
+                      style={{
+                        padding: '14px 16px',
+                        borderRadius: '12px',
+                        background: 'var(--bg-inset)',
+                        border: '1px solid var(--border)',
+                        display: 'flex',
+                        flexWrap: 'wrap',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '12px',
+                      }}
+                    >
+                      <div style={{ minWidth: '220px', flex: 1 }}>
+                        <div style={{ fontWeight: 800, fontSize: '0.96rem', color: 'var(--text-main)' }}>
+                          {m.title}
+                        </div>
+                        <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '4px', display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+                          <span>📅 {m.date ? new Date(m.date).toLocaleDateString() : 'TBD'}</span>
+                          <span>📍 {m.location}</span>
+                          {m.chair && <span>👤 {m.chair}</span>}
+                          <span style={{ fontWeight: 700, textTransform: 'uppercase' }}>• {m.status}</span>
+                        </div>
+                      </div>
+                      {onOpenInspectMoM && (
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-secondary"
+                          onClick={() => {
+                            setSelectedCommitteeForRecords(null);
+                            onOpenInspectMoM(m);
+                          }}
+                          style={{ fontWeight: 700 }}
+                        >
+                          View Details / MoM
+                        </button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        );
+      })()}
+
       {/* Modal to Import Committees & Appointed Members */}
       <CommitteeImportModal
         isOpen={isImportModalOpen}
