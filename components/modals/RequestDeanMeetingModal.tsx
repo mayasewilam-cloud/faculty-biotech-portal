@@ -245,17 +245,30 @@ export const RequestDeanMeetingModal: React.FC<RequestDeanMeetingModalProps> = (
             </div>
           )}
 
-          {/* 1. Subject & Brief Note */}
-          <div>
-            <label className="form-label" style={{ fontWeight: 700, fontSize: '0.82rem' }}>Meeting Subject *</label>
-            <input
-              type="text"
-              className="form-input"
-              placeholder="e.g. Lab Equipment Budget or Curriculum Review"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              required
-            />
+          {/* 1. Subject, 5 Simple Purpose Choices & Brief Note */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '12px' }}>
+            <div>
+              <label className="form-label" style={{ fontWeight: 700, fontSize: '0.82rem' }}>Meeting Subject *</label>
+              <input
+                type="text"
+                className="form-input"
+                placeholder="e.g. Lab Equipment Budget or Curriculum Review"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                required
+              />
+            </div>
+
+            <div>
+              <label className="form-label" style={{ fontWeight: 700, fontSize: '0.82rem' }}>Purpose *</label>
+              <select className="form-select" value={purposeCategory} onChange={(e) => setPurposeCategory(e.target.value)}>
+                <option value="general">General Consultation</option>
+                <option value="presidential">Presidential Delegation</option>
+                <option value="committee">Committee Alignment</option>
+                <option value="accreditation">Accreditation &amp; QA</option>
+                <option value="research_labs">Research &amp; Labs</option>
+              </select>
+            </div>
           </div>
 
           <div>
@@ -322,34 +335,20 @@ export const RequestDeanMeetingModal: React.FC<RequestDeanMeetingModalProps> = (
                 cursor: 'pointer',
               }}
             >
-              <span>⚙️ Optional: Category, Committee &amp; Extra Attendees</span>
+              <span>⚙️ Optional: Link Committee &amp; Extra Attendees</span>
               {showAdvanced ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
             </button>
 
             {showAdvanced && (
               <div style={{ padding: '14px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '10px' }}>
-                  <div>
-                    <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700 }}>Meeting Type</label>
-                    <select className="form-select" value={purposeCategory} onChange={(e) => setPurposeCategory(e.target.value)}>
-                      <option value="general">General Consultation</option>
-                      <option value="presidential">Presidential Delegation Briefing</option>
-                      <option value="committee">Committee Alignment</option>
-                      <option value="accreditation">Accreditation &amp; Quality Assurance</option>
-                      <option value="research_labs">Research &amp; Laboratories</option>
-                      <option value="urgent">Urgent Matter</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700 }}>Linked Committee</label>
-                    <select className="form-select" value={committeeId} onChange={(e) => setCommitteeId(e.target.value)}>
-                      <option value="">-- None --</option>
-                      {committees.filter((c) => c.code !== 'QAAC').map((c) => (
-                        <option key={c.id} value={c.id}>{c.icon} {c.name}</option>
-                      ))}
-                    </select>
-                  </div>
+                <div>
+                  <label className="form-label" style={{ fontSize: '0.78rem', fontWeight: 700 }}>Linked Committee</label>
+                  <select className="form-select" value={committeeId} onChange={(e) => setCommitteeId(e.target.value)}>
+                    <option value="">-- None --</option>
+                    {committees.filter((c) => c.code !== 'QAAC').map((c) => (
+                      <option key={c.id} value={c.id}>{c.icon} {c.name}</option>
+                    ))}
+                  </select>
                 </div>
 
                 <div>

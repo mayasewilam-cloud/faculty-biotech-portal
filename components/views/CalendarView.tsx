@@ -157,8 +157,14 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
     const meetingEvents = (typeFilter === 'all' || typeFilter === 'meetings')
       ? meetings.filter((m) => {
+          // Only show confirmed / scheduled / completed meetings on the calendar (not unconfirmed 3-slot requests or declined ones)
+          if (m.status === 'pending_dean_approval' || m.status === 'rejected') return false;
+
           if (scopeFilter === 'my_tasks' && currentUser) {
-            const isAttending = m.attendees?.some(a => a.user_id === currentUser.id) || (m.chair && m.chair.includes(currentUser.full_name));
+            const isAttending =
+              m.created_by_id === currentUser.id ||
+              m.attendees?.some(a => a.user_id === currentUser.id) ||
+              (m.chair && m.chair.includes(currentUser.full_name));
             if (!isAttending) return false;
           }
           if (query) {
@@ -169,12 +175,20 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
           }
           return !!m.date;
         }).map((m) => {
-          const isMine = currentUser ? m.attendees?.some(a => a.user_id === currentUser.id) || (m.chair && m.chair.includes(currentUser.full_name)) : false;
+          const isMine = currentUser
+            ? m.created_by_id === currentUser.id ||
+              m.attendees?.some(a => a.user_id === currentUser.id) ||
+              (m.chair && m.chair.includes(currentUser.full_name))
+            : false;
+          const selectedOpt = m.selected_option_id && m.time_options
+            ? m.time_options.find((opt) => opt.id === m.selected_option_id)
+            : null;
+          const timeSuffix = selectedOpt?.time_slot ? ` (${selectedOpt.time_slot})` : '';
           return {
             id: `meeting-${m.id}`,
             originalId: m.id,
             type: 'meeting' as const,
-            title: m.title,
+            title: `${m.title}${timeSuffix}`,
             dateStr: m.date ? m.date.split('T')[0] : '',
             rawDate: new Date(m.date),
             priority: 'high' as const,
