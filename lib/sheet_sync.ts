@@ -2,7 +2,7 @@ import { FALL_2026_TASKS } from './fall_2026_seed_tasks';
 import { persistCurrentState } from './db';
 import { INITIAL_STAFF_SEED, QUADRUPLET_ALIASES } from './staff_seed';
 
-const SPREADSHEET_ID = '18ptos5jsQWknMQUy9AEjhhyAlCvmlU_LreOlHALGUcA';
+const SPREADSHEET_ID = '1GefF-4biP4ihch2sDOTfbr_FgURMbrelnaUbT7P96JE';
 
 function resolveAssignee(rawOwner: string) {
   if (!rawOwner) {

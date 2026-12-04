@@ -113,11 +113,29 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
   const [manageAssigneesTask, setManageAssigneesTask] = useState<Task | null>(null);
   const [selectedStatus, setSelectedStatus] = useState<string>(statusFilter || 'all');
   const [localSyncing, setLocalSyncing] = useState(false);
+  const [sheetLinkInput, setSheetLinkInput] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('faculty_target_sheet_url') || 'https://docs.google.com/spreadsheets/d/1GefF-4biP4ihch2sDOTfbr_FgURMbrelnaUbT7P96JE/edit?usp=sharing';
+    }
+    return 'https://docs.google.com/spreadsheets/d/1GefF-4biP4ihch2sDOTfbr_FgURMbrelnaUbT7P96JE/edit?usp=sharing';
+  });
+
+  const extractSpreadsheetId = (urlOrId: string): string | undefined => {
+    const trimmed = (urlOrId || '').trim();
+    if (!trimmed) return undefined;
+    const match = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+    return match ? match[1] : trimmed;
+  };
 
   const handleSyncSheet = async () => {
     try {
       setLocalSyncing(true);
-      const res = await fetch('/api/tasks/sync-sheet', { method: 'POST' });
+      const spreadsheet_id = extractSpreadsheetId(sheetLinkInput);
+      const res = await fetch('/api/tasks/sync-sheet', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ spreadsheet_id }),
+      });
       const data = await res.json();
       if (data.success) {
         if (data.message && data.message.includes('standalone')) {
@@ -133,6 +151,10 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
     } finally {
       setLocalSyncing(false);
     }
+  };
+
+  const handleDownloadExcelReport = () => {
+    window.location.href = `/api/tasks/export-excel?scope=${encodeURIComponent(scopeFilter)}`;
   };
 
   const [busyTaskId, setBusyTaskId] = useState<number | null>(null);
@@ -653,13 +675,32 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
           )}
 
           <button
+            onClick={handleDownloadExcelReport}
+            className="btn btn-secondary btn-sm"
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '6px',
+              fontSize: '0.78rem',
+              fontWeight: 800,
+              backgroundColor: 'rgba(16, 185, 129, 0.14)',
+              borderColor: 'rgba(16, 185, 129, 0.4)',
+              color: '#10b981',
+            }}
+            title="Download formatted multi-sheet Excel Report (.xlsx)"
+          >
+            <Download size={14} />
+            <span>Excel Report (.xlsx)</span>
+          </button>
+
+          <button
             onClick={handleExportSpreadsheet}
             className="btn btn-secondary btn-sm"
             style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: 700 }}
-            title="Download visible tasks as Excel CSV"
+            title="Download visible tasks as CSV"
           >
             <Download size={14} />
-            <span>Export (.csv)</span>
+            <span>CSV</span>
           </button>
 
           <button
@@ -696,6 +737,24 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                 ✕ Clear filter
               </button>
             )}
+          </div>
+        )}
+        {isDean && (
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', fontSize: '0.76rem', color: 'var(--text-secondary)' }}>
+            <span style={{ fontWeight: 700 }}>🔗 Target Google Sheet:</span>
+            <input
+              type="url"
+              className="form-input"
+              value={sheetLinkInput}
+              onChange={(e) => {
+                setSheetLinkInput(e.target.value);
+                if (typeof window !== 'undefined') {
+                  localStorage.setItem('faculty_target_sheet_url', e.target.value);
+                }
+              }}
+              placeholder="Paste Google Sheets link..."
+              style={{ flex: '1 1 280px', height: '32px', fontSize: '0.76rem' }}
+            />
           </div>
         )}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
