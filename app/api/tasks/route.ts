@@ -7,6 +7,7 @@ import { createInAppNotification, enqueueNotificationEmail, processNotificationQ
 import { NextResponse } from 'next/server';
 import { queryAll, queryFirst, execute } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
+import { isDeanOrAdmin } from '@/lib/permissions';
 
 // GET /api/tasks: Retrieve tasks based on role and filters
 export async function GET(req: Request) {
@@ -216,28 +217,31 @@ export async function GET(req: Request) {
       );
     }
 
-    // Enforce strict confidentiality:
-    // Only the creator ("the person who wanted it"), the assignee, and the Dean/Admin can inspect private files/reports
+    // Enforce strict confidentiality & private progress notes:
+    // - Confidential tasks: only creator, assignee, and Dean/Admin can inspect files/reports
+    // - Progress / completion_notes ("what I did"): only visible to Prof. Gehan (Dean/Admin), task creator/owner, and the assignee who wrote it (not other team members)
+    const canViewAllNotes = isDeanOrAdmin(user);
     const tasks = filtered.map((t: any) => {
       const isConfidential = Boolean(t.is_confidential);
-      if (isConfidential) {
-        const canAccess =
-          user.id === t.assigned_by_id ||
-          user.id === t.assigned_to_id ||
-          user.role === 'admin' ||
-          user.id === 99 ||
-          user.id === 6496;
-        if (!canAccess) {
-          return {
-            ...t,
-            completion_notes: '🔒 Confidential Submission (Restricted to requester)',
-            completion_url: null,
-            attachment_url: null,
-          };
-        }
+      const canSeePrivateNotes =
+        canViewAllNotes ||
+        user.id === t.assigned_to_id ||
+        user.id === t.assigned_by_id ||
+        user.id === t.task_owner_id;
+
+      if (isConfidential && !canSeePrivateNotes) {
+        return {
+          ...t,
+          completion_notes: '🔒 Confidential Submission (Restricted to requester)',
+          completion_url: null,
+          attachment_url: null,
+          assigned_members: parseAssignedMembers(t.assigned_members),
+        };
       }
+
       return {
         ...t,
+        completion_notes: canSeePrivateNotes ? t.completion_notes : null,
         assigned_members: parseAssignedMembers(t.assigned_members),
       };
     });

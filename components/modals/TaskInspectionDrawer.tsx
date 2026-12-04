@@ -582,6 +582,9 @@ export const TaskInspectionDrawer: React.FC<TaskInspectionDrawerProps> = ({
                 borderRadius: '8px',
               }}
             >
+              <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '6px' }}>
+                🔒 Private Progress Report (Visible to Author &amp; Prof. Dr. Gehan Safwat)
+              </div>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-main)', lineHeight: 1.5, margin: 0 }}>
                 &ldquo;{task.completion_notes}&rdquo;
               </p>

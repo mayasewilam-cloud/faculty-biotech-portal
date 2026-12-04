@@ -371,18 +371,18 @@ export const UpdateTaskModal: React.FC<UpdateTaskModalProps> = ({
           {/* Text Description of Work Done */}
           <div className="form-group">
             <label className="form-label">
-              Describe in Text What You Did (For Dean's Office) *
+              Describe What You Did (Private to Prof. Dr. Gehan Safwat) *
             </label>
             <textarea
               className="form-textarea"
               rows={5}
-              placeholder="Explain exactly what was completed, steps taken, committee meetings held, or current status for the Dean's inspection..."
+              placeholder="Explain what you completed, steps taken, or current status for Prof. Dr. Gehan's review..."
               value={updateNotes}
               onChange={(e) => setUpdateNotes(e.target.value)}
               required
             />
             <span style={{ fontSize: '0.725rem', color: 'var(--text-muted)', marginTop: '4px', display: 'block' }}>
-              This text description will be logged directly into the Dean's live tracking feed with an exact timestamp.
+              🔒 Only visible to you and Prof. Dr. Gehan Safwat — other team members only see the Action Plan and shared links below.
             </span>
           </div>
 
