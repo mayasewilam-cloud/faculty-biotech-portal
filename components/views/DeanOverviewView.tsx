@@ -261,13 +261,15 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
             )}
 
             <button
-              onClick={handleExportSemesterHatsReport}
+              onClick={() => {
+                window.location.href = '/api/tasks/export-excel?scope=all';
+              }}
               className="btn btn-secondary btn-sm"
-              style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', fontWeight: 600, padding: '6px 12px' }}
-              title="Download end-of-semester file linking hats to assigned staff"
+              style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', fontWeight: 700, padding: '6px 12px', color: '#10b981', borderColor: 'rgba(16, 185, 129, 0.35)' }}
+              title="Download formatted multi-sheet Excel report (.xlsx)"
             >
               <Download size={15} />
-              <span>Export CSV</span>
+              <span>Excel (.xlsx)</span>
             </button>
           </div>
         )}

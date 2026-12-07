@@ -3455,6 +3455,14 @@ export default function DashboardPage() {
           <span>🤝</span>
           <span>Meetings</span>
         </button>
+        <button
+          type="button"
+          className={`mobile-bottom-nav-btn ${activeTab === 'calendar' ? 'active' : ''}`}
+          onClick={() => setActiveTab('calendar')}
+        >
+          <span>📅</span>
+          <span>Calendar</span>
+        </button>
       </nav>
     </div>
   );

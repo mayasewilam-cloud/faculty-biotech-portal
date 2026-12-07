@@ -1753,7 +1753,12 @@ table.custom-table tr:last-child td, table.table tr:last-child td {
 }
 
 @media (max-width: 768px) {
+  .nav-tabs {
+    display: none !important;
+  }
+
   .tasks-hero-banner {
+    flex-direction: column !important;
     padding: 16px 14px !important;
     gap: 14px !important;
     justify-content: center !important;
@@ -1762,6 +1767,7 @@ table.custom-table tr:last-child td, table.table tr:last-child td {
 
   .tasks-hero-banner > div {
     width: 100%;
+    flex-wrap: wrap !important;
     justify-content: center !important;
   }
 
@@ -1804,12 +1810,12 @@ table.custom-table tr:last-child td, table.table tr:last-child td {
   background: none;
   border: none;
   color: var(--text-secondary);
-  font-size: 0.68rem;
+  font-size: 0.63rem;
   font-weight: 700;
-  padding: 5px 8px;
+  padding: 5px 4px;
   border-radius: 8px;
   cursor: pointer;
-  min-width: 56px;
+  min-width: 48px;
 }
 
 .mobile-bottom-nav-btn.active {
