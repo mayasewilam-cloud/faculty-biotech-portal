@@ -813,7 +813,8 @@ export default function DashboardPage() {
   };
 
   const handleTaskMeetingAction = (task: Task) => {
-    if (isDean) {
+    const isProfGehan = currentUser?.id === 6496 || currentUser?.email?.toLowerCase() === 'gehan.safwat@msa.edu.eg';
+    if (isProfGehan) {
       // Prof. Dr. Gehan scheduling meeting with task assignee
       setEditingMeeting({
         id: 0,
@@ -2558,7 +2559,8 @@ export default function DashboardPage() {
                   setIsCreateMeetingOpen(true);
                 }}
                 onScheduleMeetingWithDean={(committee) => {
-                  if (isDean) {
+                  const isProfGehan = currentUser?.id === 6496 || currentUser?.email?.toLowerCase() === 'gehan.safwat@msa.edu.eg';
+                  if (isProfGehan) {
                     setEditingMeeting({
                       id: 0,
                       title: `[${committee.name}] Executive Directive Review w/ Dean Prof. Dr. Gehan Safwat`,

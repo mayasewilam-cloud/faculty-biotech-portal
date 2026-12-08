@@ -72,6 +72,7 @@ export interface BidirectionalSyncResult {
   timestamp: string;
 }
 
+import os from 'os';
 // ─────────────────────────────────────────────────────────────
 // CROSS-PROCESS SYNCHRONIZATION LOCKING
 // ─────────────────────────────────────────────────────────────
@@ -79,14 +80,15 @@ let isSyncInProgress = false;
 const LOCK_TIMEOUT_MS = 30000; // 30s stale lock threshold
 
 function getLockFilePath(): string {
-  if (process.cwd().includes('.next') || fs.existsSync(path.join(process.cwd(), '.local'))) {
-    return path.join(process.cwd(), '.local', 'sheet_sync.lock');
+  const localDir = path.join(process.cwd(), '.local');
+  if (fs.existsSync(localDir)) {
+    return path.join(localDir, 'sheet_sync.lock');
   }
   const standaloneLocal = path.join(process.cwd(), '.next', 'standalone', '.local');
   if (fs.existsSync(standaloneLocal)) {
     return path.join(standaloneLocal, 'sheet_sync.lock');
   }
-  return path.join(process.cwd(), '.local', 'sheet_sync.lock');
+  return path.join(os.tmpdir(), 'faculty_sheet_sync.lock');
 }
 
 function acquireProcessLock(syncId: string): boolean {
@@ -116,7 +118,8 @@ function acquireProcessLock(syncId: string): boolean {
     }), { flag: 'w' });
     return true;
   } catch {
-    return false;
+    // On read-only serverless filesystems (e.g. Vercel), fall back to in-process mutex
+    return true;
   }
 }
 

@@ -69,7 +69,9 @@ export const RequestDeanMeetingModal: React.FC<RequestDeanMeetingModalProps> = (
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const isDean = isDeanOrAdmin(currentUser);
+  const isDean =
+    currentUser?.id === 6496 ||
+    currentUser?.email?.toLowerCase() === 'gehan.safwat@msa.edu.eg';
 
   if (!isOpen) return null;
 

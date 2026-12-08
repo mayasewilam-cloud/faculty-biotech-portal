@@ -261,8 +261,25 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
             )}
 
             <button
-              onClick={() => {
-                window.location.href = '/api/tasks/export-excel?scope=all';
+              onClick={async () => {
+                try {
+                  const res = await fetch('/api/tasks/export-excel?scope=all');
+                  if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    throw new Error(err.error || 'Failed to generate Excel report');
+                  }
+                  const blob = await res.blob();
+                  const url = URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = `Faculty_of_Biotechnology_Report_${new Date().toISOString().split('T')[0]}.xlsx`;
+                  document.body.appendChild(a);
+                  a.click();
+                  document.body.removeChild(a);
+                  URL.revokeObjectURL(url);
+                } catch (err: any) {
+                  alert(err.message || 'Could not download Excel report.');
+                }
               }}
               className="btn btn-secondary btn-sm"
               style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.82rem', fontWeight: 700, padding: '6px 12px', color: '#10b981', borderColor: 'rgba(16, 185, 129, 0.35)' }}
