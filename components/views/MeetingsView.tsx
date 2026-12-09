@@ -36,6 +36,7 @@ interface MeetingsViewProps {
   onDeclineMeeting?: (meetingId: number, notes?: string) => Promise<void>;
   deanSlots?: DeanAvailabilitySlot[];
   initialSearchQuery?: string;
+  initialMode?: 'records' | 'dean_requests';
 }
 
 export const MeetingsView: React.FC<MeetingsViewProps> = ({
@@ -53,10 +54,16 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
   onDeclineMeeting,
   deanSlots = [],
   initialSearchQuery = '',
+  initialMode = 'records',
 }) => {
+  const [viewMode, setViewMode] = useState<'records' | 'dean_requests'>(initialMode);
   const [searchQuery, setSearchQuery] = useState(initialSearchQuery);
   const [meetingSection, setMeetingSection] = useState<'upcoming' | 'past' | 'records'>('records');
   const [typeFilter, setTypeFilter] = useState<'all' | 'committee' | 'faculty_board' | 'departmental' | 'presidential_delegation'>('all');
+
+  useEffect(() => {
+    setViewMode(initialMode);
+  }, [initialMode]);
 
   useEffect(() => {
     setSearchQuery(initialSearchQuery);
@@ -162,64 +169,126 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
 
   return (
     <div>
-      {/* Intro & Metrics Header */}
-      <div className="glass-card" style={{ padding: '24px', marginBottom: '24px', position: 'relative', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', right: '-10px', top: '-20px', fontSize: '110px', opacity: 0.04, pointerEvents: 'none', userSelect: 'none' }}>
-          🤝
-        </div>
+      {/* Top Mode Switcher: Separate Record of Meetings from Meet Prof. Gehan */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginBottom: '18px' }}>
+        <button
+          type="button"
+          className={`btn ${viewMode === 'records' ? 'btn-primary' : 'btn-secondary'}`}
+          onClick={() => setViewMode('records')}
+          style={{ fontWeight: 800, padding: '10px 18px', borderRadius: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}
+        >
+          <span>📚 Record of Meetings (MoM)</span>
+        </button>
+        <button
+          type="button"
+          className={`btn ${viewMode === 'dean_requests' ? 'btn-primary' : 'btn-secondary'}`}
+          onClick={() => setViewMode('dean_requests')}
+          style={{
+            fontWeight: 800,
+            padding: '10px 18px',
+            borderRadius: '10px',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            ...(viewMode === 'dean_requests'
+              ? { background: 'linear-gradient(135deg, #10b981, #059669)', borderColor: '#059669' }
+              : {}),
+          }}
+        >
+          <span>📅 Meet Prof. Gehan</span>
+          {pendingDeanMeetings.length > 0 && (
+            <span style={{
+              background: '#f59e0b',
+              color: '#ffffff',
+              fontSize: '0.72rem',
+              fontWeight: 800,
+              padding: '1px 7px',
+              borderRadius: '999px',
+            }}>
+              {pendingDeanMeetings.length}
+            </span>
+          )}
+        </button>
+      </div>
 
+      {/* Intro & Controls Header */}
+      <div className="glass-card" style={{ padding: '24px', marginBottom: '24px', position: 'relative', overflow: 'hidden' }}>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px', marginBottom: '20px' }}>
           <div style={{ maxWidth: '720px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
-              <span style={{ fontSize: '1.4rem' }}>📅</span>
+              <span style={{ fontSize: '1.4rem' }}>{viewMode === 'dean_requests' ? '📅' : '📚'}</span>
               <h3 style={{ fontSize: '1.35rem', fontWeight: 800 }}>
-                Faculty Meetings &amp; Minutes (MoM)
+                {viewMode === 'dean_requests' ? 'Request Meeting with Prof. Dr. Gehan Safwat' : 'Faculty Meetings & Minutes (MoM)'}
               </h3>
-              <span style={{
-                background: 'rgba(139, 92, 246, 0.15)',
-                color: 'var(--status-revision)',
-                border: '1px solid rgba(139, 92, 246, 0.35)',
-                fontSize: '0.85rem',
-                fontWeight: 800,
-                padding: '3px 12px',
-                borderRadius: '999px',
-              }}>
-                {totalMeetings} Sessions
-              </span>
+              {viewMode === 'records' && (
+                <span style={{
+                  background: 'rgba(139, 92, 246, 0.15)',
+                  color: 'var(--status-revision)',
+                  border: '1px solid rgba(139, 92, 246, 0.35)',
+                  fontSize: '0.85rem',
+                  fontWeight: 800,
+                  padding: '3px 12px',
+                  borderRadius: '999px',
+                }}>
+                  {totalMeetings} Sessions
+                </span>
+              )}
             </div>
           </div>
 
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', alignItems: 'center' }}>
-            {/* 1. Request Meeting with Dean Gehan (Any Member) */}
-            {onOpenRequestMeetingWithDean && (
-              <button
-                className="btn btn-primary"
-                onClick={onOpenRequestMeetingWithDean}
-                style={{
-                  background: isDeanOrAdmin
-                    ? 'linear-gradient(135deg, #154734, #1e6b4c)'
-                    : 'linear-gradient(135deg, #10b981, #059669)',
-                  borderColor: isDeanOrAdmin ? '#1e6b4c' : '#059669',
-                  boxShadow: '0 4px 14px rgba(16, 185, 129, 0.3)',
-                  padding: '9px 14px',
-                  fontWeight: 700,
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '7px',
-                  fontSize: '0.85rem',
-                }}
-              >
-                <Calendar size={16} />
-                <span>{isDeanOrAdmin ? "Schedule Meeting" : "Request Meeting"}</span>
-              </button>
-            )}
+            {viewMode === 'dean_requests' ? (
+              <>
+                {onOpenRequestMeetingWithDean && (
+                  <button
+                    className="btn btn-primary"
+                    onClick={onOpenRequestMeetingWithDean}
+                    style={{
+                      background: isDeanOrAdmin
+                        ? 'linear-gradient(135deg, #154734, #1e6b4c)'
+                        : 'linear-gradient(135deg, #10b981, #059669)',
+                      borderColor: isDeanOrAdmin ? '#1e6b4c' : '#059669',
+                      boxShadow: '0 4px 14px rgba(16, 185, 129, 0.3)',
+                      padding: '9px 14px',
+                      fontWeight: 700,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '7px',
+                      fontSize: '0.85rem',
+                    }}
+                  >
+                    <Calendar size={16} />
+                    <span>{isDeanOrAdmin ? "Schedule Meeting" : "Request Meeting (3 Options)"}</span>
+                  </button>
+                )}
 
-            {/* 2. Dean Availability Settings (Dean & Admin Only) */}
-            {isDeanOrAdmin && onOpenDeanAvailabilitySettings && (
+                {isDeanOrAdmin && onOpenDeanAvailabilitySettings && (
+                  <button
+                    className="btn btn-secondary"
+                    onClick={onOpenDeanAvailabilitySettings}
+                    style={{
+                      padding: '9px 14px',
+                      fontWeight: 700,
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '7px',
+                      fontSize: '0.85rem',
+                    }}
+                  >
+                    <Settings size={16} />
+                    <span>Availability</span>
+                  </button>
+                )}
+              </>
+            ) : (
               <button
                 className="btn btn-secondary"
-                onClick={onOpenDeanAvailabilitySettings}
+                onClick={onOpenCreateMeeting}
                 style={{
+                  background: 'linear-gradient(135deg, #8b5cf6, #6366f1)',
+                  borderColor: '#7c3aed',
+                  boxShadow: '0 4px 16px rgba(139, 92, 246, 0.25)',
+                  color: '#fff',
                   padding: '9px 14px',
                   fontWeight: 700,
                   display: 'flex',
@@ -228,35 +297,15 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
                   fontSize: '0.85rem',
                 }}
               >
-                <Settings size={16} />
-                <span>Availability</span>
+                <Plus size={16} />
+                <span>Record MoM</span>
               </button>
             )}
-
-            {/* 3. Record Meeting */}
-            <button
-              className="btn btn-secondary"
-              onClick={onOpenCreateMeeting}
-              style={{
-                background: 'linear-gradient(135deg, #8b5cf6, #6366f1)',
-                borderColor: '#7c3aed',
-                boxShadow: '0 4px 16px rgba(139, 92, 246, 0.25)',
-                color: '#fff',
-                padding: '9px 14px',
-                fontWeight: 700,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '7px',
-                fontSize: '0.85rem',
-              }}
-            >
-              <Plus size={16} />
-              <span>Record MoM</span>
-            </button>
           </div>
         </div>
 
         {/* Clear Meeting Section Tabs: Upcoming & New | Past Meetings | Record of Meetings */}
+        {viewMode === 'records' && (
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '16px', paddingBottom: '12px', borderBottom: '1px solid var(--border)' }}>
           <button
             type="button"
@@ -283,9 +332,10 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
             📚 Record of Meetings ({recordsCount})
           </button>
         </div>
+        )}
 
         {/* PENDING DEAN MEETING REQUESTS (3 OPTIONS SELECTION) */}
-        {pendingDeanMeetings.length > 0 && (
+        {viewMode === 'dean_requests' && pendingDeanMeetings.length > 0 && (
           <div
             style={{
               marginTop: '20px',
@@ -446,7 +496,8 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
           </div>
         )}
 
-        {/* Filter Controls & Search */}
+        {/* Filter Controls & Search (Record of Meetings mode only) */}
+        {viewMode === 'records' && (
         <div style={{ marginTop: '20px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '14px' }}>
           <div style={{ position: 'relative', flex: 1, minWidth: '260px', maxWidth: '420px' }}>
             <Search size={16} color="var(--text-muted)" style={{ position: 'absolute', left: '12px', top: '11px' }} />
@@ -511,10 +562,17 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
             </button>
           </div>
         </div>
+        )}
+
+        {viewMode === 'dean_requests' && pendingDeanMeetings.length === 0 && (
+          <div style={{ padding: '24px', textAlign: 'center', color: 'var(--text-secondary)', fontSize: '0.88rem', background: 'var(--bg-inset)', borderRadius: '12px', border: '1px dashed var(--border)' }}>
+            No pending 3-option meeting requests right now. Click <strong>Request Meeting (3 Options)</strong> above to propose 3 dates &amp; times with Prof. Dr. Gehan Safwat.
+          </div>
+        )}
       </div>
 
-      {/* Sessions Grid */}
-      {filteredMeetings.length === 0 ? (
+      {/* Sessions Grid (Record of Meetings mode) */}
+      {viewMode === 'records' && (filteredMeetings.length === 0 ? (
         <div className="glass-card" style={{ padding: '48px', textAlign: 'center' }}>
           <span style={{ fontSize: '3rem', display: 'block', marginBottom: '12px' }}>📋</span>
           <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f8fafc', marginBottom: '6px' }}>
@@ -890,7 +948,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
             );
           })}
         </div>
-      )}
+      ))}
     </div>
   );
 };

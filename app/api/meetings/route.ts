@@ -184,7 +184,7 @@ export async function POST(req: Request) {
         title: `New Dean Meeting Request: ${newMeeting.title}`,
         message: `${user.full_name} proposed 3 timing options: ${optionsSummary}. Please select and approve one slot.`,
         type: 'dean_meeting_request',
-        link: '/?tab=meetings',
+        link: '/?tab=meetings&section=dean_requests',
       });
 
       const optionsHtmlList = (time_options || [])
@@ -399,7 +399,7 @@ export async function PUT(req: Request) {
           title: `Meeting Confirmed: ${meeting.title}`,
           message: `Your meeting with Prof. Dr. Gehan Safwat is confirmed for ${confirmedWhen}.${noteText}`,
           type: 'dean_meeting_approved',
-          link: '/?tab=meetings',
+          link: '/?tab=meetings&section=dean_requests',
         });
 
         if (requesterUser.email) {
@@ -433,7 +433,7 @@ export async function PUT(req: Request) {
         title: `Confirmed Meeting: ${meeting.title}`,
         message: `You have a meeting with ${meeting.created_by_name} on ${confirmedWhen}.${noteText}`,
         type: 'dean_meeting_approved',
-        link: '/?tab=meetings',
+        link: '/?tab=meetings&section=dean_requests',
       });
 
       await enqueueNotificationEmail({
@@ -510,7 +510,7 @@ export async function PUT(req: Request) {
             title: `Meeting Request Declined: ${meeting.title}`,
             message: dean_notes ? dean_notes.trim() : 'Your meeting request was declined. Please propose alternative timings.',
             type: 'dean_meeting_declined',
-            link: '/?tab=meetings',
+            link: '/?tab=meetings&section=dean_requests',
           });
         }
       }

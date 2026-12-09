@@ -205,6 +205,13 @@ export default function DashboardPage() {
   const [statusFilter, setStatusFilter] = useState('all');
   const [taskCommitteeFilter, setTaskCommitteeFilter] = useState<number | null>(null);
   const [meetingInitialSearch, setMeetingInitialSearch] = useState('');
+  const [meetingInitialMode, setMeetingInitialMode] = useState<'records' | 'dean_requests'>(() => {
+    if (typeof window !== 'undefined') {
+      const sec = new URLSearchParams(window.location.search).get('section');
+      if (sec === 'dean_requests') return 'dean_requests';
+    }
+    return 'records';
+  });
   const [deptFilter, setDeptFilter] = useState('all');
   const [hatFilter, setHatFilter] = useState('all');
   const [pillarFilter, setPillarFilter] = useState('all');
@@ -2692,6 +2699,7 @@ export default function DashboardPage() {
                 onDeclineMeeting={handleDeclineMeeting}
                 deanSlots={deanSlots}
                 initialSearchQuery={meetingInitialSearch}
+                initialMode={meetingInitialMode}
               />
           </div>
         )}
