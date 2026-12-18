@@ -7,7 +7,7 @@ import { createInAppNotification, enqueueNotificationEmail, processNotificationQ
 import { NextResponse } from 'next/server';
 import { queryAll, queryFirst, execute } from '@/lib/db';
 import { getCurrentUser } from '@/lib/auth';
-import { isDeanOrAdmin } from '@/lib/permissions';
+import { isDeanOrAdmin, canViewAllFacultyTasks } from '@/lib/permissions';
 
 // GET /api/tasks: Retrieve tasks based on role and filters
 export async function GET(req: Request) {
@@ -214,6 +214,17 @@ export async function GET(req: Request) {
         (t.title || '').toLowerCase().includes(term) ||
         (t.description || '').toLowerCase().includes(term) ||
         (t.assignee_name || '').toLowerCase().includes(term)
+      );
+    }
+
+    // Enforce task visibility: only Dr. Gehan, Ms. Asmaa, LA. Abdelrahman Saad, and Admin can see everyone's tasks
+    if (!canViewAllFacultyTasks(user)) {
+      filtered = filtered.filter((t: any) =>
+        t.assigned_to_id === user.id ||
+        t.assigned_by_id === user.id ||
+        t.task_owner_id === user.id ||
+        isUserAssignedToTask(t, user) ||
+        (t.task_owner_name && isNameMatchingStaff(t.task_owner_name, user))
       );
     }
 

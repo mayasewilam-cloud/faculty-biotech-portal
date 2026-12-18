@@ -32,7 +32,9 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
     const isDeanOrAdmin = user.role === 'admin' || user.id === 99 || user.id === 6496 || user.id === 6591 || user.role === 'dean' || user.role === 'vice_dean' || user.role === 'dept_head';
     const isAssignee = existingTask.assigned_to_id === user.id || isUserAssignedToTask(existingTask, user);
     const isCreator = existingTask.assigned_by_id === user.id;
-    const isTaskOwner = existingTask.task_owner_id === user.id;
+    const isTaskOwner =
+      existingTask.task_owner_id === user.id ||
+      (existingTask.task_owner_name ? isNameMatchingStaff(existingTask.task_owner_name, user) : false);
 
     if (!isDeanOrAdmin && !isAssignee && !isCreator && !isTaskOwner) {
       return NextResponse.json({ error: 'You do not have permission to modify this task' }, { status: 403 });
@@ -107,8 +109,8 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
       });
     }
 
-    // Assignee updates status, deadline, notes, or uploads deliverable file
-    if (isAssignee && !isDeanOrAdmin && !isCreator && !isTaskOwner) {
+    // Assignee updates status, deadline, notes, or uploads deliverable file (unless updating assigned_members, which falls through to team/leader handler)
+    if (isAssignee && !isDeanOrAdmin && !isCreator && !isTaskOwner && body.assigned_members === undefined) {
       const { status, deadline, due_time, completion_notes, completion_url, drive_link, action_plan, attachment_name, attachment_type, attachment_size, attachment_url } = body;
 
       if (!status && !deadline && due_time === undefined) {
@@ -292,14 +294,16 @@ export async function PATCH(req: Request, { params }: { params: Promise<{ id: st
 
       if (body.assigned_members !== undefined) {
         updates.push('assigned_members = ?');
-        const membersVal = Array.isArray(body.assigned_members) 
-          ? JSON.stringify(body.assigned_members) 
+        const membersVal = Array.isArray(body.assigned_members)
+          ? JSON.stringify(body.assigned_members)
           : String(body.assigned_members);
         updateParams.push(membersVal);
 
-        if (Array.isArray(body.assigned_members) && body.assigned_members.length > 0) {
-          updates.push('assignee_name = ?');
-          updateParams.push(body.assigned_members[0]);
+        if (existingTask.group_id) {
+          await execute(
+            'UPDATE tasks SET assigned_members = ?, updated_at = CURRENT_TIMESTAMP WHERE group_id = ?',
+            [membersVal, existingTask.group_id]
+          );
         }
       }
 

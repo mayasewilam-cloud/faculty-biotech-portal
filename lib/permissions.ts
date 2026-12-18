@@ -3,6 +3,8 @@ import { FacultyCommittee, User } from '@/types';
 const LEADERSHIP_IDS = new Set([99, 6496, 6591]);
 const ASMAA_USER_ID = 5001;
 const ASMAA_EMAILS = new Set(['asaleh@msa.edu.eg', 'asmaa.abdelhameed@msa.edu.eg']);
+const ABDELRAHMAN_SAAD_ID = 3010;
+const ABDELRAHMAN_SAAD_EMAIL = 'abdsaad@msa.edu.eg';
 
 type UserLike = Pick<User, 'id' | 'role' | 'email'> | null | undefined;
 
@@ -13,6 +15,25 @@ export function isDeanOrAdmin(user: UserLike): boolean {
     user.role === 'dean' ||
     user.role === 'vice_dean' ||
     LEADERSHIP_IDS.has(user.id)
+  );
+}
+
+/**
+ * Only Prof. Dr. Gehan Safwat, Ms. Asmaa Abdelhamid, LA. Abdelrahman Saad, and Super Admin
+ * are permitted to view all faculty tasks across the portal.
+ */
+export function canViewAllFacultyTasks(user: UserLike): boolean {
+  if (!user) return false;
+  const email = (user.email || '').toLowerCase();
+  return (
+    user.role === 'admin' ||
+    user.id === 99 ||
+    user.id === 6496 ||
+    email === 'gehan.safwat@msa.edu.eg' ||
+    user.id === ASMAA_USER_ID ||
+    ASMAA_EMAILS.has(email) ||
+    user.id === ABDELRAHMAN_SAAD_ID ||
+    email === ABDELRAHMAN_SAAD_EMAIL
   );
 }
 

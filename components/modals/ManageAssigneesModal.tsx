@@ -152,35 +152,68 @@ export const ManageAssigneesModal: React.FC<ManageAssigneesModalProps> = ({
           </button>
         </div>
 
-        {/* Selected Summary Bar */}
+        {/* Selected Summary Bar + Assigned Team Chips */}
         <div
           style={{
             padding: '12px 24px',
             background: 'var(--bg-inset)',
             borderBottom: '1px solid var(--border)',
             display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
+            flexDirection: 'column',
+            gap: '8px',
           }}
         >
-          <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main)' }}>
-            Currently Included: <span style={{ color: 'var(--accent-blue)' }}>{selectedMembers.length} staff</span>
-          </span>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main)' }}>
+              Currently Assigned: <span style={{ color: 'var(--accent-blue)' }}>{selectedMembers.length} staff</span>
+            </span>
+            {selectedMembers.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setSelectedMembers([])}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: 'var(--status-overdue)',
+                  cursor: 'pointer',
+                  fontSize: '0.78rem',
+                  fontWeight: 700,
+                }}
+              >
+                Clear All
+              </button>
+            )}
+          </div>
           {selectedMembers.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setSelectedMembers([])}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: '#ef4444',
-                fontSize: '0.78rem',
-                cursor: 'pointer',
-                fontWeight: 600,
-              }}
-            >
-              Exclude All
-            </button>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
+              {selectedMembers.map((member) => (
+                <span
+                  key={member}
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '5px',
+                    padding: '3px 9px',
+                    borderRadius: '999px',
+                    background: 'rgba(59, 130, 246, 0.14)',
+                    border: '1px solid rgba(59, 130, 246, 0.35)',
+                    color: 'var(--accent-blue)',
+                    fontSize: '0.75rem',
+                    fontWeight: 700,
+                  }}
+                >
+                  <span>{member}</span>
+                  <button
+                    type="button"
+                    onClick={() => handleToggle(member)}
+                    style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', padding: 0, lineHeight: 1, fontWeight: 800 }}
+                    title={`Remove ${member}`}
+                  >
+                    ×
+                  </button>
+                </span>
+              ))}
+            </div>
           )}
         </div>
 

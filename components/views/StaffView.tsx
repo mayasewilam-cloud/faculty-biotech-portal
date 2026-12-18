@@ -89,7 +89,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
     },
     {
       id: 'doctors',
-      title: '🩺 Doctors & Lecturers',
+      title: 'Lecturers',
       subtitle: 'Academic Faculty Lecturers & Course Coordinators',
       users: drUsers || [],
       color: '#0284c7',
@@ -390,7 +390,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
             onClick={() => setDirectoryCategory('doctors')}
             style={{ fontSize: '0.8rem', padding: '6px 14px' }}
           >
-            🩺 Doctors / Lecturers ({(drUsers || []).length})
+            Lecturers ({(drUsers || []).length})
           </button>
           <button
             className={`chip-filter ${directoryCategory === 'la' ? 'active-la' : ''}`}

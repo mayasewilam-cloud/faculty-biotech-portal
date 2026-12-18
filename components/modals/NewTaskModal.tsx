@@ -493,9 +493,9 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
                       <option key={u.id} value={u.id}>🏛️ {u.full_name} ({u.department})</option>
                     ))}
                   </optgroup>
-                  <optgroup label={`🩺 Lecturers / Dr (${drUsers.length})`}>
+                  <optgroup label={`Lecturers (${drUsers.length})`}>
                     {drUsers.map(u => (
-                      <option key={u.id} value={u.id}>🩺 {u.full_name} ({u.department})</option>
+                      <option key={u.id} value={u.id}>{u.full_name} ({u.department})</option>
                     ))}
                   </optgroup>
                   <optgroup label={`🧬 Lecturer Assistants (${laUsers.length})`}>

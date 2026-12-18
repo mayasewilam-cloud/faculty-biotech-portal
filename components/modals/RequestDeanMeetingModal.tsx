@@ -15,6 +15,7 @@ interface RequestDeanMeetingModalProps {
   deanSlots: DeanAvailabilitySlot[];
   onMeetingRequested: (newMeeting: any) => void;
   task?: Task | null;
+  tasks?: Task[];
 }
 
 export const RequestDeanMeetingModal: React.FC<RequestDeanMeetingModalProps> = ({
@@ -26,10 +27,13 @@ export const RequestDeanMeetingModal: React.FC<RequestDeanMeetingModalProps> = (
   deanSlots,
   onMeetingRequested,
   task,
+  tasks = [],
 }) => {
   const [title, setTitle] = useState('');
   const [purposeCategory, setPurposeCategory] = useState<string>('general');
   const [committeeId, setCommitteeId] = useState('');
+  const [isTaskRelated, setIsTaskRelated] = useState<boolean>(Boolean(task));
+  const [linkedTaskId, setLinkedTaskId] = useState<string>(task ? String(task.id) : '');
   const [selectedStaffIds, setSelectedStaffIds] = useState<number[]>(currentUser ? [currentUser.id] : [6496]);
   const [briefingNotes, setBriefingNotes] = useState('');
   const [showAdvanced, setShowAdvanced] = useState(false);
@@ -283,6 +287,42 @@ export const RequestDeanMeetingModal: React.FC<RequestDeanMeetingModalProps> = (
               onChange={(e) => setBriefingNotes(e.target.value)}
               style={{ resize: 'vertical' }}
             />
+          </div>
+
+          {/* Task-Related Toggle */}
+          <div style={{ padding: '10px 12px', borderRadius: '10px', background: 'var(--bg-inset)', border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '8px' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main)' }}>
+              <input
+                type="checkbox"
+                checked={isTaskRelated}
+                onChange={(e) => {
+                  setIsTaskRelated(e.target.checked);
+                  if (!e.target.checked) setLinkedTaskId('');
+                }}
+              />
+              <span>Is this meeting task-related?</span>
+            </label>
+            {isTaskRelated && (
+              <select
+                className="form-select"
+                value={linkedTaskId}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setLinkedTaskId(val);
+                  const t = tasks.find((x) => x.id === Number(val));
+                  if (t && !title.trim()) {
+                    setTitle(`Task Discussion: ${t.title}`);
+                  }
+                }}
+              >
+                <option value="">-- Select Related Task --</option>
+                {tasks.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    #{t.tr || t.id} — {t.title}
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
 
           {/* 2. Time Options */}

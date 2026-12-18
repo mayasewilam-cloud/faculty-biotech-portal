@@ -57,6 +57,8 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
   );
   const [hatId, setHatId] = useState<string>('');
   const [committeeId, setCommitteeId] = useState<string>('');
+  const [isTaskRelated, setIsTaskRelated] = useState<boolean>(false);
+  const [linkedTaskId, setLinkedTaskId] = useState<string>('');
   const [date, setDate] = useState(() => new Date().toISOString().split('T')[0]);
   const [location, setLocation] = useState('Faculty Conference Room (Building A)');
   const [chair, setChair] = useState(currentUser?.full_name ? `${currentUser.title || ''} ${currentUser.full_name}`.trim() : 'Prof. Dr. Gehan Safwat');
@@ -477,6 +479,60 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
                 ))}
               </select>
             </div>
+          </div>
+
+          {/* Task-Related Toggle & Add Session to Task Staff */}
+          <div style={{ padding: '12px 14px', borderRadius: '10px', background: 'var(--bg-inset)', border: '1px solid var(--border)', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-main)' }}>
+              <input
+                type="checkbox"
+                checked={isTaskRelated}
+                onChange={(e) => {
+                  const checked = e.target.checked;
+                  setIsTaskRelated(checked);
+                  if (!checked) setLinkedTaskId('');
+                }}
+              />
+              <span>Is this meeting task-related? (Link to a task &amp; add session to its staff)</span>
+            </label>
+
+            {isTaskRelated && (
+              <select
+                className="form-select"
+                value={linkedTaskId}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setLinkedTaskId(val);
+                  const t = tasks.find((x) => x.id === Number(val));
+                  if (t) {
+                    if (!title.trim()) setTitle(`[Task Session] ${t.title}`);
+                    const taskStaffIds = new Set<number>(selectedStaffIds);
+                    if (t.assigned_to_id) taskStaffIds.add(t.assigned_to_id);
+                    const rawMembers: unknown = t.assigned_members;
+                    const memberNames: string[] = Array.isArray(rawMembers)
+                      ? rawMembers.map(String)
+                      : typeof rawMembers === 'string'
+                      ? rawMembers.split(',').map((s: string) => s.trim())
+                      : [];
+                    for (const name of memberNames) {
+                      const found = staff.find((s) =>
+                        name.toLowerCase().includes((s.full_name || '').toLowerCase()) ||
+                        (s.full_name || '').toLowerCase().includes(name.toLowerCase())
+                      );
+                      if (found) taskStaffIds.add(found.id);
+                    }
+                    setSelectedStaffIds(Array.from(taskStaffIds));
+                  }
+                }}
+              >
+                <option value="">-- Select Task to Link --</option>
+                {tasks.map((t) => (
+                  <option key={t.id} value={t.id}>
+                    #{t.tr || t.id} — {t.title}
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
 
           {/* Row 2: Title */}

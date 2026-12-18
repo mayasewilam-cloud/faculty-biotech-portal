@@ -3127,6 +3127,7 @@ export default function DashboardPage() {
         committees={committees}
         deanSlots={deanSlots}
         task={meetingTaskContext}
+        tasks={tasks}
         onMeetingRequested={(newMeeting) => {
           handleMeetingCreated(newMeeting);
           setIsRequestDeanMeetingModalOpen(false);

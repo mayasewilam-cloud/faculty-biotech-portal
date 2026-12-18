@@ -108,9 +108,9 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
 
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
           <div style={{ maxWidth: '780px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px', flexWrap: 'wrap' }}>
               <span style={{ fontSize: '1.4rem' }}>🏛️</span>
-              <h3 style={{ fontSize: '1.35rem', fontWeight: 800 }}>
+              <h3 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0 }}>
                 Official Faculty Standing Committees (لجان الكلية الرسمية)
               </h3>
               <span style={{
@@ -122,7 +122,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                 padding: '3px 12px',
                 borderRadius: '999px',
               }}>
-                {visibleCommittees.length} Bodies
+                {visibleCommittees.length} Committees
               </span>
             </div>
           </div>

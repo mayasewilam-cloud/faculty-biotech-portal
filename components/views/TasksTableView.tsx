@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Task, Hat, User } from '@/types';
 import { isTaskOverdue, isTaskAwaitingDeanReview, isUserAssignedToTask, parseAssignedMembers } from '@/lib/taskFilters';
+import { canViewAllFacultyTasks } from '@/lib/permissions';
 import { FALL_2026_CATEGORIES } from '@/lib/fall_2026_categories';
 import { ManageAssigneesModal } from '@/components/modals/ManageAssigneesModal';
 import { ConfirmModal } from '@/components/ui/ConfirmModal';
@@ -94,14 +95,16 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
     );
   }, [currentUser]);
 
+  const canViewAll = useMemo(() => canViewAllFacultyTasks(currentUser), [currentUser]);
+
   const [search, setSearch] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [scopeFilter, setScopeFilter] = useState<'my_tasks' | 'supervising' | 'all_tasks'>(() => {
     if (typeof window !== 'undefined') {
       const saved = sessionStorage.getItem('faculty_scope_filter');
-      if (saved === 'my_tasks' || saved === 'supervising' || saved === 'all_tasks') return saved;
+      if (saved === 'my_tasks' || saved === 'supervising' || (saved === 'all_tasks' && canViewAllFacultyTasks(currentUser))) return saved;
     }
-    return isDean ? 'all_tasks' : 'my_tasks';
+    return canViewAllFacultyTasks(currentUser) ? 'all_tasks' : 'my_tasks';
   });
 
   // Leadership always views 'all_tasks' so college directives are never hidden
@@ -643,7 +646,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
             </span>
           </button>
 
-          {isDean && (
+          {canViewAll && (
             <button
               type="button"
               onClick={() => setScopeFilter('all_tasks')}
