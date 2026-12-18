@@ -17,6 +17,126 @@ interface ParsedTaskRow {
   status?: string;
   notes?: string;
   hat_name?: string;
+  priority?: string;
+  start_date?: string;
+  due_time?: string;
+  received_by?: string;
+  category?: string;
+}
+
+function parseCsvOrTsvGrid(text: string): string[][] {
+  const trimmed = text.trim();
+  if (!trimmed) return [];
+  const firstLine = trimmed.split(/\r?\n/)[0] || '';
+  if (firstLine.includes('\t')) {
+    return trimmed
+      .split(/\r?\n/)
+      .filter((l) => l.trim().length > 0)
+      .map((l) => l.split('\t').map((c) => c.trim().replace(/^["']|["']$/g, '')));
+  }
+
+  const rows: string[][] = [];
+  let row: string[] = [];
+  let cell = '';
+  let inQuotes = false;
+  for (let i = 0; i < trimmed.length; i++) {
+    const ch = trimmed[i];
+    if (ch === '"') {
+      if (inQuotes && trimmed[i + 1] === '"') {
+        cell += '"';
+        i++;
+      } else {
+        inQuotes = !inQuotes;
+      }
+    } else if (ch === ',' && !inQuotes) {
+      row.push(cell.trim());
+      cell = '';
+    } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+      if (ch === '\r' && trimmed[i + 1] === '\n') i++;
+      row.push(cell.trim());
+      if (row.some((c) => c !== '')) rows.push(row);
+      row = [];
+      cell = '';
+    } else {
+      cell += ch;
+    }
+  }
+  row.push(cell.trim());
+  if (row.some((c) => c !== '')) rows.push(row);
+  return rows;
+}
+
+function extractRowsFromGrid(grid: string[][], defaultCategory?: string): ParsedTaskRow[] {
+  if (grid.length === 0) return [];
+
+  // Scan first 10 rows to locate the header row (handles banner rows like "Faculty of Biotechnology Follow-Up Tasks")
+  let headerRowIdx = -1;
+  for (let r = 0; r < Math.min(grid.length, 10); r++) {
+    const joined = grid[r].join(' ').toLowerCase();
+    if (
+      (joined.includes('task') && (joined.includes('priority') || joined.includes('status') || joined.includes('owner') || joined.includes('due'))) ||
+      (joined.includes('tr') && joined.includes('title'))
+    ) {
+      headerRowIdx = r;
+      break;
+    }
+  }
+
+  const rawHeaders = (headerRowIdx !== -1 ? grid[headerRowIdx] : grid[0]).map((h) =>
+    String(h || '').trim().toLowerCase()
+  );
+
+  let trIdx = rawHeaders.findIndex((h) => h === 'tr' || h === 'task #' || h === '#' || h === 'id');
+  let titleIdx = rawHeaders.findIndex((h) => h === 'title' || h === 'task' || h === 'task title' || h === 'subject');
+  let assigneeIdx = rawHeaders.findIndex((h) =>
+    h.includes('owner') || h.includes('assign') || h.includes('staff') || h.includes('person') || h.includes('responsible') || h.includes('name')
+  );
+  let priorityIdx = rawHeaders.findIndex((h) => h.includes('priority'));
+  let deadlineIdx = rawHeaders.findIndex((h) => h.includes('dead') || h.includes('due date'));
+  let startIdx = rawHeaders.findIndex((h) => h.includes('start'));
+  let dueTimeIdx = rawHeaders.findIndex((h) => h.includes('due time'));
+  let receivedIdx = rawHeaders.findIndex((h) => h.includes('received'));
+  let statusIdx = rawHeaders.findIndex((h) => h.includes('status') || h.includes('state'));
+  let notesIdx = rawHeaders.findIndex((h) => h.includes('note') || h.includes('comment') || h.includes('feedback') || h.includes('description'));
+  let hatIdx = rawHeaders.findIndex((h) => h.includes('hat') || h.includes('category') || h.includes('month') || h.includes('domain'));
+
+  const startRow = headerRowIdx !== -1 ? headerRowIdx + 1 : 0;
+  if (headerRowIdx === -1) {
+    trIdx = 0;
+    titleIdx = 1;
+    assigneeIdx = 2;
+    deadlineIdx = 3;
+    statusIdx = 4;
+    notesIdx = 5;
+  }
+
+  const rows: ParsedTaskRow[] = [];
+  for (let i = startRow; i < grid.length; i++) {
+    const parts = grid[i];
+    const rawTitle = titleIdx !== -1 ? String(parts[titleIdx] || '').trim() : '';
+    const rawTr = trIdx !== -1 ? String(parts[trIdx] || '').trim() : '';
+    if (!rawTitle && !rawTr) continue;
+
+    const trNum = rawTr ? parseInt(rawTr.replace(/[^0-9]/g, ''), 10) : undefined;
+    const title = rawTitle || `Task #${trNum || i}`;
+    const catVal = hatIdx !== -1 && parts[hatIdx] ? String(parts[hatIdx]).trim() : defaultCategory;
+
+    rows.push({
+      tr: trNum && !isNaN(trNum) ? trNum : undefined,
+      title,
+      assignee_name: assigneeIdx !== -1 && parts[assigneeIdx] ? String(parts[assigneeIdx]).trim() : undefined,
+      priority: priorityIdx !== -1 && parts[priorityIdx] ? String(parts[priorityIdx]).trim() : undefined,
+      deadline: deadlineIdx !== -1 && parts[deadlineIdx] ? String(parts[deadlineIdx]).trim() : undefined,
+      start_date: startIdx !== -1 && parts[startIdx] ? String(parts[startIdx]).trim() : undefined,
+      due_time: dueTimeIdx !== -1 && parts[dueTimeIdx] ? String(parts[dueTimeIdx]).trim() : undefined,
+      received_by: receivedIdx !== -1 && parts[receivedIdx] ? String(parts[receivedIdx]).trim() : undefined,
+      status: statusIdx !== -1 && parts[statusIdx] ? String(parts[statusIdx]).trim() : undefined,
+      notes: notesIdx !== -1 && parts[notesIdx] ? String(parts[notesIdx]).trim() : undefined,
+      hat_name: catVal,
+      category: catVal,
+    });
+  }
+  return rows;
 }
 
 export const TaskImportModal: React.FC<TaskImportModalProps> = ({
@@ -37,62 +157,46 @@ export const TaskImportModal: React.FC<TaskImportModalProps> = ({
   // Parse TSV (Excel copy-paste) or CSV content
   const parseSpreadsheetData = (text: string) => {
     setError(null);
-    const lines = text.trim().split(/\r?\n/).filter(line => line.trim().length > 0);
-    if (lines.length === 0) {
-      setParsedRows([]);
-      return;
-    }
-
-    // Determine delimiter (tab if copied from Excel, otherwise comma)
-    const delimiter = lines[0].includes('\t') ? '\t' : ',';
-    const rawHeaders = lines[0].split(delimiter).map(h => h.trim().toLowerCase().replace(/^["']|["']$/g, ''));
-
-    // Map column indices
-    let trIdx = rawHeaders.findIndex(h => h === 'tr' || h === 'task #' || h === '#' || h === 'id');
-    let titleIdx = rawHeaders.findIndex(h => h === 'title' || h === 'task' || h === 'task title' || h === 'subject');
-    let assigneeIdx = rawHeaders.findIndex(h => h.includes('assign') || h.includes('staff') || h.includes('person') || h.includes('responsible') || h.includes('name'));
-    let deadlineIdx = rawHeaders.findIndex(h => h.includes('dead') || h.includes('due') || h.includes('date'));
-    let statusIdx = rawHeaders.findIndex(h => h.includes('status') || h.includes('state'));
-    let notesIdx = rawHeaders.findIndex(h => h.includes('note') || h.includes('comment') || h.includes('feedback') || h.includes('description'));
-    let hatIdx = rawHeaders.findIndex(h => h.includes('hat') || h.includes('category') || h.includes('domain'));
-
-    // Fallback if no header row is detected (assume standard 5 columns: TR, Title, Assignee, Deadline, Status, Notes)
-    const startRow = (titleIdx !== -1 || trIdx !== -1) ? 1 : 0;
-    if (startRow === 0) {
-      trIdx = 0;
-      titleIdx = 1;
-      assigneeIdx = 2;
-      deadlineIdx = 3;
-      statusIdx = 4;
-      notesIdx = 5;
-    }
-
-    const rows: ParsedTaskRow[] = [];
-    for (let i = startRow; i < lines.length; i++) {
-      const parts = lines[i].split(delimiter).map(p => p.trim().replace(/^["']|["']$/g, ''));
-      if (parts.length === 0 || (!parts[titleIdx] && !parts[trIdx])) continue;
-
-      const trNum = trIdx !== -1 && parts[trIdx] ? parseInt(parts[trIdx].replace(/[^0-9]/g, ''), 10) : undefined;
-      const title = titleIdx !== -1 && parts[titleIdx] ? parts[titleIdx] : `Task #${trNum || i}`;
-
-      rows.push({
-        tr: isNaN(trNum as any) ? undefined : trNum,
-        title,
-        assignee_name: assigneeIdx !== -1 ? parts[assigneeIdx] : undefined,
-        deadline: deadlineIdx !== -1 ? parts[deadlineIdx] : undefined,
-        status: statusIdx !== -1 ? parts[statusIdx] : undefined,
-        notes: notesIdx !== -1 ? parts[notesIdx] : undefined,
-        hat_name: hatIdx !== -1 ? parts[hatIdx] : undefined,
-      });
-    }
-
-    setParsedRows(rows);
+    const grid = parseCsvOrTsvGrid(text);
+    setParsedRows(extractRowsFromGrid(grid));
   };
 
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     if (!f) return;
     setFile(f);
+    setError(null);
+
+    const lowerName = f.name.toLowerCase();
+    if (lowerName.endsWith('.xlsx') || lowerName.endsWith('.xls')) {
+      try {
+        const ExcelJS = (await import('exceljs')).default;
+        const workbook = new ExcelJS.Workbook();
+        const buffer = await f.arrayBuffer();
+        await workbook.xlsx.load(buffer);
+
+        const allRows: ParsedTaskRow[] = [];
+        workbook.eachSheet((worksheet) => {
+          const grid: string[][] = [];
+          worksheet.eachRow({ includeEmpty: false }, (row) => {
+            const vals = (row.values as any[]).slice(1).map((v) => {
+              if (v === null || v === undefined) return '';
+              if (v instanceof Date) return v.toISOString().split('T')[0];
+              if (typeof v === 'object' && v.text) return String(v.text);
+              if (typeof v === 'object' && v.result !== undefined) return String(v.result);
+              return String(v);
+            });
+            grid.push(vals);
+          });
+          allRows.push(...extractRowsFromGrid(grid, worksheet.name.trim()));
+        });
+        setParsedRows(allRows);
+      } catch (err: any) {
+        setError(`Could not read Excel file: ${err?.message || 'Invalid .xlsx format'}`);
+      }
+      return;
+    }
+
     const reader = new FileReader();
     reader.onload = (evt) => {
       const text = evt.target?.result as string;
@@ -329,14 +433,14 @@ export const TaskImportModal: React.FC<TaskImportModalProps> = ({
                 }}>
                   <Upload size={32} style={{ color: 'var(--accent-blue)', margin: '0 auto 10px' }} />
                   <div style={{ fontWeight: 700, fontSize: '0.9rem', marginBottom: '4px' }}>
-                    Choose a .csv file exported from Excel
+                    Choose an .xlsx or .csv file exported from Excel / Google Sheets
                   </div>
                   <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginBottom: '14px' }}>
-                    Matches existing tasks by TR number or Title
+                    Reads all monthly tabs (September, October, November) & matches tasks by Title or TR
                   </div>
                   <input
                     type="file"
-                    accept=".csv,.txt"
+                    accept=".xlsx,.xls,.csv,.tsv,.txt"
                     onChange={handleFileUpload}
                     style={{ fontSize: '0.85rem' }}
                   />

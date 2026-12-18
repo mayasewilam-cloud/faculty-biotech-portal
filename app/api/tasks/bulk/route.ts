@@ -251,7 +251,21 @@ export async function POST(req: Request) {
       let insertedCount = 0;
 
       for (const row of rows) {
-        const { tr, title, assignee_name, assignee_email, status, deadline, notes, hat_name } = row;
+        const {
+          tr,
+          title,
+          assignee_name,
+          assignee_email,
+          status,
+          deadline,
+          notes,
+          hat_name,
+          priority,
+          start_date,
+          due_time,
+          received_by,
+          category,
+        } = row;
         if (!title && !tr) continue;
 
         let existingTask: any = null;
@@ -274,49 +288,69 @@ export async function POST(req: Request) {
         else if (normalizedStatus.includes('revision')) normalizedStatus = 'revision_requested';
         else if (normalizedStatus) normalizedStatus = 'pending';
 
+        let normalizedPriority = (priority || '').toLowerCase().trim();
+        if (normalizedPriority.includes('urgent')) normalizedPriority = 'urgent';
+        else if (normalizedPriority.includes('high')) normalizedPriority = 'high';
+        else if (normalizedPriority.includes('low')) normalizedPriority = 'low';
+        else if (normalizedPriority) normalizedPriority = 'medium';
+
+        const parsedDeadline = deadline && !isNaN(new Date(deadline).getTime()) ? new Date(deadline).toISOString() : null;
+
         if (existingTask) {
           const newStatus = normalizedStatus || existingTask.status;
           const newNotes = notes || existingTask.completion_notes;
-          const newDeadline = deadline ? new Date(deadline).toISOString() : existingTask.deadline;
+          const newDeadline = parsedDeadline || existingTask.deadline;
           const newHatId = resolvedHatId || existingTask.hat_id;
+          const newPriority = normalizedPriority || existingTask.priority;
+          const newCategory = category || hat_name || existingTask.category;
 
           await execute(`
             UPDATE tasks 
-            SET status = ?, completion_notes = ?, deadline = ?, hat_id = ?, updated_at = ?
+            SET status = ?, completion_notes = ?, deadline = ?, hat_id = ?, priority = ?, category = ?,
+                task_owner_name = COALESCE(?, task_owner_name),
+                due_time = COALESCE(?, due_time),
+                received_by = COALESCE(?, received_by),
+                updated_at = ?
             WHERE id = ?
           `, [
             newStatus,
             newNotes,
             newDeadline,
             newHatId,
+            newPriority,
+            newCategory,
+            assignee_name ? assignee_name.trim() : null,
+            due_time ? due_time.trim() : null,
+            received_by ? received_by.trim() : null,
             new Date().toISOString(),
             existingTask.id
           ]);
           updatedCount++;
         } else {
           let assignedToId = user.id;
-          let assignedDept = 'Academic Staff';
+          let assignedDept = category || hat_name || 'Academic Staff';
 
           if (assignee_email) {
             const userMatch = await queryFirst('SELECT id, full_name, department FROM users WHERE LOWER(email) = LOWER(?)', [assignee_email.trim()]);
             if (userMatch) {
               assignedToId = userMatch.id;
-              assignedDept = userMatch.department;
+              assignedDept = category || userMatch.department;
             }
           } else if (assignee_name) {
             const userMatch = await queryFirst('SELECT id, full_name, department FROM users WHERE LOWER(full_name) LIKE ?', [`%${assignee_name.toLowerCase().trim()}%`]);
             if (userMatch) {
               assignedToId = userMatch.id;
-              assignedDept = userMatch.department;
+              assignedDept = category || userMatch.department;
             }
           }
 
           await execute(`
             INSERT INTO tasks (
-              tr, title, description, assigned_by_id, assigned_to_id, department, 
-              priority, deadline, status, hat_id, completion_notes, created_at, updated_at, source
+              tr, title, description, assigned_by_id, assigned_to_id, department, category,
+              priority, deadline, start_date, due_time, received_by, status, hat_id, completion_notes,
+              task_owner_name, assigned_members, created_at, updated_at, source
             )
-            VALUES (?, ?, ?, ?, ?, ?, 'medium', ?, ?, ?, ?, ?, ?, 'portal')
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'portal')
           `, [
             tr ? Number(tr) : null,
             title.trim(),
@@ -324,10 +358,17 @@ export async function POST(req: Request) {
             user.id,
             assignedToId,
             assignedDept,
-            deadline ? new Date(deadline).toISOString() : new Date(Date.now() + 86400000 * 7).toISOString(),
+            category || hat_name || 'Follow-Up Tasks',
+            normalizedPriority || 'medium',
+            parsedDeadline || new Date(Date.now() + 86400000 * 7).toISOString(),
+            start_date || new Date().toISOString().split('T')[0],
+            due_time || 'Not Specified',
+            received_by || 'Prof. Dr. Gehan Safwat',
             normalizedStatus || 'pending',
             resolvedHatId,
             notes || null,
+            assignee_name ? assignee_name.trim() : null,
+            assignee_name ? JSON.stringify([assignee_name.trim()]) : JSON.stringify([]),
             new Date().toISOString(),
             new Date().toISOString()
           ]);
