@@ -1587,6 +1587,12 @@ export async function ensureAllStaffExist(): Promise<void> {
     try { await db.prepare(`ALTER TABLE tasks ADD COLUMN requires_dean_approval INTEGER DEFAULT 0`).run(); } catch {}
     try { await db.prepare(`ALTER TABLE tasks ADD COLUMN responsibility_model TEXT DEFAULT "standard"`).run(); } catch {}
     try { await db.prepare(`ALTER TABLE tasks ADD COLUMN parent_task_id INTEGER`).run(); } catch {}
+    try { await db.prepare(`ALTER TABLE tasks ADD COLUMN drive_link TEXT`).run(); } catch {}
+    try { await db.prepare(`ALTER TABLE tasks ADD COLUMN action_plan TEXT`).run(); } catch {}
+    try { await db.prepare(`ALTER TABLE tasks ADD COLUMN google_form_url TEXT`).run(); } catch {}
+    try { await db.prepare(`ALTER TABLE tasks ADD COLUMN assigned_members TEXT`).run(); } catch {}
+    try { await db.prepare(`ALTER TABLE tasks ADD COLUMN category TEXT`).run(); } catch {}
+    try { await db.prepare(`ALTER TABLE tasks ADD COLUMN source TEXT`).run(); } catch {}
 
     try { await db.prepare(`ALTER TABLE meetings ADD COLUMN is_dean_request INTEGER DEFAULT 0`).run(); } catch {}
     try { await db.prepare(`ALTER TABLE meetings ADD COLUMN time_options TEXT`).run(); } catch {}
