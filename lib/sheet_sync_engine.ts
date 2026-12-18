@@ -378,7 +378,7 @@ export async function executeBidirectionalSync(
 
     const sheetsClient = createSheetsClient();
     const config = getGoogleSheetsConfig();
-    const spreadsheetId = options.targetSpreadsheetId || config?.spreadsheetId || '1GefF-4biP4ihch2sDOTfbr_FgURMbrelnaUbT7P96JE';
+    const spreadsheetId = options.targetSpreadsheetId || config?.spreadsheetId || '18ptos5jsQWknMQUy9AEjhhyAlCvmlU_LreOlHALGUcA';
 
     // ─────────────────────────────────────────────────────────────
     // STAGE A: INBOUND SYNCHRONIZATION (Google Sheets -> Portal)
