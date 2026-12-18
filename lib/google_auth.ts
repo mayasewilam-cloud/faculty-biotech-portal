@@ -7,7 +7,7 @@ export interface GoogleSheetsConfig {
   spreadsheetId: string;
 }
 
-const DEFAULT_SPREADSHEET_ID = '18ptos5jsQWknMQUy9AEjhhyAlCvmlU_LreOlHALGUcA';
+const DEFAULT_SPREADSHEET_ID = '1GefF-4biP4ihch2sDOTfbr_FgURMbrelnaUbT7P96JE';
 
 export function isGoogleSheetsConfigured(): boolean {
   const email = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || (globalThis as any).GOOGLE_SERVICE_ACCOUNT_EMAIL;

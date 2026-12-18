@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { FacultyCommittee, Hat, Meeting, Task, User } from '@/types';
-import { isDeanOrAdmin as checkDeanOrAdmin, isUserInCommittee } from '@/lib/permissions';
+import { isDeanOrAdmin as checkDeanOrAdmin, isUserInCommittee, formatStaffDisplayName } from '@/lib/permissions';
 import { INSTITUTIONAL_PILLARS } from '@/lib/pillar_catalog';
 import { generateDynamicAgenda } from '@/lib/agendaGenerator';
 import { X, Plus, Trash2, Calendar, MapPin, UserCheck, Shield, FileText, Zap, Award, Layers, Sparkles, Repeat } from 'lucide-react';
@@ -220,7 +220,7 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
         const u = staff.find(s => s.id === id);
         return {
           user_id: id,
-          name: u ? `${u.title ? u.title + ' ' : ''}${u.full_name}` : `Staff #${id}`,
+          name: u ? formatStaffDisplayName(u.title, u.full_name) : `Staff #${id}`,
           email: u?.email || '',
           role: id === 6496 ? 'Dean & Delegation Lead' : id === 6591 ? 'Vice Dean' : 'Delegation Member',
           department: u?.department || 'Academic Staff',
@@ -698,7 +698,7 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
                     }}
                   >
                     <span>{selected ? '✓' : '+'}</span>
-                    <span>{s.title ? `${s.title} ` : ''}{s.full_name}</span>
+                    <span>{formatStaffDisplayName(s.title, s.full_name)}</span>
                   </button>
                 );
               })}
@@ -896,7 +896,7 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
                       >
                         {staff.map(s => (
                           <option key={s.id} value={s.id}>
-                            {s.title ? `${s.title} ` : ''}{s.full_name} ({s.department})
+                            {formatStaffDisplayName(s.title, s.full_name)} ({s.department})
                           </option>
                         ))}
                       </select>

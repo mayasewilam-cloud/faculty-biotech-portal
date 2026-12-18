@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { User, Hat, FacultyCommittee, DeanAvailabilitySlot, MeetingTimeOption, Task } from '@/types';
-import { isDeanOrAdmin } from '@/lib/permissions';
+import { isDeanOrAdmin, formatStaffDisplayName } from '@/lib/permissions';
 import { X, Clock, Send, AlertCircle, ChevronDown, ChevronUp } from 'lucide-react';
 
 interface RequestDeanMeetingModalProps {
@@ -112,7 +112,7 @@ export const RequestDeanMeetingModal: React.FC<RequestDeanMeetingModalProps> = (
         const u = staff.find((s) => s.id === id);
         return {
           user_id: id,
-          name: u ? `${u.title ? u.title + ' ' : ''}${u.full_name}` : `Staff #${id}`,
+          name: u ? formatStaffDisplayName(u.title, u.full_name) : `Staff #${id}`,
           email: u?.email || '',
           role: id === 6496 ? 'Dean' : id === currentUser?.id ? 'Requester' : 'Participant',
           department: u?.department || 'Academic Staff',
@@ -401,7 +401,7 @@ export const RequestDeanMeetingModal: React.FC<RequestDeanMeetingModalProps> = (
                       return (
                         <label key={member.id} style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', cursor: 'pointer' }}>
                           <input type="checkbox" checked={isSelected} onChange={() => handleToggleStaff(member.id)} />
-                          <span>{member.title ? `${member.title} ` : ''}{member.full_name}</span>
+                          <span>{formatStaffDisplayName(member.title, member.full_name)}</span>
                         </label>
                       );
                     })}

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { User, Hat } from '@/types';
+import { formatStaffDisplayName } from '@/lib/permissions';
 import { Users, ShieldCheck, UserCheck, Check } from 'lucide-react';
 
 interface BulkReassignModalProps {
@@ -121,7 +122,7 @@ export const BulkReassignModal: React.FC<BulkReassignModalProps> = ({
               <option value="" disabled>-- Select Faculty Member ({assignableUsers.length} available) --</option>
               {assignableUsers.map((u) => (
                 <option key={u.id} value={u.id}>
-                  {u.title ? `${u.title} ` : ''}{u.full_name} — {u.department || 'Biotechnology'}
+                  {formatStaffDisplayName(u.title, u.full_name)} — {u.department || 'Biotechnology'}
                 </option>
               ))}
             </select>

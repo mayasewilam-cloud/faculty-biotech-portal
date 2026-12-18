@@ -3,6 +3,7 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { ALL_FACULTY_STAFF } from '@/lib/public_staff';
+import { formatStaffDisplayName } from '@/lib/permissions';
 import {
   School,
   CheckCircle2,
@@ -1219,7 +1220,7 @@ export default function DashboardPage() {
     if (effectiveMembers.length === 0) {
       const u = allUsers.find(x => x.id === effectiveAssigneeId);
       if (u) {
-        effectiveMembers = [u.title ? `${u.title} ${u.full_name}` : u.full_name];
+        effectiveMembers = [formatStaffDisplayName(u.title, u.full_name)];
       } else {
         effectiveMembers = ['Prof. Dr. Gehan Safwat'];
       }

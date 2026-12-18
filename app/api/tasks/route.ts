@@ -280,9 +280,10 @@ export async function POST(req: Request) {
     const body = await req.json();
     const isSubmissionRequest = Boolean(body.is_submission_request || body.submission_type || body.form_link || body.is_confidential);
     const isLeadership = user.role === 'admin' || user.id === 99 || user.id === 6496 || user.id === 6591 || user.role === 'dean' || user.role === 'vice_dean' || user.role === 'dept_head';
-
-    if (!isLeadership && !isSubmissionRequest) {
-      return NextResponse.json({ error: 'Permission denied. Only Super Admin, Dean, or authorized leadership can assign general tasks.' }, { status: 403 });
+    // Any authenticated portal user may create a new task and assign team members;
+    // official Dean approval flags remain gated to leadership.
+    if (!isLeadership && !isSubmissionRequest && body.requires_dean_approval) {
+      body.requires_dean_approval = 0;
     }
 
     const { 

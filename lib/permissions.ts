@@ -52,3 +52,27 @@ export function isUserInCommittee(user: UserLike, comm: FacultyCommittee): boole
     (comm.members || []).some((m) => m.user_id === user.id)
   );
 }
+
+/**
+ * Formats a staff member's display name without duplicating their academic title
+ * when `fullName` already starts with `title` (e.g., "LA. Abdelrahman Saad").
+ */
+export function formatStaffDisplayName(title?: string | null, fullName?: string | null): string {
+  const cleanTitle = (title || '').trim();
+  const cleanName = (fullName || '').trim();
+  if (!cleanName) return cleanTitle;
+  if (!cleanTitle) return cleanName;
+
+  const lowerName = cleanName.toLowerCase();
+  const lowerTitle = cleanTitle.toLowerCase();
+  const titleNoDot = lowerTitle.replace(/\.+$/, '');
+
+  if (
+    lowerName.startsWith(lowerTitle + ' ') ||
+    lowerName === lowerTitle ||
+    (titleNoDot && (lowerName.startsWith(titleNoDot + '. ') || lowerName.startsWith(titleNoDot + ' ')))
+  ) {
+    return cleanName;
+  }
+  return `${cleanTitle} ${cleanName}`;
+}

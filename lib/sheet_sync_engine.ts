@@ -77,7 +77,7 @@ import os from 'os';
 // CROSS-PROCESS SYNCHRONIZATION LOCKING
 // ─────────────────────────────────────────────────────────────
 let isSyncInProgress = false;
-const LOCK_TIMEOUT_MS = 30000; // 30s stale lock threshold
+const LOCK_TIMEOUT_MS = 10000; // 10s stale lock threshold
 
 function getLockFilePath(): string {
   const localDir = path.join(process.cwd(), '.local');
@@ -103,7 +103,8 @@ function acquireProcessLock(syncId: string): boolean {
       try {
         const raw = fs.readFileSync(lockFile, 'utf8');
         const lockData = JSON.parse(raw);
-        if (Date.now() - Number(lockData.timestamp) < LOCK_TIMEOUT_MS) {
+        const isSameProcessIdle = lockData.pid === process.pid && !isSyncInProgress;
+        if (!isSameProcessIdle && Date.now() - Number(lockData.timestamp) < LOCK_TIMEOUT_MS) {
           return false; // Active lock held
         }
       } catch {
@@ -436,7 +437,32 @@ export async function executeBidirectionalSync(
             const csvRes = await fetch(csvUrl, { cache: 'no-store' });
             if (csvRes.ok) {
               const text = await csvRes.text();
-              rows = text.split(/\r?\n/).filter(Boolean).map(line => line.split(',').map(s => s.replace(/^"|"$/g, '').trim()));
+              rows = text
+                .split(/\r?\n/)
+                .filter(Boolean)
+                .map(line => {
+                  const cells: string[] = [];
+                  let current = '';
+                  let inQuotes = false;
+                  for (let i = 0; i < line.length; i++) {
+                    const ch = line[i];
+                    if (ch === '"') {
+                      if (inQuotes && line[i + 1] === '"') {
+                        current += '"';
+                        i++;
+                      } else {
+                        inQuotes = !inQuotes;
+                      }
+                    } else if (ch === ',' && !inQuotes) {
+                      cells.push(current.trim());
+                      current = '';
+                    } else {
+                      current += ch;
+                    }
+                  }
+                  cells.push(current.trim());
+                  return cells;
+                });
             }
           } catch (fetchErr: any) {
             errors.push(`Fallback fetch for tab "${tab.title}" failed: ${fetchErr.message}`);
@@ -848,7 +874,11 @@ export async function executeBidirectionalSync(
 
     return {
       success: isUnconfigured || syncStatus !== 'failed',
-      message: isUnconfigured ? 'Portal operating in standalone mode (Google Sheet credentials unconfigured; all tasks preserved locally).' : undefined,
+      message: isUnconfigured
+        ? (synchronizedSheets.length > 0
+            ? `Synced ${recordsProcessed} row(s) from Google Sheet (${recordsAdded} added, ${recordsUpdated} updated). Configure Google Service Account credentials for two-way write-back.`
+            : 'Portal operating in standalone mode (Google Sheet credentials unconfigured; all tasks preserved locally).')
+        : undefined,
       syncId,
       direction,
       dryRun,

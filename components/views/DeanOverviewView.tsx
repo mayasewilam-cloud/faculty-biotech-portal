@@ -64,6 +64,7 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
   onScheduleMeeting,
 }) => {
   const [showFollowUpModal, setShowFollowUpModal] = useState<boolean>(false);
+  const [isSyncingSheet, setIsSyncingSheet] = useState<boolean>(false);
 
   const now = useMemo(() => new Date(), []);
 
@@ -215,12 +216,15 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
         {isDean && (
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
             <button
+              disabled={isSyncingSheet}
               onClick={async () => {
+                if (isSyncingSheet) return;
+                setIsSyncingSheet(true);
                 try {
                   const res = await fetch('/api/tasks/sync-sheet', { method: 'POST' });
                   const data = await res.json();
                   if (data.success) {
-                    if (data.message && data.message.includes('standalone')) {
+                    if (data.message) {
                       alert(data.message);
                     }
                     window.location.reload();
@@ -229,6 +233,8 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
                   }
                 } catch (e: any) {
                   alert('Notice: Operating in offline mode. All tasks preserved locally.');
+                } finally {
+                  setIsSyncingSheet(false);
                 }
               }}
               className="btn btn-secondary btn-sm"
@@ -242,11 +248,13 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
                 backgroundColor: 'rgba(16, 185, 129, 0.1)',
                 borderColor: 'rgba(16, 185, 129, 0.3)',
                 color: '#10b981',
+                opacity: isSyncingSheet ? 0.6 : 1,
+                cursor: isSyncingSheet ? 'not-allowed' : 'pointer',
               }}
               title="Sync live directives directly from Task Follow-Up Google Sheet"
             >
-              <RefreshCw size={14} />
-              <span>Sync Google Sheet</span>
+              <RefreshCw size={14} className={isSyncingSheet ? 'animate-spin' : ''} />
+              <span>{isSyncingSheet ? 'Syncing...' : 'Sync Google Sheet'}</span>
             </button>
             {onOpenImportModal && (
               <button
