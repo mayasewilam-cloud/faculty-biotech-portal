@@ -51,14 +51,14 @@ export const WeeklyReportView: React.FC<WeeklyReportViewProps> = ({
 
 Here is this Week Tasks:
 
-🔴 Due Soon
+Due Soon
 * Submission of Special Needs Midterm and Final Exams: Prof. Amr Ageez due date Today 15th of October at 1:00 PM.
 
-🟡 In Progress
+In Progress
 • Newly Hired Staff Laboratory Tracker.
 
 Please Open the Tracker, Find your Name, and Update your Status or Add a Comment by Thursday:
-👉 ${TRACKER_URL}
+${TRACKER_URL}
 
 Thank you for your Cooperation.
 Best Regards,
@@ -309,7 +309,7 @@ October University for Modern Sciences and Arts (MSA)`;
                 color: theme === 'dark' ? '#fca5a5' : '#7f1d1d',
               }}
             >
-              <div style={{ fontSize: '1.3rem', lineHeight: 1 }}>🔴</div>
+              <div style={{ fontSize: '1.3rem', lineHeight: 1 }}></div>
               <div>
                 <strong style={{ color: theme === 'dark' ? '#f87171' : '#991b1b', display: 'block', marginBottom: '4px', fontSize: '1.05rem', fontWeight: 800 }}>
                   Due Soon:
@@ -334,7 +334,7 @@ October University for Modern Sciences and Arts (MSA)`;
                 color: theme === 'dark' ? '#fde047' : '#78350f',
               }}
             >
-              <div style={{ fontSize: '1.3rem', lineHeight: 1 }}>🟡</div>
+              <div style={{ fontSize: '1.3rem', lineHeight: 1 }}></div>
               <div>
                 <strong style={{ color: theme === 'dark' ? '#fbbf24' : '#92400e', display: 'block', marginBottom: '4px', fontSize: '1.05rem', fontWeight: 800 }}>
                   In Progress:
@@ -392,7 +392,7 @@ October University for Modern Sciences and Arts (MSA)`;
               }}
             >
               <ExternalLink size={16} />
-              <span>👉 Open Live Tracker Sheet</span>
+              <span>Open Live Tracker Sheet</span>
             </a>
           </div>
 
@@ -425,7 +425,7 @@ October University for Modern Sciences and Arts (MSA)`;
             className={`btn btn-sm ${statusFilter === 'due_soon' ? 'btn-primary' : 'btn-secondary'}`}
             style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
           >
-            <span>🔴 Due Soon</span>
+            <span>Due Soon</span>
             <span style={{ fontSize: '0.75rem', opacity: 0.8 }}>
               ({fallTasks.filter(t => t.priority === 'urgent' && t.status !== 'done').length})
             </span>
@@ -435,7 +435,7 @@ October University for Modern Sciences and Arts (MSA)`;
             className={`btn btn-sm ${statusFilter === 'in_progress' ? 'btn-primary' : 'btn-secondary'}`}
             style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
           >
-            <span>🟡 In Progress</span>
+            <span>In Progress</span>
             <span style={{ fontSize: '0.75rem', opacity: 0.8 }}>
               ({fallTasks.filter(t => t.status === 'in_progress').length})
             </span>
@@ -445,7 +445,7 @@ October University for Modern Sciences and Arts (MSA)`;
             className={`btn btn-sm ${statusFilter === 'completed' ? 'btn-primary' : 'btn-secondary'}`}
             style={{ display: 'flex', alignItems: 'center', gap: '4px' }}
           >
-            <span>🟢 Completed</span>
+            <span>Completed</span>
             <span style={{ fontSize: '0.75rem', opacity: 0.8 }}>
               ({fallTasks.filter(t => t.status === 'done').length})
             </span>

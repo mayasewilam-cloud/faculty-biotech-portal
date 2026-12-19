@@ -50,12 +50,12 @@ export const HatsView: React.FC<HatsViewProps> = ({
       {/* Header / Intro Card */}
       <div className="glass-card" style={{ padding: '24px', marginBottom: '24px', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', right: '-20px', top: '-20px', fontSize: '120px', opacity: 0.05, pointerEvents: 'none', userSelect: 'none' }}>
-          🎩
+          
         </div>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
           <div style={{ maxWidth: '680px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
-              <span style={{ fontSize: '1.4rem' }}>🎩</span>
+              <span style={{ fontSize: '1.4rem' }}></span>
               <h3 style={{ fontSize: '1.35rem', fontWeight: 800 }}>Task Operational Hats (قبعات المهام التنفيذية)</h3>
               <span style={{
                 background: 'rgba(139, 92, 246, 0.15)',
@@ -139,7 +139,7 @@ export const HatsView: React.FC<HatsViewProps> = ({
             onClick={() => setHatTypeFilter('operational')}
             style={{ fontSize: '0.8rem', padding: '6px 14px' }}
           >
-            🧪 Operational Cadres ({operationalCount})
+            Operational Cadres ({operationalCount})
           </button>
           <button
             type="button"
@@ -147,7 +147,7 @@ export const HatsView: React.FC<HatsViewProps> = ({
             onClick={() => setHatTypeFilter('specialized')}
             style={{ fontSize: '0.8rem', padding: '6px 14px' }}
           >
-            ⚡ Functional Roles ({specializedCount})
+            Functional Roles ({specializedCount})
           </button>
         </div>
       </div>
@@ -198,7 +198,7 @@ export const HatsView: React.FC<HatsViewProps> = ({
                         fontSize: '1.6rem',
                         flexShrink: 0
                       }}>
-                        {hat.icon || '🎓'}
+                        {hat.icon || ''}
                       </div>
                       <div>
                         <h4 style={{ fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main)', marginBottom: '3px' }}>
@@ -214,7 +214,7 @@ export const HatsView: React.FC<HatsViewProps> = ({
                             color: getHatCategory(hat.name) === 'operational' ? 'var(--status-progress)' : 'var(--status-done)',
                             border: `1.5px solid ${getHatCategory(hat.name) === 'operational' ? 'var(--status-progress-border)' : 'var(--status-done-border)'}`,
                           }}>
-                            {getHatCategory(hat.name) === 'operational' ? '🧪 Operational Cadre' : '⚡ Functional Role'}
+                            {getHatCategory(hat.name) === 'operational' ? 'Operational Cadre' : 'Functional Role'}
                           </span>
                           <span style={{
                             fontSize: '0.8rem',
@@ -225,11 +225,11 @@ export const HatsView: React.FC<HatsViewProps> = ({
                             color: 'var(--text-secondary)',
                             border: '1px solid var(--border)'
                           }}>
-                            👥 {hat.members?.length || 0} Members
+                            {hat.members?.length || 0} Members
                           </span>
                           {hatTasks.length > 0 && (
                             <span className="tag-cat tag-cat-prof" style={{ fontSize: '0.8rem', fontWeight: 700 }}>
-                              📋 {hatTasks.length} Dispatched Tasks
+                              {hatTasks.length} Dispatched Tasks
                             </span>
                           )}
                           {isUserMember && (
@@ -255,7 +255,7 @@ export const HatsView: React.FC<HatsViewProps> = ({
                         }}
                         title="Edit Hat Group"
                       >
-                        ✏️
+                        
                       </button>
                       <button
                         onClick={() => onDeleteHat(hat.id, hat.name)}

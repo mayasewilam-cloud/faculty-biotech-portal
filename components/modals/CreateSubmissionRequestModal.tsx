@@ -465,8 +465,8 @@ export const CreateSubmissionRequestModal: React.FC<CreateSubmissionRequestModal
                 value={priority}
                 onChange={(e) => setPriority(e.target.value as any)}
               >
-                <option value="urgent">Urgent 🔴</option>
-                <option value="medium">Intermediate 🟡</option>
+                <option value="urgent">Urgent </option>
+                <option value="medium">Intermediate </option>
                 <option value="high">High</option>
                 <option value="low">Low</option>
               </select>

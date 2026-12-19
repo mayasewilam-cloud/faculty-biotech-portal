@@ -83,44 +83,44 @@ export const LogsView: React.FC<LogsViewProps> = ({
               onChange={(e) => setLogUserFilter(e.target.value)}
             >
               <option value="all">All Faculty Members</option>
-              <optgroup label="👑 Faculty Leadership">
+              <optgroup label="Faculty Leadership">
                 {leadershipUsers.map((u) => (
-                  <option key={u.id} value={u.id}>👑 {u.full_name}</option>
+                  <option key={u.id} value={u.id}>{u.full_name}</option>
                 ))}
               </optgroup>
-              <optgroup label={`🏛️ Professors & Assoc. Professors (${profUsers.length})`}>
+              <optgroup label={`Professors & Assoc. Professors (${profUsers.length})`}>
                 {profUsers.map((u) => (
-                  <option key={u.id} value={u.id}>🏛️ {u.full_name}</option>
+                  <option key={u.id} value={u.id}>{u.full_name}</option>
                 ))}
               </optgroup>
-              <optgroup label={`🩺 Lecturers (Dr.) (${drUsers.length})`}>
+              <optgroup label={`Lecturers (Dr.) (${drUsers.length})`}>
                 {drUsers.map((u) => (
-                  <option key={u.id} value={u.id}>🩺 {u.full_name}</option>
+                  <option key={u.id} value={u.id}>{u.full_name}</option>
                 ))}
               </optgroup>
-              <optgroup label={`🧬 Lecturer Assistants (LA) (${laUsers.length})`}>
+              <optgroup label={`Lecturer Assistants (LA) (${laUsers.length})`}>
                 {laUsers.map((u) => (
-                  <option key={u.id} value={u.id}>🧬 {u.full_name}</option>
+                  <option key={u.id} value={u.id}>{u.full_name}</option>
                 ))}
               </optgroup>
-              <optgroup label={`📚 Teaching Assistants (TA) (${taUsers.length})`}>
+              <optgroup label={`Teaching Assistants (TA) (${taUsers.length})`}>
                 {taUsers.map((u) => (
-                  <option key={u.id} value={u.id}>📚 {u.full_name}</option>
+                  <option key={u.id} value={u.id}>{u.full_name}</option>
                 ))}
               </optgroup>
-              <optgroup label={`🧪 RA N112 (${raN112Users.length})`}>
+              <optgroup label={`RA N112 (${raN112Users.length})`}>
                 {raN112Users.map((u) => (
-                  <option key={u.id} value={u.id}>🔬 {u.full_name}</option>
+                  <option key={u.id} value={u.id}>{u.full_name}</option>
                 ))}
               </optgroup>
-              <optgroup label={`🔬 Prototyping RA (${prototypingRaUsers.length})`}>
+              <optgroup label={`Prototyping RA (${prototypingRaUsers.length})`}>
                 {prototypingRaUsers.map((u) => (
-                  <option key={u.id} value={u.id}>🧪 {u.full_name}</option>
+                  <option key={u.id} value={u.id}>{u.full_name}</option>
                 ))}
               </optgroup>
-              <optgroup label={`🏢 Academic Administration (${adminCadreUsers.length})`}>
+              <optgroup label={`Academic Administration (${adminCadreUsers.length})`}>
                 {adminCadreUsers.map((u) => (
-                  <option key={u.id} value={u.id}>📋 {u.full_name}</option>
+                  <option key={u.id} value={u.id}>{u.full_name}</option>
                 ))}
               </optgroup>
             </select>

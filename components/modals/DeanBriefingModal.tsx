@@ -399,7 +399,7 @@ export const DeanBriefingModal: React.FC<DeanBriefingModalProps> = ({
                     value={status}
                     onChange={(e) => setStatus(e.target.value as any)}
                   >
-                    <option value="scheduled">📅 Scheduled / Upcoming</option>
+                    <option value="scheduled">Scheduled / Upcoming</option>
                     <option value="completed">✅ Briefing Completed & Minutes Signed</option>
                   </select>
                 </div>

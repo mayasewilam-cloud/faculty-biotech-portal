@@ -104,12 +104,12 @@ export const EmailDispatchModal: React.FC<EmailDispatchModalProps> = ({
       } else if (data.email_status === 'queued') {
         setStatusMessage({
           type: 'success',
-          text: `📬 In-app notification created in portal. Outbound email is queued (SMTP transport is currently offline/unconfigured).`,
+          text: `In-app notification created in portal. Outbound email is queued (SMTP transport is currently offline/unconfigured).`,
         });
       } else {
         setStatusMessage({
           type: 'error',
-          text: `⚠️ Notification saved, but outbound email failed: ${data.warning || data.message || 'SMTP transmission failure'}.`,
+          text: `Notification saved, but outbound email failed: ${data.warning || data.message || 'SMTP transmission failure'}.`,
         });
       }
       if (onDispatchSuccess) onDispatchSuccess();

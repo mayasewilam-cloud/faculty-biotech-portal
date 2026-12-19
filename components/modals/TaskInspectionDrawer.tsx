@@ -283,7 +283,7 @@ export const TaskInspectionDrawer: React.FC<TaskInspectionDrawerProps> = ({
                 boxShadow: '0 4px 12px rgba(124, 58, 237, 0.4)',
               }}
             >
-              <span>📝 Open Google Form</span>
+              <span>Open Google Form</span>
               <ExternalLink size={15} />
             </a>
           </div>
@@ -334,7 +334,7 @@ export const TaskInspectionDrawer: React.FC<TaskInspectionDrawerProps> = ({
             })()}
             {task.task_owner_name && (
               <div style={{ fontSize: '0.75rem', color: 'var(--status-progress)', fontWeight: 600, marginTop: '6px' }}>
-                👑 Lead: {task.task_owner_name}
+                Lead: {task.task_owner_name}
               </div>
             )}
           </div>
@@ -357,7 +357,7 @@ export const TaskInspectionDrawer: React.FC<TaskInspectionDrawerProps> = ({
                 Priority: {(task.priority || 'medium').toUpperCase()}
               </span>
               <span style={{ fontSize: '0.72rem', color: task.requires_dean_approval ? 'var(--status-revision)' : 'var(--status-done)', fontWeight: 600 }}>
-                {task.requires_dean_approval ? '👑 Requires Formal Dean Approval' : '🤝 Delegated Operational Task'}
+                {task.requires_dean_approval ? 'Requires Formal Dean Approval' : 'Delegated Operational Task'}
               </span>
             </div>
           </div>
@@ -475,7 +475,7 @@ export const TaskInspectionDrawer: React.FC<TaskInspectionDrawerProps> = ({
           }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
               <span style={{ fontSize: '0.75rem', fontWeight: 800, color: 'var(--accent-blue)', textTransform: 'uppercase', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span>📋</span> Team Action Plan / Work Plan
+                <span></span> Team Action Plan / Work Plan
               </span>
             </div>
             <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-main)', lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>
@@ -499,7 +499,7 @@ export const TaskInspectionDrawer: React.FC<TaskInspectionDrawerProps> = ({
             flexWrap: 'wrap'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-              <span style={{ fontSize: '1.2rem' }}>📁</span>
+              <span style={{ fontSize: '1.2rem' }}></span>
               <div>
                 <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#10b981' }}>
                   Google Drive / Cloud Deliverable Link
@@ -538,7 +538,7 @@ export const TaskInspectionDrawer: React.FC<TaskInspectionDrawerProps> = ({
           }}>
             <div>
               <div style={{ fontWeight: 700, fontSize: '0.85rem', color: isDean ? '#2563eb' : '#c084fc' }}>
-                {isDean ? `📅 Directive Session with ${task.assignee_name || 'Assignee'}` : `📅 Consultation with Dean Prof. Dr. Gehan`}
+                {isDean ? `Directive Session with ${task.assignee_name || 'Assignee'}` : `Consultation with Dean Prof. Dr. Gehan`}
               </div>
               <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
                 {isDean
@@ -583,7 +583,7 @@ export const TaskInspectionDrawer: React.FC<TaskInspectionDrawerProps> = ({
               }}
             >
               <div style={{ fontSize: '0.72rem', fontWeight: 700, color: 'var(--text-muted)', marginBottom: '6px' }}>
-                🔒 Private Progress Report (Visible to Author &amp; Prof. Dr. Gehan Safwat)
+                Private Progress Report (Visible to Author &amp; Prof. Dr. Gehan Safwat)
               </div>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-main)', lineHeight: 1.5, margin: 0 }}>
                 &ldquo;{task.completion_notes}&rdquo;
@@ -666,7 +666,7 @@ export const TaskInspectionDrawer: React.FC<TaskInspectionDrawerProps> = ({
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                           <span style={{ fontSize: '1.1rem' }}>
-                            {driveRes.resourceType === 'document' ? '📄' : driveRes.resourceType === 'spreadsheet' ? '📊' : driveRes.resourceType === 'presentation' ? '📽️' : driveRes.resourceType === 'folder' ? '📁' : '🔗'}
+                            {driveRes.resourceType === 'document' ? '' : driveRes.resourceType === 'spreadsheet' ? '' : driveRes.resourceType === 'presentation' ? '' : driveRes.resourceType === 'folder' ? '' : ''}
                           </span>
                           <div>
                             <div style={{ fontSize: '0.825rem', fontWeight: 600, color: 'var(--text-main)' }}>
@@ -808,7 +808,7 @@ export const TaskInspectionDrawer: React.FC<TaskInspectionDrawerProps> = ({
                             {st.title}
                           </div>
                           <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                            👤 {st.assignee_title ? `${st.assignee_title} ` : ''}{st.assignee_name || 'Staff Member'} • Due: {st.deadline ? new Date(st.deadline).toLocaleDateString() : 'N/A'}
+                            {st.assignee_title ? `${st.assignee_title} ` : ''}{st.assignee_name || 'Staff Member'} • Due: {st.deadline ? new Date(st.deadline).toLocaleDateString() : 'N/A'}
                           </div>
                         </div>
                       </div>
@@ -1153,7 +1153,7 @@ export const TaskInspectionDrawer: React.FC<TaskInspectionDrawerProps> = ({
                       }}
                     >
                       <RotateCcw size={15} />
-                      <span>↩️ Request Revisions</span>
+                      <span>↩Request Revisions</span>
                     </button>
                   )}
                 </div>

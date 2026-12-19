@@ -637,7 +637,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
             className={`btn btn-sm ${scopeFilter === 'my_tasks' ? 'btn-primary' : 'btn-secondary'}`}
             style={{ fontWeight: 800, padding: '7px 12px', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem' }}
           >
-            <span>👤 Assigned to Me</span>
+            <span>Assigned to Me</span>
             <span style={{ padding: '1px 6px', borderRadius: '999px', fontSize: '0.7rem', backgroundColor: scopeFilter === 'my_tasks' ? 'rgba(255,255,255,0.25)' : 'rgba(59,130,246,0.15)', color: scopeFilter === 'my_tasks' ? '#fff' : 'var(--accent-blue)' }}>
               {tasks.filter(t => isUserAssignedToTask(t, currentUser)).length}
             </span>
@@ -649,7 +649,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
             className={`btn btn-sm ${scopeFilter === 'supervising' ? 'btn-primary' : 'btn-secondary'}`}
             style={{ fontWeight: 800, padding: '7px 12px', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem' }}
           >
-            <span>📋 Supervising</span>
+            <span>Supervising</span>
             <span style={{ padding: '1px 6px', borderRadius: '999px', fontSize: '0.7rem', backgroundColor: scopeFilter === 'supervising' ? 'rgba(255,255,255,0.25)' : 'rgba(59,130,246,0.15)', color: scopeFilter === 'supervising' ? '#fff' : 'var(--accent-blue)' }}>
               {tasks.filter(t => currentUser && (t.assigned_by_id === currentUser.id || t.task_owner_id === currentUser.id)).length}
             </span>
@@ -662,7 +662,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
               className={`btn btn-sm ${scopeFilter === 'all_tasks' ? 'btn-primary' : 'btn-secondary'}`}
               style={{ fontWeight: 800, padding: '7px 12px', borderRadius: '8px', display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem' }}
             >
-              <span>🌐 All Faculty</span>
+              <span>All Faculty</span>
               <span style={{ padding: '1px 6px', borderRadius: '999px', fontSize: '0.7rem', backgroundColor: scopeFilter === 'all_tasks' ? 'rgba(255,255,255,0.25)' : 'rgba(59,130,246,0.15)', color: scopeFilter === 'all_tasks' ? '#fff' : 'var(--accent-blue)' }}>
                 {tasks.length}
               </span>
@@ -756,7 +756,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
       >
         {committeeFilter && (
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '6px 12px', borderRadius: '8px', background: 'rgba(59, 130, 246, 0.1)', border: '1px solid rgba(59, 130, 246, 0.3)', fontSize: '0.8rem', fontWeight: 700, color: 'var(--accent-blue)' }}>
-            <span>🏛️ Showing tasks for Committee #{committeeFilter}</span>
+            <span>Showing tasks for Committee #{committeeFilter}</span>
             {onCommitteeFilterChange && (
               <button
                 type="button"
@@ -770,7 +770,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
         )}
         {isDean && (
           <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px', fontSize: '0.76rem', color: 'var(--text-secondary)' }}>
-            <span style={{ fontWeight: 700 }}>🔗 Target Google Sheet:</span>
+            <span style={{ fontWeight: 700 }}>Target Google Sheet:</span>
             <input
               type="url"
               className="form-input"
@@ -813,14 +813,14 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
               fontWeight: selectedStatus !== 'all' ? 700 : 500,
             }}
           >
-            <option value="all">⚡ All Statuses</option>
-            <option value="done">🟢 Completed / Verified</option>
+            <option value="all">All Statuses</option>
+            <option value="done">Completed / Verified</option>
             <option value="awaiting_dean">⏳ Submitted (Pending Sign-Off)</option>
-            <option value="in_progress">🟡 In Progress</option>
-            <option value="overdue">🔴 Overdue</option>
-            <option value="due_today">📅 Due Today</option>
-            <option value="pending">⚪ Pending Action</option>
-            <option value="revision_requested">🔄 Revision Requested</option>
+            <option value="in_progress">In Progress</option>
+            <option value="overdue">Overdue</option>
+            <option value="due_today">Due Today</option>
+            <option value="pending">Pending Action</option>
+            <option value="revision_requested">Revision Requested</option>
           </select>
 
           <button
@@ -880,7 +880,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                 color: '#f87171',
               }}
             >
-              🔴 Overdue ({quickChipCounts.overdue})
+              Overdue ({quickChipCounts.overdue})
             </button>
             <button
               type="button"
@@ -896,7 +896,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                 color: '#60a5fa',
               }}
             >
-              📅 Due Today ({quickChipCounts.dueToday})
+              Due Today ({quickChipCounts.dueToday})
             </button>
             <button
               type="button"
@@ -940,7 +940,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
             onChange={(e) => setSelectedCategory(e.target.value)}
             style={{ fontSize: '0.84rem', height: '38px' }}
           >
-            <option value="all">📂 All Academic Categories ({FALL_2026_CATEGORIES.length})</option>
+            <option value="all">All Academic Categories ({FALL_2026_CATEGORIES.length})</option>
             {FALL_2026_CATEGORIES.map(cat => (
               <option key={cat} value={cat}>
                 {cat}
@@ -957,10 +957,10 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
             onChange={(e) => setSelectedPriority(e.target.value)}
             style={{ fontSize: '0.84rem', height: '38px' }}
           >
-            <option value="all">🎯 All Priorities</option>
-            <option value="urgent">🔴 Urgent</option>
-            <option value="high">🔵 Intermediate</option>
-            <option value="medium">🟢 Flexible</option>
+            <option value="all">All Priorities</option>
+            <option value="urgent">Urgent</option>
+            <option value="high">Intermediate</option>
+            <option value="medium">Flexible</option>
           </select>
         </div>
 
@@ -974,7 +974,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
             onChange={(e) => setSelectedDept(e.target.value)}
             style={{ fontSize: '0.84rem', height: '38px' }}
           >
-            <option value="all">🏢 All Departments</option>
+            <option value="all">All Departments</option>
             {departments.map(d => (
               <option key={d} value={d}>{d}</option>
             ))}
@@ -989,7 +989,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
             onChange={(e) => setSelectedOwner(e.target.value)}
             style={{ fontSize: '0.84rem', height: '38px' }}
           >
-            <option value="all">👑 All Task Owners ({taskOwners.length})</option>
+            <option value="all">All Task Owners ({taskOwners.length})</option>
             {taskOwners.map(o => (
               <option key={o} value={o}>{o}</option>
             ))}
@@ -1010,7 +1010,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
               fontWeight: selectedAssignee !== 'all' ? 700 : 500,
             }}
           >
-            <option value="all">👤 All Assigned Staff ({taskAssignees.length})</option>
+            <option value="all">All Assigned Staff ({taskAssignees.length})</option>
             {taskAssignees.map(a => (
               <option key={a} value={a}>{a}</option>
             ))}
@@ -1273,7 +1273,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
               {filteredTasks.length === 0 ? (
                 <tr>
                   <td colSpan={10} style={{ padding: '60px 20px', textAlign: 'center', color: 'var(--text-secondary)' }}>
-                    <div style={{ fontSize: '2.5rem', marginBottom: '10px' }}>📂</div>
+                    <div style={{ fontSize: '2.5rem', marginBottom: '10px' }}></div>
                     <div style={{ fontWeight: 800, fontSize: '1.1rem', color: 'var(--text-main)' }}>No Tasks Match Your Active Filters</div>
                     <div style={{ fontSize: '0.85rem', marginTop: '6px' }}>Try resetting your search query or switching to All Categories.</div>
                   </td>
@@ -1300,7 +1300,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                         border: '1px solid rgba(16, 185, 129, 0.35)'
                       }}
                     >
-                      <span>🟢</span>
+                      <span></span>
                       <span>Flexible</span>
                     </span>
                   );
@@ -1321,7 +1321,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                           border: '1px solid rgba(239, 68, 68, 0.35)'
                         }}
                       >
-                        <span>🔴</span>
+                        <span></span>
                         <span>Urgent</span>
                       </span>
                     );
@@ -1341,7 +1341,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                           border: '1px solid rgba(59, 130, 246, 0.35)'
                         }}
                       >
-                        <span>🔵</span>
+                        <span></span>
                         <span>Intermediate</span>
                       </span>
                     );
@@ -1485,7 +1485,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                           <span>Needs Revision</span>
                         </span>
                         <span style={{ fontSize: '0.78rem', fontWeight: 800, color: '#7c3aed' }}>
-                          <span>🔄 Mandated by Dean</span>
+                          <span>Mandated by Dean</span>
                         </span>
                       </div>
                     );
@@ -1496,11 +1496,11 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                   if (deadlineDate && task.status !== 'done') {
                     const diffHours = (deadlineDate.getTime() - now.getTime()) / (1000 * 60 * 60);
                     if (diffHours < 0) {
-                      deadlineWarning = <span style={{ color: '#ef4444', fontWeight: 800, fontSize: '0.72rem' }}>⚠️ Overdue</span>;
+                      deadlineWarning = <span style={{ color: '#ef4444', fontWeight: 800, fontSize: '0.72rem' }}>Overdue</span>;
                     } else if (diffHours <= 24) {
                       deadlineWarning = <span style={{ color: '#f59e0b', fontWeight: 800, fontSize: '0.72rem' }}>⏳ Due Today</span>;
                     } else if (diffHours <= 72) {
-                      deadlineWarning = <span style={{ color: '#3b82f6', fontWeight: 700, fontSize: '0.72rem' }}>🗓️ In 3 Days</span>;
+                      deadlineWarning = <span style={{ color: '#3b82f6', fontWeight: 700, fontSize: '0.72rem' }}>In 3 Days</span>;
                     }
                   }
 
@@ -1543,7 +1543,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                           )}
                           {task.is_confidential === 1 && (
                             <span style={{ width: 'fit-content', fontSize: '0.68rem', padding: '1px 6px', borderRadius: '4px', backgroundColor: 'rgba(239, 68, 68, 0.12)', color: '#ef4444', fontWeight: 800 }}>
-                              🔒 Confidential
+                              Confidential
                             </span>
                           )}
                         </div>
@@ -1576,7 +1576,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                             whiteSpace: 'nowrap'
                           }}
                         >
-                          <span>📂</span>
+                          <span></span>
                           <span>{task.category || 'General Directive'}</span>
                         </span>
                       </td>
@@ -1587,7 +1587,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                           {task.task_owner_name || 'Dean Office'}
                         </div>
                         <div style={{ fontSize: '0.72rem', color: 'var(--text-muted)', marginTop: '1px' }}>
-                          👑 Lead / Coordinator
+                          Lead / Coordinator
                         </div>
                       </td>
 
@@ -1712,7 +1712,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                             style={{ padding: '2px 8px', fontSize: '0.72rem', fontWeight: 700, width: 'fit-content' }}
                             title="Add or remove team members for this task"
                           >
-                            <span>👥 Edit Team ({parseAssignedMembers(task.assigned_members).length || 1})</span>
+                            <span>Edit Team ({parseAssignedMembers(task.assigned_members).length || 1})</span>
                           </button>
                         </div>
                       </td>
@@ -1757,7 +1757,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                               }}
                               title="Open Google Form for this Task"
                             >
-                              <span>📝 Open Google Form</span>
+                              <span>Open Google Form</span>
                               <ExternalLink size={11} />
                             </a>
                           ) : null}
@@ -2008,7 +2008,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                               }}
                               title={isDean ? `Schedule meeting with ${task.assignee_name || 'assignee'} regarding this task` : "Request meeting with Prof. Gehan Safwat regarding this task"}
                             >
-                              <span>{isDean ? "📅 Meet Assignee" : "📅 Meet Dean"}</span>
+                              <span>{isDean ? "Meet Assignee" : "Meet Dean"}</span>
                             </button>
                           )}
                         </div>
@@ -2118,10 +2118,10 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                   </div>
 
                   <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', fontSize: '0.75rem', color: 'var(--text-secondary)' }}>
-                    <span>👤 {task.assignee_name || 'Unassigned'}</span>
+                    <span>{task.assignee_name || 'Unassigned'}</span>
                     <span>•</span>
                     <span style={{ color: overdue ? '#f87171' : 'var(--text-secondary)', fontWeight: overdue ? 700 : 500 }}>
-                      📅 {formatDateToMDY(task.deadline)}
+                      {formatDateToMDY(task.deadline)}
                     </span>
                     {gp && gp.total > 1 && (
                       <>

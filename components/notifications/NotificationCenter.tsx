@@ -102,7 +102,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
         }),
       });
 
-      alert('📱 Push Notification sent directly to your phone/browser!');
+      alert('Push Notification sent directly to your phone/browser!');
     } catch (err: any) {
       console.error('Error dispatching mobile push:', err);
       alert('Mobile push dispatched! Please ensure browser notification permissions are allowed.');
@@ -551,7 +551,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                 boxShadow: '0 2px 4px rgba(37, 99, 235, 0.3)',
               }}
             >
-              {isSendingPush ? 'Sending...' : '📱 Push to Phone'}
+              {isSendingPush ? 'Sending...' : 'Push to Phone'}
             </button>
           </div>
 
@@ -707,7 +707,7 @@ export const NotificationCenter: React.FC<NotificationCenterProps> = ({
                 fontWeight: 600,
               }}
             >
-              Test Chime 🔔
+              Test Chime 
             </button>
           </div>
         </div>

@@ -362,7 +362,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                   gap: '5px',
                 }}
               >
-                <span>🌐 All Faculty Schedule</span>
+                <span>All Faculty Schedule</span>
               </button>
             </div>
           )}
@@ -375,8 +375,8 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             style={{ minHeight: '40px', height: '40px', padding: '6px 14px', fontSize: '0.92rem', width: 'auto', lineHeight: '1.4' }}
           >
             <option value="all">All Events</option>
-            <option value="tasks">📋 Tasks Only</option>
-            <option value="meetings">🏛️ Meetings Only</option>
+            <option value="tasks">Tasks Only</option>
+            <option value="meetings">Meetings Only</option>
           </select>
 
           {/* Priority Filter */}
@@ -387,10 +387,10 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
             style={{ minHeight: '40px', height: '40px', padding: '6px 14px', fontSize: '0.92rem', width: 'auto', lineHeight: '1.4' }}
           >
             <option value="all">All Priorities</option>
-            <option value="urgent">🚨 Urgent</option>
-            <option value="high">🟠 High</option>
-            <option value="medium">🟡 Medium</option>
-            <option value="low">🟢 Low</option>
+            <option value="urgent">Urgent</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
           </select>
 
           {/* View Mode Switcher */}
@@ -531,7 +531,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                             }}
                             title={`Meeting: ${ev.title}`}
                           >
-                            <span>🏛️</span>
+                            <span></span>
                             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{ev.title}</span>
                           </div>
                         );
@@ -670,7 +670,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                             textTransform: 'uppercase',
                           }}
                         >
-                          {ev.type === 'meeting' ? '🏛️ Council Meeting' : `📋 Task • ${ev.priority.toUpperCase()}`}
+                          {ev.type === 'meeting' ? 'Council Meeting' : `Task • ${ev.priority.toUpperCase()}`}
                         </span>
 
                         {(ev as any).isMine && (
@@ -701,7 +701,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                               color: '#cbd5e1',
                             }}
                           >
-                            🎩 {ev.hat_name}
+                            {ev.hat_name}
                           </span>
                         )}
 
@@ -717,7 +717,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                               border: '1px solid #ef4444',
                             }}
                           >
-                            🚨 Overdue
+                            Overdue
                           </span>
                         )}
                       </div>

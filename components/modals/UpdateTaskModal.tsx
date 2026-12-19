@@ -194,7 +194,7 @@ export const UpdateTaskModal: React.FC<UpdateTaskModalProps> = ({
           >
             <div>
               <div style={{ fontWeight: 800, fontSize: '0.9rem', color: '#818cf8', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                <span>📝 Official Task Google Form / Survey</span>
+                <span>Official Task Google Form / Survey</span>
               </div>
               <p style={{ margin: '3px 0 0 0', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
                 Please fill out and submit the required form directly via Google Forms.
@@ -207,7 +207,7 @@ export const UpdateTaskModal: React.FC<UpdateTaskModalProps> = ({
               className="btn btn-primary btn-sm"
               style={{ display: 'flex', alignItems: 'center', gap: '6px', background: '#4f46e5', borderColor: '#4338ca', color: '#ffffff', textDecoration: 'none', fontWeight: 800 }}
             >
-              <span>📝 Open Google Form</span>
+              <span>Open Google Form</span>
               <ExternalLink size={14} />
             </a>
           </div>
@@ -229,7 +229,7 @@ export const UpdateTaskModal: React.FC<UpdateTaskModalProps> = ({
           >
             <ShieldCheck size={20} color="#ef4444" style={{ flexShrink: 0 }} />
             <div style={{ fontSize: '0.82rem', color: 'var(--text-main)', lineHeight: 1.4 }}>
-              <strong>🔒 Strict Confidentiality Active:</strong> Your uploaded file and notes are private and will be submitted <em>only</em> to the requester (<strong>{task.creator_name || 'the requester'}</strong>). Other faculty members cannot view your submission.
+              <strong>Strict Confidentiality Active:</strong> Your uploaded file and notes are private and will be submitted <em>only</em> to the requester (<strong>{task.creator_name || 'the requester'}</strong>). Other faculty members cannot view your submission.
             </div>
           </div>
         )}
@@ -382,7 +382,7 @@ export const UpdateTaskModal: React.FC<UpdateTaskModalProps> = ({
               required
             />
             <span style={{ fontSize: '0.725rem', color: 'var(--text-muted)', marginTop: '4px', display: 'block' }}>
-              🔒 Only visible to you and Prof. Dr. Gehan Safwat — other team members only see the Action Plan and shared links below.
+              Only visible to you and Prof. Dr. Gehan Safwat — other team members only see the Action Plan and shared links below.
             </span>
           </div>
 
@@ -430,7 +430,7 @@ export const UpdateTaskModal: React.FC<UpdateTaskModalProps> = ({
           {/* Dedicated Google Drive / Cloud Link for Any File Size */}
           <div className="form-group" style={{ marginBottom: '16px' }}>
             <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-              <span style={{ color: '#10b981' }}>🔗</span>
+              <span style={{ color: '#10b981' }}></span>
               <span>Google Drive / Cloud Folder Link (For Any File Size)</span>
             </label>
             <input
@@ -463,7 +463,7 @@ export const UpdateTaskModal: React.FC<UpdateTaskModalProps> = ({
             }}>
               <div>
                 <div style={{ fontWeight: 700, fontSize: '0.85rem', color: isDean ? '#2563eb' : '#c084fc' }}>
-                  {isDean ? '📅 Schedule Directive Session with Assignee' : '📅 Need Dean Guidance on this Task?'}
+                  {isDean ? 'Schedule Directive Session with Assignee' : 'Need Dean Guidance on this Task?'}
                 </div>
                 <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
                   {isDean

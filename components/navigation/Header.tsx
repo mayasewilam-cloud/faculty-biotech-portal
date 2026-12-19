@@ -111,7 +111,7 @@ export const Header: React.FC<HeaderProps> = ({
         }),
       });
 
-      alert('🔔 Live notification sent directly to your phone screen!');
+      alert('Live notification sent directly to your phone screen!');
     } catch (e: any) {
       alert('Notification notice: ' + e.message);
     } finally {

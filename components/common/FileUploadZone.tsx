@@ -142,7 +142,7 @@ export const FileUploadZone: React.FC<FileUploadZoneProps> = ({
             <span>{label}</span>
           </label>
           <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
-            🔒 Stored in faculty repository
+            Stored in faculty repository
           </span>
         </div>
       )}

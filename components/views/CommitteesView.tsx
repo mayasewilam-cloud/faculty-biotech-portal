@@ -103,13 +103,13 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
       {/* Intro Header Card */}
       <div className="glass-card" style={{ padding: '24px', marginBottom: '24px', position: 'relative', overflow: 'hidden' }}>
         <div style={{ position: 'absolute', right: '-10px', top: '-20px', fontSize: '110px', opacity: 0.04, pointerEvents: 'none', userSelect: 'none' }}>
-          🏛️
+          
         </div>
 
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px' }}>
           <div style={{ maxWidth: '780px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px', flexWrap: 'wrap' }}>
-              <span style={{ fontSize: '1.4rem' }}>🏛️</span>
+              <span style={{ fontSize: '1.4rem' }}></span>
               <h3 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0 }}>
                 Official Faculty Standing Committees (لجان الكلية الرسمية)
               </h3>
@@ -167,7 +167,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
               }}
               title="Add a Presidential Delegation team for a specific topic"
             >
-              <span>🤝 Add Delegation Team</span>
+              <span>Add Delegation Team</span>
             </button>
 
             <button
@@ -229,7 +229,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
               onClick={() => setCategoryFilter('standing')}
               style={{ fontSize: '0.785rem', padding: '6px 14px' }}
             >
-              🏛️ Standing ({standingCount})
+              Standing ({standingCount})
             </button>
             <button
               type="button"
@@ -237,7 +237,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
               onClick={() => setCategoryFilter('statutory')}
               style={{ fontSize: '0.785rem', padding: '6px 14px' }}
             >
-              📜 Statutory Boards ({statutoryCount})
+              Statutory Boards ({statutoryCount})
             </button>
             <button
               type="button"
@@ -245,7 +245,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
               onClick={() => setCategoryFilter('council')}
               style={{ fontSize: '0.785rem', padding: '6px 14px' }}
             >
-              🎓 Councils ({councilCount})
+              Councils ({councilCount})
             </button>
             <button
               type="button"
@@ -253,7 +253,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
               onClick={() => setCategoryFilter('delegation')}
               style={{ fontSize: '0.785rem', padding: '6px 14px' }}
             >
-              🤝 Presidential Delegations ({delegationCount})
+              Presidential Delegations ({delegationCount})
             </button>
           </div>
         </div>
@@ -262,7 +262,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
       {/* Committees Grid */}
       {filteredCommittees.length === 0 ? (
         <div className="glass-card" style={{ padding: '48px', textAlign: 'center' }}>
-          <span style={{ fontSize: '3rem', display: 'block', marginBottom: '12px' }}>🏛️</span>
+          <span style={{ fontSize: '3rem', display: 'block', marginBottom: '12px' }}></span>
           <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f8fafc', marginBottom: '6px' }}>
             No Committees Found
           </h4>
@@ -273,7 +273,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
           </p>
           <div style={{ display: 'flex', justifyContent: 'center', gap: '10px', flexWrap: 'wrap' }}>
             <button className="btn btn-secondary" onClick={() => onOpenCreateCommittee('delegation')}>
-              🤝 Add Delegation Team
+              Add Delegation Team
             </button>
             <button className="btn btn-primary" onClick={() => onOpenCreateCommittee('standing')}>
               + Add Committee
@@ -359,7 +359,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                           style={{ fontSize: '0.74rem', padding: '4px 10px', fontWeight: 800 }}
                           title={comm.category === 'delegation' ? 'Declare that you are part of the Presidential Delegation' : 'Declare that you are a member of this committee'}
                         >
-                          ✋ {comm.category === 'delegation' ? "I'm in this Delegation" : "I'm in this Committee"}
+                          {comm.category === 'delegation' ? "I'm in this Delegation" : "I'm in this Committee"}
                         </button>
                       )
                     )}
@@ -404,7 +404,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
 
                 {/* Title & Arabic Title */}
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', marginBottom: '12px' }}>
-                  <span style={{ fontSize: '1.9rem', lineHeight: 1 }}>{comm.icon || '🏛️'}</span>
+                  <span style={{ fontSize: '1.9rem', lineHeight: 1 }}>{comm.icon || ''}</span>
                   <div>
                     <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main)', lineHeight: 1.3 }}>
                       {comm.name}
@@ -697,7 +697,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                       }}
                       title="Schedule an information session to give guidelines or announcements to faculty staff & students"
                     >
-                      <span>📢 Info Session</span>
+                      <span>Info Session</span>
                     </button>
                   </>
                 )}
@@ -863,7 +863,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: '1.4rem' }}>{comm.icon || '🏛️'}</span>
+                    <span style={{ fontSize: '1.4rem' }}>{comm.icon || ''}</span>
                     <h3 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 800 }}>
                       {comm.name} — Meetings &amp; Records
                     </h3>
@@ -888,7 +888,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                   onClick={() => setCommitteeMeetingsTab('upcoming')}
                   style={{ fontWeight: 800 }}
                 >
-                  📅 Upcoming &amp; New ({upcomingList.length})
+                  Upcoming &amp; New ({upcomingList.length})
                 </button>
                 <button
                   type="button"
@@ -896,7 +896,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                   onClick={() => setCommitteeMeetingsTab('past')}
                   style={{ fontWeight: 800 }}
                 >
-                  🕒 Past Meetings ({pastList.length})
+                  Past Meetings ({pastList.length})
                 </button>
                 <button
                   type="button"
@@ -904,7 +904,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                   onClick={() => setCommitteeMeetingsTab('records')}
                   style={{ fontWeight: 800 }}
                 >
-                  📚 Record of Meetings ({recordsList.length})
+                  Record of Meetings ({recordsList.length})
                 </button>
               </div>
 
@@ -934,9 +934,9 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                           {m.title}
                         </div>
                         <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '4px', display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                          <span>📅 {m.date ? new Date(m.date).toLocaleDateString() : 'TBD'}</span>
-                          <span>📍 {m.location}</span>
-                          {m.chair && <span>👤 {m.chair}</span>}
+                          <span>{m.date ? new Date(m.date).toLocaleDateString() : 'TBD'}</span>
+                          <span>{m.location}</span>
+                          {m.chair && <span>{m.chair}</span>}
                           <span style={{ fontWeight: 700, textTransform: 'uppercase' }}>• {m.status}</span>
                         </div>
                       </div>

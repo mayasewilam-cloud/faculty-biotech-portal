@@ -73,7 +73,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
   const sections = [
     {
       id: 'leadership',
-      title: '👑 Executive Leadership & Deanship',
+      title: 'Executive Leadership & Deanship',
       subtitle: 'Dean, Vice Deans, and Executive Academic Leadership',
       users: leadershipUsers || [],
       color: '#f59e0b',
@@ -81,7 +81,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
     },
     {
       id: 'professors',
-      title: '🏛️ Professors & Associate Professors',
+      title: 'Professors & Associate Professors',
       subtitle: 'Senior Academic Faculty Cadre & Department Chairs',
       users: profUsers || [],
       color: '#3b82f6',
@@ -97,7 +97,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
     },
     {
       id: 'la',
-      title: '🧬 Assistant Lecturers (L.A.)',
+      title: 'Assistant Lecturers (L.A.)',
       subtitle: 'Assistant Lecturers & Senior Academic Staff',
       users: laUsers || [],
       color: '#8b5cf6',
@@ -105,7 +105,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
     },
     {
       id: 'ta',
-      title: '📚 Teaching Assistants (T.A.)',
+      title: 'Teaching Assistants (T.A.)',
       subtitle: 'Teaching Assistants & Academic Demonstrators',
       users: taUsers || [],
       color: '#10b981',
@@ -113,7 +113,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
     },
     {
       id: 'ra_n112',
-      title: '🧪 Research Cadre — N112 Laboratory Specialists',
+      title: 'Research Cadre — N112 Laboratory Specialists',
       subtitle: 'Specialized N112 Biotechnology Research Cadre',
       users: raN112Users || [],
       color: '#06b6d4',
@@ -121,7 +121,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
     },
     {
       id: 'prototyping_ra',
-      title: '🔬 Prototyping Research Assistants',
+      title: 'Prototyping Research Assistants',
       subtitle: 'Prototyping & Innovation Laboratory Cadre',
       users: prototypingRaUsers || [],
       color: '#ec4899',
@@ -129,7 +129,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
     },
     {
       id: 'admin',
-      title: '🏢 Administrative & Operational Staff',
+      title: 'Administrative & Operational Staff',
       subtitle: 'Administrative Cadre, Secretarial Support & Student Services',
       users: adminCadreUsers || [],
       color: '#a855f7',
@@ -167,22 +167,22 @@ export const StaffView: React.FC<StaffViewProps> = ({
       : 'rgba(59, 130, 246, 0.4)';
 
     const tagText = isRaN112
-      ? '🧪 RA N112'
+      ? 'RA N112'
       : isProtoRa
-      ? '🔬 Prototyping'
+      ? 'Prototyping'
       : isAdminCadre
-      ? '🏢 Administration'
+      ? 'Administration'
       : isLeadership
-      ? '👑 Leadership'
+      ? 'Leadership'
       : isProf
-      ? '🏛️ Professor'
+      ? 'Professor'
       : isDr
-      ? '🩺 Lecturer'
+      ? 'Lecturer'
       : isLa
-      ? '🧬 LA'
+      ? 'LA'
       : isTa
-      ? '📚 TA'
-      : '🎓 Staff';
+      ? 'TA'
+      : 'Staff';
 
     return (
       <div key={member.id} className="glass-card" style={{ padding: '20px', display: 'flex', flexDirection: 'column', border: '1px solid var(--border)' }}>
@@ -253,7 +253,7 @@ export const StaffView: React.FC<StaffViewProps> = ({
               style={{ padding: '5px 10px', fontSize: '0.78rem', fontWeight: 700 }}
               title="Filter tasks assigned to this faculty member"
             >
-              <span>📋 View Tasks</span>
+              <span>View Tasks</span>
             </button>
           ) : <div />}
 
@@ -369,21 +369,21 @@ export const StaffView: React.FC<StaffViewProps> = ({
             onClick={() => setDirectoryCategory('all')}
             style={{ fontSize: '0.8rem', padding: '6px 14px' }}
           >
-            🌐 All Ranks ({baseUsers.length})
+            All Ranks ({baseUsers.length})
           </button>
           <button
             className={`chip-filter ${directoryCategory === 'leadership' ? 'active-leadership' : ''}`}
             onClick={() => setDirectoryCategory('leadership')}
             style={{ fontSize: '0.8rem', padding: '6px 14px' }}
           >
-            👑 Leadership ({(leadershipUsers || []).length})
+            Leadership ({(leadershipUsers || []).length})
           </button>
           <button
             className={`chip-filter ${directoryCategory === 'professors' ? 'active-prof' : ''}`}
             onClick={() => setDirectoryCategory('professors')}
             style={{ fontSize: '0.8rem', padding: '6px 14px' }}
           >
-            🏛️ Professors ({(profUsers || []).length})
+            Professors ({(profUsers || []).length})
           </button>
           <button
             className={`chip-filter ${directoryCategory === 'doctors' ? 'active-dr' : ''}`}
@@ -397,28 +397,28 @@ export const StaffView: React.FC<StaffViewProps> = ({
             onClick={() => setDirectoryCategory('la')}
             style={{ fontSize: '0.8rem', padding: '6px 14px' }}
           >
-            🧬 LA ({(laUsers || []).length})
+            LA ({(laUsers || []).length})
           </button>
           <button
             className={`chip-filter ${directoryCategory === 'ta' ? 'active-ta' : ''}`}
             onClick={() => setDirectoryCategory('ta')}
             style={{ fontSize: '0.8rem', padding: '6px 14px' }}
           >
-            📚 TA ({(taUsers || []).length})
+            TA ({(taUsers || []).length})
           </button>
           <button
             className={`chip-filter ${directoryCategory === 'ra_n112' ? 'active-ra-n112' : ''}`}
             onClick={() => setDirectoryCategory('ra_n112')}
             style={{ fontSize: '0.8rem', padding: '6px 14px' }}
           >
-            🧪 RA N112 ({(raN112Users || []).length})
+            RA N112 ({(raN112Users || []).length})
           </button>
           <button
             className={`chip-filter ${directoryCategory === 'admin' ? 'active-admin' : ''}`}
             onClick={() => setDirectoryCategory('admin')}
             style={{ fontSize: '0.8rem', padding: '6px 14px' }}
           >
-            🏢 Administration ({(adminCadreUsers || []).length})
+            Administration ({(adminCadreUsers || []).length})
           </button>
         </div>
 

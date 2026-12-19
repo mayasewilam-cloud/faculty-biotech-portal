@@ -367,7 +367,7 @@ export const TaskImportModal: React.FC<TaskImportModalProps> = ({
                       fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer'
                     }}
                   >
-                    📋 Paste Direct from Excel
+                    Paste Direct from Excel
                   </button>
                   <button
                     onClick={() => setActiveTab('upload')}
@@ -379,7 +379,7 @@ export const TaskImportModal: React.FC<TaskImportModalProps> = ({
                       fontWeight: 700, fontSize: '0.85rem', cursor: 'pointer'
                     }}
                   >
-                    📁 Upload CSV File
+                    Upload CSV File
                   </button>
                 </div>
 

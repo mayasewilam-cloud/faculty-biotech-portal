@@ -36,7 +36,7 @@ export const CommitteeModal: React.FC<CommitteeModalProps> = ({
   const [mandatesText, setMandatesText] = useState('');
   const [pillarCode, setPillarCode] = useState('A');
   const [pillarName, setPillarName] = useState('Planning & Governance');
-  const [icon, setIcon] = useState('🏛️');
+  const [icon, setIcon] = useState('');
   const [color, setColor] = useState('#3b82f6');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -55,7 +55,7 @@ export const CommitteeModal: React.FC<CommitteeModalProps> = ({
       setMandatesText((committee.mandates || []).join('\n'));
       setPillarCode(committee.pillar_code || 'A');
       setPillarName(committee.pillar_name || 'Academic Governance');
-      setIcon(committee.icon || '🏛️');
+      setIcon(committee.icon || '');
       setColor(committee.color || '#3b82f6');
     } else {
       setName('');
@@ -71,7 +71,7 @@ export const CommitteeModal: React.FC<CommitteeModalProps> = ({
       setMandatesText('');
       setPillarCode(defaultCategory === 'delegation' ? 'A' : 'E');
       setPillarName(defaultCategory === 'delegation' ? 'Presidential Delegation & Strategic Coordination' : 'Quality Assurance & Academic Governance');
-      setIcon(defaultCategory === 'delegation' ? '🤝' : '🏛️');
+      setIcon(defaultCategory === 'delegation' ? '' : '');
       setColor(defaultCategory === 'delegation' ? '#8b5cf6' : '#3b82f6');
     }
   }, [committee, currentUser, isOpen, defaultCategory]);
@@ -201,8 +201,8 @@ export const CommitteeModal: React.FC<CommitteeModalProps> = ({
                 <option value="standing">Standing Committee (دائمة)</option>
                 <option value="statutory">Statutory Board (مجلس/لجنة نظامية)</option>
                 <option value="council">Faculty Council (مجلس)</option>
-                <option value="delegation">🤝 Presidential Delegation Team (فريق وفد رئاسي)</option>
-                <option value="accreditation">🏅 National Accreditation Team</option>
+                <option value="delegation">Presidential Delegation Team (فريق وفد رئاسي)</option>
+                <option value="accreditation">National Accreditation Team</option>
                 <option value="quality_assurance">✅ Quality Assurance Team</option>
               </select>
             </div>

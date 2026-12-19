@@ -125,7 +125,7 @@ export const DeanAvailabilityModal: React.FC<DeanAvailabilityModalProps> = ({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <span style={{ fontSize: '1.6rem' }}>⚙️</span>
+            <span style={{ fontSize: '1.6rem' }}></span>
             <div>
               <h3 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0, color: 'var(--text-main)' }}>
                 Dean Availability Settings

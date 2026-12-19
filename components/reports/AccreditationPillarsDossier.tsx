@@ -314,7 +314,7 @@ export const AccreditationPillarsDossier: React.FC<AccreditationPillarsDossierPr
                               fontWeight: 600,
                             }}
                           >
-                            🎩 {h.name}
+                            {h.name}
                           </span>
                         ))}
                       </div>
@@ -466,7 +466,7 @@ export const AccreditationPillarsDossier: React.FC<AccreditationPillarsDossierPr
               lineHeight: 1.1,
             }}
           >
-            <span>★ MSA ★</span>
+            <span>MSA </span>
             <span>FACULTY OF</span>
             <span>BIOTECHNOLOGY</span>
             <span>DEAN'S OFFICE</span>

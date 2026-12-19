@@ -54,7 +54,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
       <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: '520px' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ fontSize: '1.5rem' }}>{targetHat.icon || '🎓'}</span>
+            <span style={{ fontSize: '1.5rem' }}>{targetHat.icon || ''}</span>
             <div>
               <h3 style={{ fontSize: '1.25rem', fontWeight: 800 }}>Add Member to Hat</h3>
               <p style={{ fontSize: '0.8rem', color: '#c4b5fd' }}>
@@ -92,83 +92,83 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
               size={5}
               style={{ height: '140px' }}
             >
-              <optgroup label="👑 Faculty Leadership">
+              <optgroup label="Faculty Leadership">
                 {leadershipUsers
                   .filter(u => u.id !== 99 && !targetHat.members?.some(m => m.user_id === u.id))
                   .filter(u => !memberSearchQuery || u.full_name.toLowerCase().includes(memberSearchQuery.toLowerCase()))
                   .map((u) => (
                     <option key={u.id} value={u.id} style={{ padding: '6px 10px' }}>
-                      👑 {u.full_name} — {u.title}
+                      {u.full_name} — {u.title}
                     </option>
                   ))}
               </optgroup>
-              <optgroup label={`🏛️ Professors & Assoc. Professors (${profUsers.length})`}>
+              <optgroup label={`Professors & Assoc. Professors (${profUsers.length})`}>
                 {profUsers
                   .filter(u => !targetHat.members?.some(m => m.user_id === u.id))
                   .filter(u => !memberSearchQuery || u.full_name.toLowerCase().includes(memberSearchQuery.toLowerCase()))
                   .map((u) => (
                     <option key={u.id} value={u.id} style={{ padding: '6px 10px' }}>
-                      🏛️ {u.full_name} — {u.title}
+                      {u.full_name} — {u.title}
                     </option>
                   ))}
               </optgroup>
-              <optgroup label={`🩺 Lecturers (Dr.) (${drUsers.length})`}>
+              <optgroup label={`Lecturers (Dr.) (${drUsers.length})`}>
                 {drUsers
                   .filter(u => !targetHat.members?.some(m => m.user_id === u.id))
                   .filter(u => !memberSearchQuery || u.full_name.toLowerCase().includes(memberSearchQuery.toLowerCase()))
                   .map((u) => (
                     <option key={u.id} value={u.id} style={{ padding: '6px 10px' }}>
-                      🩺 {u.full_name} — {u.title}
+                      {u.full_name} — {u.title}
                     </option>
                   ))}
               </optgroup>
-              <optgroup label={`🧬 Lecturer Assistants (LA) (${laUsers.length})`}>
+              <optgroup label={`Lecturer Assistants (LA) (${laUsers.length})`}>
                 {laUsers
                   .filter(u => !targetHat.members?.some(m => m.user_id === u.id))
                   .filter(u => !memberSearchQuery || u.full_name.toLowerCase().includes(memberSearchQuery.toLowerCase()))
                   .map((u) => (
                     <option key={u.id} value={u.id} style={{ padding: '6px 10px' }}>
-                      🧬 {u.full_name} — {u.title}
+                      {u.full_name} — {u.title}
                     </option>
                   ))}
               </optgroup>
-              <optgroup label={`📚 Teaching Assistants (TA) (${taUsers.length})`}>
+              <optgroup label={`Teaching Assistants (TA) (${taUsers.length})`}>
                 {taUsers
                   .filter(u => !targetHat.members?.some(m => m.user_id === u.id))
                   .filter(u => !memberSearchQuery || u.full_name.toLowerCase().includes(memberSearchQuery.toLowerCase()))
                   .map((u) => (
                     <option key={u.id} value={u.id} style={{ padding: '6px 10px' }}>
-                      📚 {u.full_name} — {u.title}
+                      {u.full_name} — {u.title}
                     </option>
                   ))}
               </optgroup>
-              <optgroup label={`🧪 RA N112 (${raN112Users.length})`}>
+              <optgroup label={`RA N112 (${raN112Users.length})`}>
                 {raN112Users
                   .filter(u => !targetHat.members?.some(m => m.user_id === u.id))
                   .filter(u => !memberSearchQuery || u.full_name.toLowerCase().includes(memberSearchQuery.toLowerCase()))
                   .map((u) => (
                     <option key={u.id} value={u.id} style={{ padding: '6px 10px' }}>
-                      🔬 {u.full_name} (RA N112)
+                      {u.full_name} (RA N112)
                     </option>
                   ))}
               </optgroup>
-              <optgroup label={`🔬 Prototyping RA (${prototypingRaUsers.length})`}>
+              <optgroup label={`Prototyping RA (${prototypingRaUsers.length})`}>
                 {prototypingRaUsers
                   .filter(u => !targetHat.members?.some(m => m.user_id === u.id))
                   .filter(u => !memberSearchQuery || u.full_name.toLowerCase().includes(memberSearchQuery.toLowerCase()))
                   .map((u) => (
                     <option key={u.id} value={u.id} style={{ padding: '6px 10px' }}>
-                      🧪 {u.full_name} (Prototyping RA)
+                      {u.full_name} (Prototyping RA)
                     </option>
                   ))}
               </optgroup>
-              <optgroup label={`🏢 Academic Administration (${adminCadreUsers.length})`}>
+              <optgroup label={`Academic Administration (${adminCadreUsers.length})`}>
                 {adminCadreUsers
                   .filter(u => !targetHat.members?.some(m => m.user_id === u.id))
                   .filter(u => !memberSearchQuery || u.full_name.toLowerCase().includes(memberSearchQuery.toLowerCase()))
                   .map((u) => (
                     <option key={u.id} value={u.id} style={{ padding: '6px 10px' }}>
-                      💼 {u.full_name} — {u.title}
+                      {u.full_name} — {u.title}
                     </option>
                   ))}
               </optgroup>

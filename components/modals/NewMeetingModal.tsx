@@ -381,7 +381,7 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ fontSize: '1.4rem' }}>📝</span>
+            <span style={{ fontSize: '1.4rem' }}></span>
             <div>
               <h3 style={{ fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)', margin: 0 }}>
                 {editingMeeting ? 'Edit Delegation / Executive Meeting Record' : 'Record Official Session & Minutes of Meeting (MoM)'}
@@ -441,11 +441,11 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
                 }}
               >
                 {canCreateCommitteeMeeting && (
-                  <option value="committee">🏛️ Committee Meeting</option>
+                  <option value="committee">Committee Meeting</option>
                 )}
-                <option value="faculty_board">🎓 Faculty Board & Executive Council</option>
-                <option value="departmental">👥 Departmental / Team Meeting</option>
-                <option value="presidential_delegation">🤝 Presidential / External Delegation</option>
+                <option value="faculty_board">Faculty Board & Executive Council</option>
+                <option value="departmental">Departmental / Team Meeting</option>
+                <option value="presidential_delegation">Presidential / External Delegation</option>
               </select>
             </div>
 
@@ -474,7 +474,7 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
                 <option value="">None (General Faculty / Independent Meeting)</option>
                 {allowedCommittees.map(c => (
                   <option key={c.id} value={c.id}>
-                    {c.icon || '🏛️'} {c.name} ({c.code})
+                    {c.icon || ''} {c.name} ({c.code})
                   </option>
                 ))}
               </select>
@@ -809,7 +809,7 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               {decisionsList.map((dec, idx) => (
                 <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontSize: '0.75rem', color: '#eab308' }}>⚖️</span>
+                  <span style={{ fontSize: '0.75rem', color: '#eab308' }}></span>
                   <input
                     type="text"
                     className="form-input"

@@ -286,7 +286,7 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
           {/* 1. PRIMARY: Task Directive Preset Selection with Integrated Search Bar */}
           <div className="form-group" style={{ marginBottom: '16px' }}>
             <label className="form-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontWeight: 800 }}>
-              <span>📋 Select Task Directive</span>
+              <span>Select Task Directive</span>
               <span style={{ fontSize: '0.74rem', color: 'var(--accent-blue)', fontWeight: 700 }}>
                 {directiveSearch.trim() ? `${filteredDirectives.length} of ${FALL_2026_TASK_ROSTER.length} Matching` : `${FALL_2026_TASK_ROSTER.length} Official Directives`}
               </span>
@@ -297,7 +297,7 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
               <input
                 type="text"
                 className="form-input"
-                placeholder="🔍 Search directives by title or staff member (e.g. 'Graduation', 'Map', 'Maya', 'Exam')..."
+                placeholder="Search directives by title or staff member (e.g. 'Graduation', 'Map', 'Maya', 'Exam')..."
                 value={directiveSearch}
                 onChange={(e) => setDirectiveSearch(e.target.value)}
                 style={{ fontSize: '0.86rem', height: '38px', paddingLeft: '34px', paddingRight: directiveSearch ? '30px' : '10px' }}
@@ -348,7 +348,7 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
                       fontWeight: selectedTaskTemplate === t.title ? 700 : 600,
                     }}
                   >
-                    <span>📌</span>
+                    <span></span>
                     <span>{t.title}</span>
                     <span style={{ fontSize: '0.68rem', color: 'var(--text-muted)' }}>({t.members.length} {t.members.length === 1 ? 'member' : 'members'})</span>
                   </button>
@@ -369,11 +369,11 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
               style={{ fontSize: '0.92rem', height: '42px', fontWeight: 600 }}
             >
               <option value="">-- Choose a Task from Fall 2026 Allocation --</option>
-              <option value="custom">✍️ Custom Task (Type New Title)</option>
-              <optgroup label={directiveSearch.trim() ? `📋 Matching Directives (${filteredDirectives.length})` : "📋 Fall 2026 Tasks Allocation"}>
+              <option value="custom">Custom Task (Type New Title)</option>
+              <optgroup label={directiveSearch.trim() ? `Matching Directives (${filteredDirectives.length})` : "Fall 2026 Tasks Allocation"}>
                 {filteredDirectives.map((t) => (
                   <option key={t.title} value={t.title}>
-                    📌 {t.title} ({t.members.length} member{t.members.length === 1 ? '' : 's'})
+                    {t.title} ({t.members.length} member{t.members.length === 1 ? '' : 's'})
                   </option>
                 ))}
               </optgroup>
@@ -384,7 +384,7 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
           <div className="form-group" style={{ marginBottom: '16px' }}>
             <label className="form-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontWeight: 800 }}>
               <span>Task Title / Directive Name</span>
-              <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>✍️ Edit or type custom title</span>
+              <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Edit or type custom title</span>
             </label>
             <input
               type="text"
@@ -405,7 +405,7 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
           <div className="form-group" style={{ marginBottom: '18px' }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
               <label className="form-label" style={{ margin: 0, fontWeight: 800, fontSize: '0.88rem' }}>
-                👥 Assigned Members ({assignedMemberNames.length} Members)
+                Assigned Members ({assignedMemberNames.length} Members)
               </label>
               <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>
                 Click ✕ to remove any member, or use options below to add someone new
@@ -445,7 +445,7 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
                       fontWeight: 600,
                     }}
                   >
-                    <span>👤 {mName}</span>
+                    <span>{mName}</span>
                     <button
                       type="button"
                       onClick={() => handleRemoveMember(mName)}
@@ -482,15 +482,15 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
                   }}
                   style={{ fontSize: '0.82rem', height: '36px' }}
                 >
-                  <option value="">➕ Add faculty from staff directory...</option>
-                  <optgroup label="👑 Faculty Leadership">
+                  <option value="">Add faculty from staff directory...</option>
+                  <optgroup label="Faculty Leadership">
                     {leadershipUsers.filter(u => u.id !== 99).map(u => (
-                      <option key={u.id} value={u.id}>👑 {u.full_name} ({u.title})</option>
+                      <option key={u.id} value={u.id}>{u.full_name} ({u.title})</option>
                     ))}
                   </optgroup>
-                  <optgroup label={`🏛️ Professors (${profUsers.length})`}>
+                  <optgroup label={`Professors (${profUsers.length})`}>
                     {profUsers.map(u => (
-                      <option key={u.id} value={u.id}>🏛️ {u.full_name} ({u.department})</option>
+                      <option key={u.id} value={u.id}>{u.full_name} ({u.department})</option>
                     ))}
                   </optgroup>
                   <optgroup label={`Lecturers (${drUsers.length})`}>
@@ -498,24 +498,24 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
                       <option key={u.id} value={u.id}>{u.full_name} ({u.department})</option>
                     ))}
                   </optgroup>
-                  <optgroup label={`🧬 Lecturer Assistants (${laUsers.length})`}>
+                  <optgroup label={`Lecturer Assistants (${laUsers.length})`}>
                     {laUsers.map(u => (
-                      <option key={u.id} value={u.id}>🧬 {u.full_name} ({u.department})</option>
+                      <option key={u.id} value={u.id}>{u.full_name} ({u.department})</option>
                     ))}
                   </optgroup>
-                  <optgroup label={`📚 Teaching Assistants (${taUsers.length})`}>
+                  <optgroup label={`Teaching Assistants (${taUsers.length})`}>
                     {taUsers.map(u => (
-                      <option key={u.id} value={u.id}>📚 {u.full_name} ({u.department})</option>
+                      <option key={u.id} value={u.id}>{u.full_name} ({u.department})</option>
                     ))}
                   </optgroup>
-                  <optgroup label={`🧪 Research Assistants (${raN112Users.length + prototypingRaUsers.length})`}>
+                  <optgroup label={`Research Assistants (${raN112Users.length + prototypingRaUsers.length})`}>
                     {raN112Users.concat(prototypingRaUsers).map(u => (
-                      <option key={u.id} value={u.id}>🔬 {u.full_name}</option>
+                      <option key={u.id} value={u.id}>{u.full_name}</option>
                     ))}
                   </optgroup>
-                  <optgroup label={`🏢 Academic Administration (${adminCadreUsers.length})`}>
+                  <optgroup label={`Academic Administration (${adminCadreUsers.length})`}>
                     {adminCadreUsers.map(u => (
-                      <option key={u.id} value={u.id}>💼 {u.full_name}</option>
+                      <option key={u.id} value={u.id}>{u.full_name}</option>
                     ))}
                   </optgroup>
                 </select>
@@ -563,7 +563,7 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
                 <option value="low">Low Priority</option>
                 <option value="medium">Medium Priority</option>
                 <option value="high">High Priority</option>
-                <option value="urgent">🚨 Urgent (Immediate Attention)</option>
+                <option value="urgent">Urgent (Immediate Attention)</option>
               </select>
             </div>
 
@@ -582,7 +582,7 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
           {/* 5. Google Form Link (Optional) */}
           <div className="form-group" style={{ marginBottom: '16px' }}>
             <label className="form-label" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontWeight: 700 }}>
-              <span>📝 Google Form Link (Optional)</span>
+              <span>Google Form Link (Optional)</span>
               <span style={{ fontSize: '0.72rem', color: 'var(--text-muted)' }}>Adds a direct &quot;Open Google Form&quot; button</span>
             </label>
             <input
@@ -688,28 +688,28 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
                     className={`segmented-btn ${dispatchMode === 'single' ? 'active' : ''}`}
                     onClick={() => setDispatchMode('single')}
                   >
-                    <span>👤 Single</span>
+                    <span>Single</span>
                   </button>
                   <button
                     type="button"
                     className={`segmented-btn ${dispatchMode === 'committee' ? 'active' : ''}`}
                     onClick={() => setDispatchMode('committee')}
                   >
-                    <span>🏛️ Committee</span>
+                    <span>Committee</span>
                   </button>
                   <button
                     type="button"
                     className={`segmented-btn ${dispatchMode === 'department' ? 'active' : ''}`}
                     onClick={() => setDispatchMode('department')}
                   >
-                    <span>🏢 Department</span>
+                    <span>Department</span>
                   </button>
                   <button
                     type="button"
                     className={`segmented-btn ${dispatchMode === 'all' ? 'active' : ''}`}
                     onClick={() => setDispatchMode('all')}
                   >
-                    <span>🌐 Broadcast (All)</span>
+                    <span>Broadcast (All)</span>
                   </button>
                 </div>
 
@@ -725,7 +725,7 @@ export const NewTaskModal: React.FC<NewTaskModalProps> = ({
                       <option value="">-- Choose Standing Committee --</option>
                       {committees.map(c => (
                         <option key={c.id} value={c.id}>
-                          {c.icon || '🏛️'} {c.name} ({c.members?.length || 0} appointed members)
+                          {c.icon || ''} {c.name} ({c.members?.length || 0} appointed members)
                         </option>
                       ))}
                     </select>

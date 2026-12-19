@@ -230,7 +230,7 @@ export const RequestDeanMeetingModal: React.FC<RequestDeanMeetingModalProps> = (
         >
           <div>
             <h3 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: 'var(--text-main)' }}>
-              {isDean ? '📅 Schedule Meeting (Dean)' : '📅 Request Meeting with Prof. Dr. Gehan'}
+              {isDean ? 'Schedule Meeting (Dean)' : 'Request Meeting with Prof. Dr. Gehan'}
             </h3>
             <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: '3px 0 0 0' }}>
               {isDean
@@ -392,7 +392,7 @@ export const RequestDeanMeetingModal: React.FC<RequestDeanMeetingModalProps> = (
                 cursor: 'pointer',
               }}
             >
-              <span>⚙️ Optional: Link Committee &amp; Extra Attendees</span>
+              <span>Optional: Link Committee &amp; Extra Attendees</span>
               {showAdvanced ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
             </button>
 

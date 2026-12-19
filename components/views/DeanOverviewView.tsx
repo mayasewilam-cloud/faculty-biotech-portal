@@ -492,7 +492,7 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '14px' }}>
               <div>
                 <h3 style={{ fontSize: '1.08rem', fontWeight: 800, margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span>📅</span>
+                  <span></span>
                   <span>Upcoming Sessions & Meetings</span>
                 </h3>
                 <p style={{ margin: '3px 0 0', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
@@ -532,10 +532,10 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
                   const isCommittee = m.type === 'committee' || !!m.committee_id;
 
                   const badgeColor = isPresidential
-                    ? { bg: 'rgba(168, 85, 247, 0.12)', text: '#9333ea', border: 'rgba(168, 85, 247, 0.3)', label: '🏛️ Presidential' }
+                    ? { bg: 'rgba(168, 85, 247, 0.12)', text: '#9333ea', border: 'rgba(168, 85, 247, 0.3)', label: 'Presidential' }
                     : isCommittee
-                    ? { bg: 'rgba(59, 130, 246, 0.12)', text: '#2563eb', border: 'rgba(59, 130, 246, 0.3)', label: '👥 Committee' }
-                    : { bg: 'rgba(16, 185, 129, 0.12)', text: '#059669', border: 'rgba(16, 185, 129, 0.3)', label: '🤝 Review Session' };
+                    ? { bg: 'rgba(59, 130, 246, 0.12)', text: '#2563eb', border: 'rgba(59, 130, 246, 0.3)', label: 'Committee' }
+                    : { bg: 'rgba(16, 185, 129, 0.12)', text: '#059669', border: 'rgba(16, 185, 129, 0.3)', label: 'Review Session' };
 
                   return (
                     <div
@@ -669,7 +669,7 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', marginBottom: '14px' }}>
               <div>
                 <h3 style={{ fontSize: '1.08rem', fontWeight: 800, margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span>⚡</span>
+                  <span></span>
                   <span>{isDean ? "Needs Prof. Gehan's Action" : "Needs Your Action"}</span>
                 </h3>
                 <p style={{ margin: '3px 0 0', fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
@@ -698,7 +698,7 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '4px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     <div style={{ fontSize: '0.72rem', fontWeight: 800, color: 'var(--accent-blue)', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                      ⚡ Recently Dispatched Directives ({recentPortalTasks.length})
+                      Recently Dispatched Directives ({recentPortalTasks.length})
                     </div>
                     <button
                       type="button"
@@ -730,9 +730,9 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
                           {t.title}
                         </div>
                         <div style={{ fontSize: '0.74rem', color: 'var(--text-secondary)', marginTop: '2px', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                          <span>👥 {t.assignee_name || (Array.isArray(t.assigned_members) && t.assigned_members[0]) || 'Staff'}</span>
+                          <span>{t.assignee_name || (Array.isArray(t.assigned_members) && t.assigned_members[0]) || 'Staff'}</span>
                           <span>•</span>
-                          <span>📅 Due: {t.deadline ? new Date(t.deadline).toLocaleDateString('en-GB') : 'Open'}</span>
+                          <span>Due: {t.deadline ? new Date(t.deadline).toLocaleDateString('en-GB') : 'Open'}</span>
                         </div>
                       </div>
                       <span style={{
@@ -783,7 +783,7 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
                       </div>
 
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
-                        <span>👤 {t.assignee_name || 'Staff Member'}</span>
+                        <span>{t.assignee_name || 'Staff Member'}</span>
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                           {isDean && onDeanApprove && (
@@ -856,7 +856,7 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
                             {t.title}
                           </div>
                           <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
-                            👤 {t.assignee_name || 'Staff'} &middot; <strong style={{ color: isOverdue ? '#dc2626' : '#b45309' }}>Due: {t.deadline ? new Date(t.deadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : 'No Date'}</strong>
+                            {t.assignee_name || 'Staff'} &middot; <strong style={{ color: isOverdue ? '#dc2626' : '#b45309' }}>Due: {t.deadline ? new Date(t.deadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }) : 'No Date'}</strong>
                           </div>
                         </div>
 
@@ -929,7 +929,7 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '12px', marginBottom: '12px' }}>
               <div>
                 <h3 style={{ fontSize: '1.05rem', fontWeight: 800, margin: 0, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span>🏛️</span>
+                  <span></span>
                   <span>My Committees, Delegations &amp; Teams ({myBodies.length})</span>
                 </h3>
                 <p style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', margin: '2px 0 0 0' }}>
@@ -983,7 +983,7 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
                         cursor: 'pointer',
                       }}
                     >
-                      <span>{b.icon || '🏛️'}</span>
+                      <span>{b.icon || ''}</span>
                       <span>{b.name}</span>
                       <span style={{ fontSize: '0.72rem', opacity: 0.75 }}>({b.code})</span>
                     </button>
@@ -1030,7 +1030,7 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
               gap: '12px', flexShrink: 0,
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <span style={{ fontSize: '2rem' }}>📋</span>
+                <span style={{ fontSize: '2rem' }}></span>
                 <div>
                   <h3 style={{ margin: 0, fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main)' }}>
                     Official Follow-Up Directives (Master File)
@@ -1104,15 +1104,15 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
                       )}
 
                       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '14px', paddingTop: '6px', borderTop: '1px dashed var(--border)', fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
-                        <span>👤 {task.assignee_name}</span>
-                        {task.department && <span>🏢 {task.department}</span>}
+                        <span>{task.assignee_name}</span>
+                        {task.department && <span>{task.department}</span>}
                         {task.deadline && (
                           <span style={{ color: isOverdue ? '#ef4444' : 'inherit', fontWeight: isOverdue ? 800 : 500 }}>
-                            📅 Due {new Date(task.deadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
-                            {isOverdue && ' ⚠️'}
+                            Due {new Date(task.deadline).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
+                            {isOverdue && ' '}
                           </span>
                         )}
-                        {task.received_by && <span>📥 Received: {task.received_by}</span>}
+                        {task.received_by && <span>Received: {task.received_by}</span>}
                       </div>
 
                       {task.completion_notes && (

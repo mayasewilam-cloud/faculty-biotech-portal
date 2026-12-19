@@ -89,7 +89,7 @@ export const HatModal: React.FC<HatModalProps> = ({
             <div className="form-group">
               <label className="form-label">Committee Icon Emoji</label>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                {['🎓', '📝', '🧪', '👥', '📋', '🔬', '🛡️', '⚙️', '🌟', '📚', '🏛️', '💡'].map(icon => (
+                {['', '', '', '', '', '', '', '', '', '', '', ''].map(icon => (
                   <button
                     key={icon}
                     type="button"

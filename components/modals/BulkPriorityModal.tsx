@@ -53,10 +53,10 @@ export const BulkPriorityModal: React.FC<BulkPriorityModalProps> = ({
               value={bulkPriority}
               onChange={(e: any) => setBulkPriority(e.target.value)}
             >
-              <option value="urgent">🚨 Urgent (Immediate Attention)</option>
-              <option value="high">🟠 High Priority</option>
-              <option value="medium">🟡 Medium Priority</option>
-              <option value="low">🟢 Low Priority</option>
+              <option value="urgent">Urgent (Immediate Attention)</option>
+              <option value="high">High Priority</option>
+              <option value="medium">Medium Priority</option>
+              <option value="low">Low Priority</option>
             </select>
           </div>
 

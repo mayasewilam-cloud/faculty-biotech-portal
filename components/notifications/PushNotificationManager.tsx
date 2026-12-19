@@ -92,7 +92,7 @@ export const PushNotificationManager: React.FC<PushNotificationManagerProps> = (
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          title: 'MSA Biotechnology Task Alert ⚡',
+          title: 'MSA Biotechnology Task Alert ',
           body: 'Presidential Council directive: NAQAAE Syllabi Review (BIO301 & BIO402) has been approved by Dean.',
           url: '/',
           target_user_id: currentUser?.id,
@@ -103,7 +103,7 @@ export const PushNotificationManager: React.FC<PushNotificationManagerProps> = (
       if ('serviceWorker' in navigator) {
         const reg = await navigator.serviceWorker.ready;
         if (reg.showNotification) {
-          await reg.showNotification('MSA Biotechnology Academic Alert ⚡', {
+          await reg.showNotification('MSA Biotechnology Academic Alert ', {
             body: 'Presidential Council directive: Practical Exam Schedule has been published for all departments.',
             icon: '/logos/faculty-of-biotechnology.jpeg',
             badge: '/logos/faculty-of-biotechnology.jpeg',
@@ -259,7 +259,7 @@ export const PushNotificationManager: React.FC<PushNotificationManagerProps> = (
                 }}
               >
                 <strong style={{ color: '#f8fafc', display: 'block', marginBottom: '4px' }}>
-                  📱 How to Install on Mobile Phone (PWA):
+                  How to Install on Mobile Phone (PWA):
                 </strong>
                 <ul style={{ margin: 0, paddingLeft: '18px' }}>
                   <li><strong>Apple iOS (Safari):</strong> Tap <em>Share</em> button → Select <em>"Add to Home Screen"</em>.</li>
@@ -308,7 +308,7 @@ export const PushNotificationManager: React.FC<PushNotificationManagerProps> = (
                     }}
                   >
                     <Send size={16} />
-                    <span>{loading ? 'Triggering...' : '🔔 Trigger In-Browser Test Alert'}</span>
+                    <span>{loading ? 'Triggering...' : 'Trigger In-Browser Test Alert'}</span>
                   </button>
                 )}
               </div>

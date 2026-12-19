@@ -269,7 +269,7 @@ export default function DashboardPage() {
   const [selectedHatForEdit, setSelectedHatForEdit] = useState<Hat | null>(null);
   const [hatFormName, setHatFormName] = useState('');
   const [hatFormDesc, setHatFormDesc] = useState('');
-  const [hatFormIcon, setHatFormIcon] = useState('🎓');
+  const [hatFormIcon, setHatFormIcon] = useState('');
   const [hatFormColor, setHatFormColor] = useState('#8b5cf6');
   const [isSavingHat, setIsSavingHat] = useState(false);
 
@@ -609,7 +609,7 @@ export default function DashboardPage() {
   const handleOpenCreateHat = () => {
     setHatFormName('');
     setHatFormDesc('');
-    setHatFormIcon('🎓');
+    setHatFormIcon('');
     setHatFormColor('#8b5cf6');
     setSelectedHatForEdit(null);
     setIsCreateHatOpen(true);
@@ -619,7 +619,7 @@ export default function DashboardPage() {
     setSelectedHatForEdit(hat);
     setHatFormName(hat.name);
     setHatFormDesc(hat.description || '');
-    setHatFormIcon(hat.icon || '🎓');
+    setHatFormIcon(hat.icon || '');
     setHatFormColor(hat.color || '#8b5cf6');
     setIsEditHatOpen(true);
   };
@@ -1776,8 +1776,8 @@ export default function DashboardPage() {
 
     if (diffMs < 0) {
       const overdueText = diffDays > 0 
-        ? `⚠️ Overdue by ${diffDays}d ${remHours}h` 
-        : `⚠️ Overdue by ${Math.max(1, Math.round(Math.abs(diffHours)))}h`;
+        ? `Overdue by ${diffDays}d ${remHours}h` 
+        : `Overdue by ${Math.max(1, Math.round(Math.abs(diffHours)))}h`;
       return {
         type: 'overdue',
         text: overdueText,
@@ -1789,7 +1789,7 @@ export default function DashboardPage() {
       const hoursLeft = Math.max(1, Math.round(diffHours));
       return {
         type: 'urgent',
-        text: `⚡ Due in ${hoursLeft}h`,
+        text: `Due in ${hoursLeft}h`,
         color: '#f59e0b',
         bg: 'rgba(245, 158, 11, 0.16)',
         border: 'rgba(245, 158, 11, 0.45)',
@@ -1805,7 +1805,7 @@ export default function DashboardPage() {
     } else if (diffHours <= 168) {
       return {
         type: 'upcoming',
-        text: `🗓️ Due in ${diffDays}d`,
+        text: `Due in ${diffDays}d`,
         color: '#3b82f6',
         bg: 'rgba(59, 130, 246, 0.12)',
         border: 'rgba(59, 130, 246, 0.3)',
@@ -1813,7 +1813,7 @@ export default function DashboardPage() {
     } else {
       return {
         type: 'future',
-        text: `📆 ${d.toLocaleDateString()}`,
+        text: `${d.toLocaleDateString()}`,
         color: 'var(--text-secondary)',
         bg: 'var(--bg-inset)',
         border: 'var(--border)',
@@ -1974,10 +1974,10 @@ export default function DashboardPage() {
 
     if (groupBy === 'status') {
       const statusOrder = [
-        { key: 'pending', title: '🟡 Pending (Not Started)', color: '#f59e0b' },
-        { key: 'in_progress', title: '🔵 In Progress', color: '#3b82f6' },
-        { key: 'done', title: '🟢 Done (Completed)', color: '#10b981' },
-        { key: 'overdue', title: '🔴 Overdue Tasks', color: '#ef4444' },
+        { key: 'pending', title: 'Pending (Not Started)', color: '#f59e0b' },
+        { key: 'in_progress', title: 'In Progress', color: '#3b82f6' },
+        { key: 'done', title: 'Done (Completed)', color: '#10b981' },
+        { key: 'overdue', title: 'Overdue Tasks', color: '#ef4444' },
       ];
       return statusOrder.map(s => {
         const groupTasks = filteredTasks.filter(t => {
@@ -1997,10 +1997,10 @@ export default function DashboardPage() {
 
     if (groupBy === 'priority') {
       const priorities = [
-        { key: 'urgent', title: '🚨 Urgent Priority', color: '#ef4444' },
-        { key: 'high', title: '🟠 High Priority', color: '#f97316' },
-        { key: 'medium', title: '🟡 Medium Priority', color: '#eab308' },
-        { key: 'low', title: '🟢 Low Priority', color: '#22c55e' },
+        { key: 'urgent', title: 'Urgent Priority', color: '#ef4444' },
+        { key: 'high', title: 'High Priority', color: '#f97316' },
+        { key: 'medium', title: 'Medium Priority', color: '#eab308' },
+        { key: 'low', title: 'Low Priority', color: '#22c55e' },
       ];
       return priorities.map(p => ({
         key: `priority-${p.key}`,
@@ -2125,7 +2125,7 @@ export default function DashboardPage() {
             marginBottom: '18px',
           }}>
             <span style={{ fontSize: '0.86rem', fontWeight: 800, color: '#0284c7', display: 'flex', alignItems: 'center', gap: '6px' }}>
-              📱 Mobile Layout (390 × 844)
+              Mobile Layout (390 × 844)
             </span>
             <button
               onClick={() => setIsMobilePreview(false)}
@@ -2285,7 +2285,7 @@ export default function DashboardPage() {
                 whiteSpace: 'nowrap',
               }}
             >
-              <span>🏅</span>
+              <span></span>
               <span>Accreditation &amp; QA</span>
             </button>
 
@@ -3418,7 +3418,7 @@ export default function DashboardPage() {
           className={`mobile-bottom-nav-btn ${activeTab === 'overview' ? 'active' : ''}`}
           onClick={() => setActiveTab('overview')}
         >
-          <span>🏠</span>
+          <LayoutDashboard size={18} />
           <span>Overview</span>
         </button>
         <button
@@ -3430,7 +3430,7 @@ export default function DashboardPage() {
             setActiveTab('tasks');
           }}
         >
-          <span>📋</span>
+          <FileText size={18} />
           <span>Tasks</span>
         </button>
         <button
@@ -3441,7 +3441,7 @@ export default function DashboardPage() {
             fetchCommittees();
           }}
         >
-          <span>🏛️</span>
+          <Building2 size={18} />
           <span>Committees</span>
         </button>
         <button
@@ -3453,7 +3453,7 @@ export default function DashboardPage() {
             fetchMeetings();
           }}
         >
-          <span>🏅</span>
+          <Shield size={18} />
           <span>Accr/QA</span>
         </button>
         <button
@@ -3465,7 +3465,7 @@ export default function DashboardPage() {
             fetchMeetings();
           }}
         >
-          <span>🤝</span>
+          <Users size={18} />
           <span>Meetings</span>
         </button>
         <button
@@ -3473,7 +3473,7 @@ export default function DashboardPage() {
           className={`mobile-bottom-nav-btn ${activeTab === 'calendar' ? 'active' : ''}`}
           onClick={() => setActiveTab('calendar')}
         >
-          <span>📅</span>
+          <Calendar size={18} />
           <span>Calendar</span>
         </button>
       </nav>

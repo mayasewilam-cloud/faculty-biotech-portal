@@ -138,28 +138,28 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
     switch (type) {
       case 'presidential_delegation':
         return {
-          label: '🤝 Presidential Delegation',
+          label: 'Presidential Delegation',
           bg: 'rgba(139, 92, 246, 0.15)',
           border: '#8b5cf6',
           color: 'var(--status-revision)',
         };
       case 'faculty_board':
         return {
-          label: '🏛️ Faculty Board Council',
+          label: 'Faculty Board Council',
           bg: 'rgba(59, 130, 246, 0.15)',
           border: '#3b82f6',
           color: 'var(--status-progress)',
         };
       case 'committee':
         return {
-          label: '🏛️ Standing Committee Session',
+          label: 'Standing Committee Session',
           bg: 'rgba(245, 158, 11, 0.15)',
           border: '#f59e0b',
           color: 'var(--status-pending)',
         };
       default:
         return {
-          label: '👥 Departmental Session',
+          label: 'Departmental Session',
           bg: 'rgba(16, 185, 129, 0.15)',
           border: '#10b981',
           color: 'var(--status-done)',
@@ -177,7 +177,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
           onClick={() => setViewMode('records')}
           style={{ fontWeight: 800, padding: '10px 18px', borderRadius: '10px', display: 'flex', alignItems: 'center', gap: '8px' }}
         >
-          <span>📚 Record of Meetings (MoM)</span>
+          <span>Record of Meetings (MoM)</span>
         </button>
         <button
           type="button"
@@ -195,7 +195,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
               : {}),
           }}
         >
-          <span>📅 Meet Prof. Gehan</span>
+          <span>Meet Prof. Gehan</span>
           {pendingDeanMeetings.length > 0 && (
             <span style={{
               background: '#f59e0b',
@@ -216,7 +216,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px', marginBottom: '20px' }}>
           <div style={{ maxWidth: '720px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
-              <span style={{ fontSize: '1.4rem' }}>{viewMode === 'dean_requests' ? '📅' : '📚'}</span>
+              <span style={{ fontSize: '1.4rem' }}>{viewMode === 'dean_requests' ? '' : ''}</span>
               <h3 style={{ fontSize: '1.35rem', fontWeight: 800 }}>
                 {viewMode === 'dean_requests' ? 'Request Meeting with Prof. Dr. Gehan Safwat' : 'Faculty Meetings & Minutes (MoM)'}
               </h3>
@@ -313,7 +313,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
             onClick={() => setMeetingSection('upcoming')}
             style={{ fontWeight: 800, padding: '7px 14px', borderRadius: '8px' }}
           >
-            📅 Upcoming &amp; New ({upcomingCount})
+            Upcoming &amp; New ({upcomingCount})
           </button>
           <button
             type="button"
@@ -321,7 +321,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
             onClick={() => setMeetingSection('past')}
             style={{ fontWeight: 800, padding: '7px 14px', borderRadius: '8px' }}
           >
-            🕒 Past Meetings ({pastCount})
+            Past Meetings ({pastCount})
           </button>
           <button
             type="button"
@@ -329,7 +329,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
             onClick={() => setMeetingSection('records')}
             style={{ fontWeight: 800, padding: '7px 14px', borderRadius: '8px' }}
           >
-            📚 Record of Meetings ({recordsCount})
+            Record of Meetings ({recordsCount})
           </button>
         </div>
         )}
@@ -350,7 +350,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <span style={{ fontSize: '1.8rem' }}>📬</span>
+                <span style={{ fontSize: '1.8rem' }}></span>
                 <div>
                   <h4 style={{ fontSize: '1.15rem', fontWeight: 800, margin: 0, color: 'var(--status-pending)' }}>
                     {isDeanMeetingCoordinator
@@ -435,13 +435,13 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
                               {opt.label || `Option ${idx + 1}`}
                             </div>
                             <div style={{ fontSize: '0.975rem', fontWeight: 800, color: 'var(--text-main)', marginTop: '4px' }}>
-                              📅 {opt.date}
+                              {opt.date}
                             </div>
                             <div style={{ fontSize: '0.875rem', color: 'var(--text-secondary)', marginTop: '2px', fontWeight: 600 }}>
                               ⏰ {opt.time_slot}
                             </div>
                             <div style={{ fontSize: '0.825rem', color: 'var(--text-muted)', marginTop: '4px' }}>
-                              📍 {opt.location || "Dean's Office"}
+                              {opt.location || "Dean's Office"}
                             </div>
                           </div>
 
@@ -534,7 +534,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
               onClick={() => setTypeFilter('committee')}
               style={{ fontSize: '0.785rem', padding: '6px 12px' }}
             >
-              🏛️ Committee ({committeeSessionCount})
+              Committee ({committeeSessionCount})
             </button>
             <button
               type="button"
@@ -542,7 +542,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
               onClick={() => setTypeFilter('faculty_board')}
               style={{ fontSize: '0.785rem', padding: '6px 12px' }}
             >
-              🎓 Faculty Board ({facultyBoardCount})
+              Faculty Board ({facultyBoardCount})
             </button>
             <button
               type="button"
@@ -550,7 +550,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
               onClick={() => setTypeFilter('departmental')}
               style={{ fontSize: '0.785rem', padding: '6px 12px' }}
             >
-              👥 Departmental ({meetings.filter(m => m.type === 'departmental').length})
+              Departmental ({meetings.filter(m => m.type === 'departmental').length})
             </button>
             <button
               type="button"
@@ -558,7 +558,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
               onClick={() => setTypeFilter('presidential_delegation')}
               style={{ fontSize: '0.785rem', padding: '6px 12px' }}
             >
-              🤝 Presidential ({presidentialCount})
+              Presidential ({presidentialCount})
             </button>
           </div>
         </div>
@@ -574,7 +574,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
       {/* Sessions Grid (Record of Meetings mode) */}
       {viewMode === 'records' && (filteredMeetings.length === 0 ? (
         <div className="glass-card" style={{ padding: '48px', textAlign: 'center' }}>
-          <span style={{ fontSize: '3rem', display: 'block', marginBottom: '12px' }}>📋</span>
+          <span style={{ fontSize: '3rem', display: 'block', marginBottom: '12px' }}></span>
           <h4 style={{ fontSize: '1.1rem', fontWeight: 700, color: '#f8fafc', marginBottom: '6px' }}>
             No Sessions Found
           </h4>
@@ -855,7 +855,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
                     >
                       <div>
                         <div style={{ fontWeight: 700, color: 'var(--text-main)', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <span>🤝 Briefing with Dean Prof. Dr. Gehan:</span>
+                          <span>Briefing with Dean Prof. Dr. Gehan:</span>
                           <span style={{
                             color: meeting.dean_briefing?.status === 'completed' ? 'var(--status-done)' : 'var(--status-progress)',
                             fontWeight: 800,
@@ -897,7 +897,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
                   {/* Recurrence Indicator */}
                   {meeting.recurrence && meeting.recurrence.pattern !== 'none' && (
                     <div style={{ fontSize: '0.8rem', color: 'var(--status-revision)', fontWeight: 800, marginBottom: '12px', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                      <span>🔁 Recurring Series: {meeting.recurrence.pattern.toUpperCase()}</span>
+                      <span>Recurring Series: {meeting.recurrence.pattern.toUpperCase()}</span>
                     </div>
                   )}
                 </div>
@@ -940,7 +940,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
                         fontWeight: 700,
                       }}
                     >
-                      <span>🤝 Briefing with Dean Gehan</span>
+                      <span>Briefing with Dean Gehan</span>
                     </button>
                   )}
                 </div>

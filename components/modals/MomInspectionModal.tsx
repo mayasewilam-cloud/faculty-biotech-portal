@@ -69,13 +69,13 @@ export const MomInspectionModal: React.FC<MomInspectionModalProps> = ({
   const getMeetingTypeBadge = (type: string) => {
     switch (type) {
       case 'presidential_delegation':
-        return { label: '🤝 Presidential Delegation', bg: 'var(--status-revision-bg)', border: 'var(--status-revision-border)', color: 'var(--status-revision)' };
+        return { label: 'Presidential Delegation', bg: 'var(--status-revision-bg)', border: 'var(--status-revision-border)', color: 'var(--status-revision)' };
       case 'faculty_board':
-        return { label: '🏛️ Faculty Board Council', bg: 'var(--status-progress-bg)', border: 'var(--status-progress-border)', color: 'var(--status-progress)' };
+        return { label: 'Faculty Board Council', bg: 'var(--status-progress-bg)', border: 'var(--status-progress-border)', color: 'var(--status-progress)' };
       case 'committee':
-        return { label: '🎩 Specialized Committee', bg: 'var(--status-pending-bg)', border: 'var(--status-pending-border)', color: 'var(--status-pending)' };
+        return { label: 'Specialized Committee', bg: 'var(--status-pending-bg)', border: 'var(--status-pending-border)', color: 'var(--status-pending)' };
       default:
-        return { label: '👥 Departmental Session', bg: 'var(--status-done-bg)', border: 'var(--status-done-border)', color: 'var(--status-done)' };
+        return { label: 'Departmental Session', bg: 'var(--status-done-bg)', border: 'var(--status-done-border)', color: 'var(--status-done)' };
     }
   };
 
@@ -152,7 +152,7 @@ export const MomInspectionModal: React.FC<MomInspectionModalProps> = ({
                     borderRadius: '999px',
                   }}
                 >
-                  🎩 {meeting.hat_name}
+                  {meeting.hat_name}
                 </span>
               )}
               <span
@@ -279,7 +279,7 @@ export const MomInspectionModal: React.FC<MomInspectionModalProps> = ({
             }}
           >
             <FileText size={14} />
-            <span>📜 Official Letterhead Dossier (Print Ready)</span>
+            <span>Official Letterhead Dossier (Print Ready)</span>
           </button>
         </div>
 
@@ -629,7 +629,7 @@ export const MomInspectionModal: React.FC<MomInspectionModalProps> = ({
                         </div>
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: '14px', fontSize: '0.8rem', color: 'var(--text-secondary)', flexWrap: 'wrap' }}>
-                          <span>👤 <strong style={{ color: 'var(--text-main)' }}>{item.assigned_to_name}</strong> ({item.department})</span>
+                          <span><strong style={{ color: 'var(--text-main)' }}>{item.assigned_to_name}</strong> ({item.department})</span>
                           <span>⏰ Due: <strong style={{ color: 'var(--text-main)' }}>{new Date(item.deadline).toLocaleDateString()}</strong></span>
                         </div>
                       </div>
@@ -684,7 +684,7 @@ export const MomInspectionModal: React.FC<MomInspectionModalProps> = ({
                             }}
                           >
                             <Zap size={14} />
-                            <span>{isCurrentConverting ? 'Creating Task...' : '⚡ Convert to Live Task'}</span>
+                            <span>{isCurrentConverting ? 'Creating Task...' : 'Convert to Live Task'}</span>
                           </button>
                         )}
                       </div>

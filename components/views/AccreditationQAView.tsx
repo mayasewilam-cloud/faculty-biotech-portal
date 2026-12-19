@@ -97,7 +97,7 @@ export const AccreditationQAView: React.FC<AccreditationQAViewProps> = ({
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '16px', marginBottom: '18px' }}>
           <div style={{ maxWidth: '760px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', flexWrap: 'wrap', marginBottom: '6px' }}>
-              <span style={{ fontSize: '1.4rem' }}>🏅</span>
+              <span style={{ fontSize: '1.4rem' }}></span>
               <h3 style={{ fontSize: '1.35rem', fontWeight: 800, margin: 0 }}>
                 National Accreditation &amp; Quality Assurance Sessions
               </h3>
@@ -133,7 +133,7 @@ export const AccreditationQAView: React.FC<AccreditationQAViewProps> = ({
               onClick={() => setCategoryFilter('accreditation')}
               style={{ fontWeight: 700, padding: '7px 14px' }}
             >
-              🏅 National Accreditation Team
+              National Accreditation Team
             </button>
             <button
               type="button"
@@ -225,7 +225,7 @@ export const AccreditationQAView: React.FC<AccreditationQAViewProps> = ({
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                  <span style={{ fontSize: '1.6rem' }}>{team.icon || '🏅'}</span>
+                  <span style={{ fontSize: '1.6rem' }}>{team.icon || ''}</span>
                   <div>
                     <h4 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 800, color: 'var(--text-main)' }}>
                       {team.name}
@@ -292,7 +292,7 @@ export const AccreditationQAView: React.FC<AccreditationQAViewProps> = ({
                     }}
                   >
                     <Plus size={15} />
-                    <span>📢 Schedule Session to People</span>
+                    <span>Schedule Session to People</span>
                   </button>
                   <button
                     type="button"
@@ -357,7 +357,7 @@ export const AccreditationQAView: React.FC<AccreditationQAViewProps> = ({
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
                       <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '2px 8px', borderRadius: '999px', background: isQA ? 'rgba(16,185,129,0.14)' : 'rgba(37,99,235,0.14)', color: badgeColor }}>
-                        {isQA ? '✅ Quality Assurance' : '🏅 National Accreditation'}
+                        {isQA ? '✅ Quality Assurance' : 'National Accreditation'}
                       </span>
                       <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
                         {session.date ? new Date(session.date).toLocaleDateString() : 'TBD'}

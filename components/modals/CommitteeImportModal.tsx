@@ -226,7 +226,7 @@ export const CommitteeImportModal: React.FC<CommitteeImportModalProps> = ({
         {/* Modal Header */}
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', borderBottom: '1px solid var(--border)', paddingBottom: '12px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ fontSize: '1.4rem' }}>🏛️</span>
+            <span style={{ fontSize: '1.4rem' }}></span>
             <div>
               <h3 style={{ margin: 0, fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main)' }}>
                 Import Standing Committees & Appointed Members

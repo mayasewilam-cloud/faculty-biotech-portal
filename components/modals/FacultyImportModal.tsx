@@ -341,7 +341,7 @@ export const FacultyImportModal: React.FC<FacultyImportModalProps> = ({
                 className={`btn btn-sm ${activeMode === 'paste' ? 'btn-primary' : 'btn-secondary'}`}
                 onClick={() => setActiveMode('paste')}
               >
-                📋 Paste from Excel / Text
+                Paste from Excel / Text
               </button>
             </div>
 
@@ -412,7 +412,7 @@ export const FacultyImportModal: React.FC<FacultyImportModalProps> = ({
                   </span>
                   {invalidCount > 0 && (
                     <span className="tag-cat tag-cat-overdue">
-                      ⚠️ {invalidCount} Invalid
+                      {invalidCount} Invalid
                     </span>
                   )}
                 </div>
