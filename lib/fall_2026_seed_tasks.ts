@@ -891,7 +891,7 @@ export const FALL_2026_TASKS: Fall2026SeedTask[] = [
       "LA. Mohamed Mansour",
       "TA. Amr Walid",
       "TA. Nour Ahmed",
-      "TA. Hala Motaz",
+      "TA. Hala Moataz",
       "TA. Sara Ayman",
       "TA. Chahd Wael",
       "TA. Hagar Magdy"
@@ -1413,7 +1413,7 @@ export const FALL_2026_TASKS: Fall2026SeedTask[] = [
       "TA. Hagar Magdy",
       "TA. Faten Ehab",
       "TA. Sara Ayman",
-      "TA. Hala Motaz",
+      "TA. Hala Moataz",
       "TA. Rawan Salah",
       "TA. Chahd Wael"
     ],
@@ -1801,12 +1801,12 @@ export const FALL_2026_TASKS: Fall2026SeedTask[] = [
     "deadline": "2026-11-15T23:59:59.000Z",
     "due_time": "23:59",
     "assigned_members": [
-      "TA. Hala Motaz"
+      "TA. Hala Moataz"
     ],
     "source": "portal",
     "created_at": "2026-10-01T08:00:00.000Z",
     "updated_at": "2026-10-01T08:00:00.000Z",
-    "assignee_name": "TA. Hala Motaz",
+    "assignee_name": "TA. Hala Moataz",
     "assignee_title": "Prof. Dr.",
     "assignee_email": "gsafwat@msa.edu.eg",
     "assignee_role": "dean",
@@ -2607,7 +2607,7 @@ export const FALL_2026_TASKS: Fall2026SeedTask[] = [
       "TA. Maya Abdelrazik",
       "LA. Hader Refaee",
       "TA. Norhan Hifnawy",
-      "TA. Hala Motaz"
+      "TA. Hala Moataz"
     ],
     "source": "portal",
     "created_at": "2026-10-01T08:00:00.000Z",

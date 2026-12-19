@@ -471,7 +471,7 @@ export default function LoginPage() {
                   />
                 </div>
                 <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', marginTop: '5px' }}>
-                  <span>Individual password required. Click &quot;Create / Set Password&quot; below if you need to configure one.</span>
+                  <span>Individual password required. Click &quot;Create / Set Password&quot; above if you need to configure one.</span>
                 </div>
               </div>
 
@@ -495,7 +495,7 @@ export default function LoginPage() {
                   Create Your Password
                 </div>
                 <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)' }}>
-                  Set or change to your own confidential password below at any time to access your portal account securely.
+                  Enter the single-use verification token provided by the Dean&apos;s office along with your new confidential password below.
                 </div>
               </div>
 

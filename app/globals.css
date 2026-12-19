@@ -1861,7 +1861,12 @@ table.custom-table tr:last-child td, table.table tr:last-child td {
     flex-direction: column !important;
     align-items: stretch !important;
     text-align: center !important;
-    padding: 18px 16px !important;
+    padding: 12px 14px !important;
+    gap: 10px !important;
+  }
+
+  .tasks-hero-banner h2 {
+    font-size: 1.05rem !important;
   }
 
   .tasks-hero-banner > div {

@@ -2206,7 +2206,7 @@ export default function DashboardPage() {
               <FileText size={17} />
               <span>{isDean ? 'Tasks' : 'My Tasks'}</span>
               <span className="tag-cat tag-cat-prof" style={{ fontSize: '0.75rem', padding: '1px 7px' }}>
-                {isDean ? tasks.length : myTasksCount}
+                {isDean ? (analytics?.metrics?.totalTasks ?? tasks.length) : myTasksCount}
               </span>
             </button>
 
