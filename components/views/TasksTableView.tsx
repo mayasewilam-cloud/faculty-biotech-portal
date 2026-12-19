@@ -1711,7 +1711,7 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                             style={{ padding: '2px 8px', fontSize: '0.72rem', fontWeight: 700, width: 'fit-content' }}
                             title="Add or remove team members for this task"
                           >
-                            <span>Edit Team ({parseAssignedMembers(task.assigned_members).length || 1})</span>
+                            <span>Edit Team ({parseAssignedMembers(task.assigned_members).length})</span>
                           </button>
                         </div>
                       </td>

@@ -110,11 +110,18 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
   const followUpPending = followUpTasks.filter(t => t.status !== 'done').length;
   const followUpOverdue = followUpTasks.filter(t => t.status !== 'done' && t.deadline && new Date(t.deadline) < now).length;
 
-  // Upcoming executive sessions & meetings (Prof. Nader, Committees, Direct reviews)
+  // Upcoming executive sessions & meetings (today or future only)
   const upcomingMeetings = useMemo(() => {
     if (!meetings || meetings.length === 0) return [];
+    const todayStart = new Date();
+    todayStart.setHours(0, 0, 0, 0);
     return [...meetings]
-      .filter(m => m.status !== 'rejected')
+      .filter((m) => {
+        if (m.status === 'rejected') return false;
+        if (!m.date) return false;
+        const d = new Date(m.date);
+        return !isNaN(d.getTime()) && d >= todayStart;
+      })
       .sort((a, b) => (a.date || '').localeCompare(b.date || ''))
       .slice(0, 4);
   }, [meetings]);
@@ -303,7 +310,7 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
       {/* ── 1. EXECUTIVE 6 KPI METRICS TILES (HIGH CONTRAST & READABLE FONTS) ── */}
       <div style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
         gap: '16px'
       }}>
         {/* 1. TOTAL TASKS UPLOADED */}

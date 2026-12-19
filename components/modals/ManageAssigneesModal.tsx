@@ -79,14 +79,17 @@ export const ManageAssigneesModal: React.FC<ManageAssigneesModalProps> = ({
     }
   };
 
-  // Filter staff list
+  // Filter staff list (exclude system admin & leftover audit test accounts)
   const filteredStaff = staffList.filter((s) => {
+    const rawName = (s.full_name || s.name || '').toLowerCase();
+    if (s.id === 99 || rawName.includes('system administrator') || rawName.includes('audit test user')) {
+      return false;
+    }
     if (!search.trim()) return true;
     const q = search.toLowerCase();
-    const name = (s.full_name || s.name || '').toLowerCase();
     const title = (s.title || '').toLowerCase();
     const dept = (s.department || '').toLowerCase();
-    return name.includes(q) || title.includes(q) || dept.includes(q);
+    return rawName.includes(q) || title.includes(q) || dept.includes(q);
   });
 
   return (

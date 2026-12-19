@@ -4,6 +4,7 @@ import { queryFirst, execute, ensureAllStaffExist } from '@/lib/db';
 import { createSession, deleteSession, getCurrentUser, getImpersonationInfo, invalidateAllUserSessions } from '@/lib/auth';
 import { INITIAL_STAFF_SEED } from '@/lib/staff_seed';
 import { isSmtpConfigured, sendEmail } from '@/lib/email';
+import { formatStaffDisplayName } from '@/lib/permissions';
 import bcrypt from 'bcryptjs';
 import { cookies } from 'next/headers';
 
@@ -687,7 +688,7 @@ export async function POST(req: Request) {
       user.full_name,
       user.role,
       user.role === 'admin' ? 'Faculty Leadership Logged In' : 'Faculty Member Logged In',
-      `${user.title} ${user.full_name} authenticated into the portal`,
+      `${formatStaffDisplayName(user.title, user.full_name)} authenticated into the portal`,
       '127.0.0.1'
     ]);
 

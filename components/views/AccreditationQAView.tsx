@@ -110,7 +110,7 @@ export const AccreditationQAView: React.FC<AccreditationQAViewProps> = ({
                 padding: '3px 12px',
                 borderRadius: '999px',
               }}>
-                {teamSessions.length} Sessions
+                {teamSessions.length} {teamSessions.length === 1 ? 'Session' : 'Sessions'}
               </span>
             </div>
           </div>
@@ -225,7 +225,9 @@ export const AccreditationQAView: React.FC<AccreditationQAViewProps> = ({
                 </div>
 
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px' }}>
-                  <span style={{ fontSize: '1.6rem' }}>{team.icon || ''}</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(21, 71, 52, 0.1)', color: '#154734', flexShrink: 0 }}>
+                    <Award size={18} />
+                  </span>
                   <div>
                     <h4 style={{ margin: 0, fontSize: '1.12rem', fontWeight: 800, color: 'var(--text-main)' }}>
                       {team.name}

@@ -405,7 +405,9 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
 
                 {/* Title & Arabic Title */}
                 <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px', marginBottom: '12px' }}>
-                  <span style={{ fontSize: '1.9rem', lineHeight: 1 }}>{comm.icon || ''}</span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '36px', height: '36px', borderRadius: '10px', background: 'rgba(21, 71, 52, 0.1)', color: '#154734', flexShrink: 0 }}>
+                    <Building2 size={18} />
+                  </span>
                   <div>
                     <h4 style={{ fontSize: '1.2rem', fontWeight: 800, color: 'var(--text-main)', lineHeight: 1.3 }}>
                       {comm.name}
@@ -864,7 +866,7 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
               <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '12px' }}>
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: '1.4rem' }}>{comm.icon || ''}</span>
+                    <Building2 size={18} color="#154734" />
                     <h3 style={{ margin: 0, fontSize: '1.18rem', fontWeight: 800 }}>
                       {comm.name} — Meetings &amp; Records
                     </h3>
