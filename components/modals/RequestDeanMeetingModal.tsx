@@ -132,6 +132,7 @@ export const RequestDeanMeetingModal: React.FC<RequestDeanMeetingModalProps> = (
       }
 
       const selectedCommittee = committeeId ? committees.find((c) => c.id === Number(committeeId)) : null;
+      const selectedTaskObj = isTaskRelated && linkedTaskId ? tasks.find((t) => t.id === Number(linkedTaskId)) : null;
 
       const payload = {
         title: title.trim(),
@@ -139,11 +140,15 @@ export const RequestDeanMeetingModal: React.FC<RequestDeanMeetingModalProps> = (
         purpose_category: purposeCategory,
         committee_id: selectedCommittee ? selectedCommittee.id : null,
         committee_name: selectedCommittee ? selectedCommittee.name : null,
+        task_id: selectedTaskObj ? selectedTaskObj.id : null,
+        task_title: selectedTaskObj ? selectedTaskObj.title : null,
         date: opt1Date,
         location,
         chair: 'Prof. Dr. Gehan Safwat (Dean)',
-        rapporteur: currentUser ? `${currentUser.title || ''} ${currentUser.full_name}`.trim() : '',
-        objective: briefingNotes.trim() || `Meeting with Prof. Dr. Gehan Safwat regarding ${title.trim()}`,
+        rapporteur: currentUser ? formatStaffDisplayName(currentUser.title, currentUser.full_name) : '',
+        objective: briefingNotes.trim() || (selectedTaskObj
+          ? `Task-related meeting with Prof. Dr. Gehan Safwat regarding "${selectedTaskObj.title}"`
+          : `Meeting with Prof. Dr. Gehan Safwat regarding ${title.trim()}`),
         attendees,
         agenda: [
           `1. Discussion led by ${currentUser?.full_name || 'Requester'}`,
@@ -267,7 +272,17 @@ export const RequestDeanMeetingModal: React.FC<RequestDeanMeetingModalProps> = (
 
             <div>
               <label className="form-label" style={{ fontWeight: 700, fontSize: '0.82rem' }}>Purpose *</label>
-              <select className="form-select" value={purposeCategory} onChange={(e) => setPurposeCategory(e.target.value)}>
+              <select
+                className="form-select"
+                value={purposeCategory}
+                onChange={(e) => {
+                  setPurposeCategory(e.target.value);
+                  if (e.target.value === 'task_related') {
+                    setIsTaskRelated(true);
+                  }
+                }}
+              >
+                <option value="task_related">Task-Related Discussion</option>
                 <option value="general">General Consultation</option>
                 <option value="presidential">Presidential Delegation</option>
                 <option value="committee">Committee Alignment</option>

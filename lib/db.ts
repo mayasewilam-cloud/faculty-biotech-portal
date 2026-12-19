@@ -1755,10 +1755,10 @@ export async function createMeeting(data: Partial<Meeting> & { title: string; cr
     const now = new Date().toISOString();
     const res = await pgExecute(
       `INSERT INTO meetings (
-        title, type, hat_id, hat_name, committee_id, committee_name, date, location, chair,
+        title, type, hat_id, hat_name, committee_id, committee_name, task_id, task_title, date, location, chair,
         rapporteur, objective, attendees, agenda, minutes_body,
-        decisions, action_items, status, created_at, created_by_id, created_by_name
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        decisions, action_items, is_dean_request, time_options, dean_notes, status, created_at, created_by_id, created_by_name
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         data.title,
         data.type || 'departmental',
@@ -1766,6 +1766,8 @@ export async function createMeeting(data: Partial<Meeting> & { title: string; cr
         data.hat_name || null,
         (data as any).committee_id || null,
         (data as any).committee_name || null,
+        (data as any).task_id || null,
+        (data as any).task_title || null,
         data.date || now,
         data.location || "Dean's Office (Building A, Room 301)",
         data.chair || data.created_by_name,
@@ -1776,6 +1778,9 @@ export async function createMeeting(data: Partial<Meeting> & { title: string; cr
         data.minutes_body || '',
         JSON.stringify(data.decisions || []),
         JSON.stringify(data.action_items || []),
+        data.is_dean_request ? 1 : 0,
+        JSON.stringify(data.time_options || []),
+        data.dean_notes || null,
         data.status || 'approved',
         now,
         data.created_by_id,
@@ -1794,6 +1799,8 @@ export async function createMeeting(data: Partial<Meeting> & { title: string; cr
     type: data.type || 'departmental',
     hat_id: data.hat_id || null,
     hat_name: data.hat_name || null,
+    task_id: (data as any).task_id || null,
+    task_title: (data as any).task_title || null,
     date: data.date || new Date().toISOString(),
     location: data.location || "Dean's Office (Building A, Room 301)",
     chair: data.chair || data.created_by_name,

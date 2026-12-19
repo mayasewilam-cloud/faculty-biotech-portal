@@ -224,6 +224,8 @@ export interface Meeting {
   hat_name?: string | null;
   committee_id?: number | null;
   committee_name?: string | null;
+  task_id?: number | null;
+  task_title?: string | null;
   date: string;
   location: string;
   chair: string;
