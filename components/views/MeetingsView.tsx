@@ -781,7 +781,7 @@ export const MeetingsView: React.FC<MeetingsViewProps> = ({
                             border: '1px solid var(--border)',
                           }}
                         >
-                          {att.name.split(' ').slice(0, 2).join(' ')}
+                          {att.name}
                         </span>
                       ))}
                       {(meeting.attendees?.length || 0) > 4 && (

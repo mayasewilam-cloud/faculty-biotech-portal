@@ -44,7 +44,7 @@ export const OFFICIAL_FACULTY_COMMITTEES: FacultyCommittee[] = [
     mandates: [],
     pillar_code: 'E',
     pillar_name: 'Quality Assurance & Institutional Accreditation',
-    icon: '🎓',
+    icon: '',
     color: '#3b82f6',
     members: []
   },
@@ -65,7 +65,7 @@ export const OFFICIAL_FACULTY_COMMITTEES: FacultyCommittee[] = [
     mandates: [],
     pillar_code: 'C',
     pillar_name: 'Academic Preparation & Examination Moderation',
-    icon: '📝',
+    icon: '',
     color: '#10b981',
     members: []
   },
@@ -86,7 +86,7 @@ export const OFFICIAL_FACULTY_COMMITTEES: FacultyCommittee[] = [
     mandates: [],
     pillar_code: 'F',
     pillar_name: 'Laboratories & Practical Training Infrastructure',
-    icon: '🧪',
+    icon: '',
     color: '#f59e0b',
     members: []
   },
@@ -107,7 +107,7 @@ export const OFFICIAL_FACULTY_COMMITTEES: FacultyCommittee[] = [
     mandates: [],
     pillar_code: 'B',
     pillar_name: 'Curriculum Benchmarking & Program Architecture',
-    icon: '📚',
+    icon: '',
     color: '#8b5cf6',
     members: []
   },
@@ -128,7 +128,7 @@ export const OFFICIAL_FACULTY_COMMITTEES: FacultyCommittee[] = [
     mandates: [],
     pillar_code: 'G',
     pillar_name: 'Scientific Research & Postgraduate Studies',
-    icon: '🔬',
+    icon: '',
     color: '#ec4899',
     members: []
   },
@@ -149,7 +149,7 @@ export const OFFICIAL_FACULTY_COMMITTEES: FacultyCommittee[] = [
     mandates: [],
     pillar_code: 'D',
     pillar_name: 'Student Academic Advising & Support Services',
-    icon: '👥',
+    icon: '',
     color: '#06b6d4',
     members: []
   },
@@ -170,7 +170,7 @@ export const OFFICIAL_FACULTY_COMMITTEES: FacultyCommittee[] = [
     mandates: [],
     pillar_code: 'A',
     pillar_name: 'Planning, Outreach & Community Engagement',
-    icon: '🌍',
+    icon: '',
     color: '#14b8a6',
     members: []
   },
@@ -191,7 +191,7 @@ export const OFFICIAL_FACULTY_COMMITTEES: FacultyCommittee[] = [
     mandates: [],
     pillar_code: 'A',
     pillar_name: 'Executive Leadership & Presidential Coordination',
-    icon: '🤝',
+    icon: '',
     color: '#8b5cf6',
     members: []
   },
@@ -212,7 +212,7 @@ export const OFFICIAL_FACULTY_COMMITTEES: FacultyCommittee[] = [
     mandates: [],
     pillar_code: 'E',
     pillar_name: 'National Accreditation & Institutional Compliance',
-    icon: '🏅',
+    icon: '',
     color: '#2563eb',
     members: []
   },

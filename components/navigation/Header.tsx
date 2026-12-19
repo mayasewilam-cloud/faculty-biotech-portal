@@ -5,7 +5,7 @@ import { User, Task, ActivityLog } from '@/types';
 import { Sun, Moon, LogOut, Smartphone, UserCheck, Key, BellRing } from 'lucide-react';
 import { NotificationCenter } from '@/components/notifications/NotificationCenter';
 import { playNotificationChime } from '@/lib/audioChime';
-import { formatStaffDisplayName } from '@/lib/permissions';
+import { formatStaffDisplayName, getStaffInitials } from '@/lib/permissions';
 
 interface HeaderProps {
   currentUser: User | null;
@@ -315,14 +315,7 @@ export const Header: React.FC<HeaderProps> = ({
                 border: '1px solid rgba(37, 99, 235, 0.25)',
               }}
             >
-              {currentUser?.full_name
-                ? currentUser.full_name
-                    .split(' ')
-                    .map((n: string) => n[0])
-                    .slice(0, 2)
-                    .join('')
-                    .toUpperCase()
-                : 'U'}
+              {getStaffInitials(currentUser?.full_name)}
             </div>
 
             {onChangePassword && (

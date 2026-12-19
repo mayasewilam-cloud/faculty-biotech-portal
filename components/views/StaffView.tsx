@@ -282,15 +282,17 @@ export const StaffView: React.FC<StaffViewProps> = ({
               </button>
             )}
 
-            <button
-              type="button"
-              className="btn btn-primary btn-sm"
-              onClick={() => onAssignTaskToMember(member.id)}
-              style={{ padding: '5px 10px', fontSize: '0.78rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}
-            >
-              <Plus size={13} />
-              <span>Assign</span>
-            </button>
+            {isDeanOrAdmin && (
+              <button
+                type="button"
+                className="btn btn-primary btn-sm"
+                onClick={() => onAssignTaskToMember(member.id)}
+                style={{ padding: '5px 10px', fontSize: '0.78rem', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '4px' }}
+              >
+                <Plus size={13} />
+                <span>Assign</span>
+              </button>
+            )}
           </div>
         </div>
       </div>

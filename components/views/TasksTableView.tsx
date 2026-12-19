@@ -672,25 +672,27 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
 
         {/* Right: Actions */}
         <div className="tasks-hero-actions" style={{ display: 'flex', alignItems: 'center', gap: '8px', zIndex: 1, flexWrap: 'wrap' }}>
-          <button
-            onClick={handleSyncSheet}
-            disabled={localSyncing}
-            className="btn btn-secondary btn-sm"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '6px',
-              fontSize: '0.78rem',
-              fontWeight: 700,
-              backgroundColor: 'rgba(16, 185, 129, 0.1)',
-              borderColor: 'rgba(16, 185, 129, 0.3)',
-              color: '#10b981',
-            }}
-            title="Fetch live directives directly from Google Sheet"
-          >
-            <RefreshCw size={14} className={localSyncing ? 'animate-spin' : ''} />
-            <span>{localSyncing ? 'Syncing...' : 'Sync Google Sheet'}</span>
-          </button>
+          {isDean && (
+            <button
+              onClick={handleSyncSheet}
+              disabled={localSyncing}
+              className="btn btn-secondary btn-sm"
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                fontSize: '0.78rem',
+                fontWeight: 700,
+                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                borderColor: 'rgba(16, 185, 129, 0.3)',
+                color: '#10b981',
+              }}
+              title="Fetch live directives directly from Google Sheet"
+            >
+              <RefreshCw size={14} className={localSyncing ? 'animate-spin' : ''} />
+              <span>{localSyncing ? 'Syncing...' : 'Sync Google Sheet'}</span>
+            </button>
+          )}
           {onOpenImportModal && isDean && (
             <button
               onClick={onOpenImportModal}
@@ -730,15 +732,6 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
           >
             <Download size={14} />
             <span>CSV</span>
-          </button>
-
-          <button
-            onClick={onNewTaskClick}
-            className="btn btn-primary btn-sm"
-            style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.78rem', fontWeight: 800, backgroundColor: '#154734', borderColor: '#1e6b4c' }}
-          >
-            <Plus size={14} />
-            <span>Upload Task</span>
           </button>
         </div>
       </div>
@@ -1274,8 +1267,14 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
                 <tr>
                   <td colSpan={10} style={{ padding: '60px 20px', textAlign: 'center', color: 'var(--text-secondary)' }}>
                     <div style={{ fontSize: '2.5rem', marginBottom: '10px' }}></div>
-                    <div style={{ fontWeight: 800, fontSize: '1.1rem', color: 'var(--text-main)' }}>No Tasks Match Your Active Filters</div>
-                    <div style={{ fontSize: '0.85rem', marginTop: '6px' }}>Try resetting your search query or switching to All Categories.</div>
+                    <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--text-main)' }}>
+                      {tasks.length === 0 ? 'No Tasks Assigned Yet' : 'No Tasks Match Your Active Filters'}
+                    </div>
+                    <div style={{ fontSize: '0.85rem', marginTop: '6px' }}>
+                      {tasks.length === 0
+                        ? 'You currently have no assigned tasks on your account.'
+                        : 'Try resetting your search query or switching to All Categories.'}
+                    </div>
                   </td>
                 </tr>
               ) : (

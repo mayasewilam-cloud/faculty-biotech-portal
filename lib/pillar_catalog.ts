@@ -6,7 +6,7 @@ export const INSTITUTIONAL_PILLARS: InstitutionalPillar[] = [
     id: 'pillar-a',
     code: 'A',
     name: 'Planning & Scheduling',
-    icon: '📅',
+    icon: '',
     color: '#3b82f6',
     description: 'Faculty scheduling, academic timetables, exam supervision, and institutional events.',
     tasks: [
@@ -106,7 +106,7 @@ export const INSTITUTIONAL_PILLARS: InstitutionalPillar[] = [
     id: 'pillar-b',
     code: 'B',
     name: 'Registration & Student Onboarding',
-    icon: '🎓',
+    icon: '',
     color: '#10b981',
     description: 'Student admissions, course selections, graduation sign-ups, and student onboarding programs.',
     tasks: [
@@ -196,7 +196,7 @@ export const INSTITUTIONAL_PILLARS: InstitutionalPillar[] = [
     id: 'pillar-c',
     code: 'C',
     name: 'Academic Preparation',
-    icon: '📚',
+    icon: '',
     color: '#8b5cf6',
     description: 'Curriculum delivery plans, syllabi alignment, exam moderation, and marking compliance.',
     tasks: [
@@ -296,7 +296,7 @@ export const INSTITUTIONAL_PILLARS: InstitutionalPillar[] = [
     id: 'pillar-d',
     code: 'D',
     name: 'Graduation Projects',
-    icon: '🔬',
+    icon: '',
     color: '#06b6d4',
     description: 'Senior research supervision, thesis evaluation, ethics approvals, and external examination.',
     tasks: [
@@ -406,7 +406,7 @@ export const INSTITUTIONAL_PILLARS: InstitutionalPillar[] = [
     id: 'pillar-e',
     code: 'E',
     name: 'Quality Assurance & Accreditation',
-    icon: '🏆',
+    icon: '',
     color: '#eab308',
     description: 'National and international accreditation compliance (NAQAAE, Greenwich UoG partnership).',
     tasks: [
@@ -456,7 +456,7 @@ export const INSTITUTIONAL_PILLARS: InstitutionalPillar[] = [
     id: 'pillar-f',
     code: 'F',
     name: 'Operations & Logistics',
-    icon: '⚙️',
+    icon: '',
     color: '#f97316',
     description: 'Laboratory supplies, animal research facility protocols, equipment calibration, and facilities.',
     tasks: [
@@ -506,7 +506,7 @@ export const INSTITUTIONAL_PILLARS: InstitutionalPillar[] = [
     id: 'pillar-g',
     code: 'G',
     name: 'Student Monitoring & Advisory',
-    icon: '👥',
+    icon: '',
     color: '#ec4899',
     description: 'Academic probation tracking, lab attendance enforcement, misconduct hearings, and medical leaves.',
     tasks: [
@@ -556,7 +556,7 @@ export const INSTITUTIONAL_PILLARS: InstitutionalPillar[] = [
     id: 'pillar-h',
     code: 'H',
     name: 'Research, Innovation & Competitions',
-    icon: '💡',
+    icon: '',
     color: '#14b8a6',
     description: 'National scientific competitions (SOLE), patent prototyping, and faculty scientific journal.',
     tasks: [
@@ -586,7 +586,7 @@ export const INSTITUTIONAL_PILLARS: InstitutionalPillar[] = [
     id: 'pillar-i',
     code: 'I',
     name: 'Communication & Public Relations',
-    icon: '📢',
+    icon: '',
     color: '#f43f5e',
     description: 'Public health awareness, scientific conferences, media coverage, and annual award celebrations.',
     tasks: [
@@ -636,7 +636,7 @@ export const INSTITUTIONAL_PILLARS: InstitutionalPillar[] = [
     id: 'pillar-j',
     code: 'J',
     name: 'Academic Documentation & Archiving',
-    icon: '📁',
+    icon: '',
     color: '#6366f1',
     description: 'Central course drives, annual faculty achievement book, bilingual translations, and exam archives.',
     tasks: [
@@ -686,7 +686,7 @@ export const INSTITUTIONAL_PILLARS: InstitutionalPillar[] = [
     id: 'pillar-k',
     code: 'K',
     name: 'Training & Staff Development',
-    icon: '🛠️',
+    icon: '',
     color: '#0284c7',
     description: 'Onboarding tutorials for junior staff, molecular wet-lab workshops, and lab technician safety certifications.',
     tasks: [
@@ -726,7 +726,7 @@ export const INSTITUTIONAL_PILLARS: InstitutionalPillar[] = [
     id: 'pillar-l',
     code: 'L',
     name: 'External Relations & Partnerships',
-    icon: '🤝',
+    icon: '',
     color: '#059669',
     description: 'National and international protocols (Vacsera, 57357 Hospital, Eva Pharma) and alumni career placement.',
     tasks: [

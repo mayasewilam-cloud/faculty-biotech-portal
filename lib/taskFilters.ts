@@ -2,13 +2,16 @@
  * Safely parse assigned_members into string[] whether it's an array, JSON string, or comma-separated string
  */
 export function parseAssignedMembers(raw: any): string[] {
+  const isValidMember = (s: string): s is string =>
+    s.length > 0 && s.toLowerCase() !== 'unassigned';
+
   if (!raw) return [];
   if (Array.isArray(raw)) {
     return raw.map((item: any) => {
       if (typeof item === 'string') return item.trim();
       if (item && typeof item === 'object') return (item.name || item.full_name || item.email || '').trim();
       return String(item || '').trim();
-    }).filter((s): s is string => s.length > 0);
+    }).filter(isValidMember);
   }
   if (typeof raw === 'string') {
     const trimmed = raw.trim();
@@ -21,11 +24,11 @@ export function parseAssignedMembers(raw: any): string[] {
             if (typeof item === 'string') return item.trim();
             if (item && typeof item === 'object') return (item.name || item.full_name || item.email || '').trim();
             return String(item || '').trim();
-          }).filter((s): s is string => s.length > 0);
+          }).filter(isValidMember);
         }
       } catch {}
     }
-    return trimmed.split(',').map((s) => s.trim()).filter((s) => s.length > 0);
+    return trimmed.split(',').map((s) => s.trim()).filter(isValidMember);
   }
   return [];
 }

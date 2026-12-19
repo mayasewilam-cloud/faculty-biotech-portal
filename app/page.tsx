@@ -2379,30 +2379,32 @@ export default function DashboardPage() {
               <span>Faculty Staff</span>
             </button>
 
-            {/* Master Audit Trail (Who did what and when) */}
-            <button
-              onClick={() => {
-                setActiveTab('logs');
-                fetchLogs();
-              }}
-              style={{
-                padding: '12px 18px',
-                background: 'none',
-                border: 'none',
-                color: activeTab === 'logs' ? 'var(--accent-blue)' : 'var(--text-secondary)',
-                borderBottom: activeTab === 'logs' ? '2px solid var(--accent-blue)' : '2px solid transparent',
-                fontWeight: 700,
-                fontSize: '0.92rem',
-                cursor: 'pointer',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                whiteSpace: 'nowrap',
-              }}
-            >
-              <History size={17} />
-              <span>Master Audit Trail</span>
-            </button>
+            {/* Master Audit Trail (Dean & Leadership only) */}
+            {isDean && (
+              <button
+                onClick={() => {
+                  setActiveTab('logs');
+                  fetchLogs();
+                }}
+                style={{
+                  padding: '12px 18px',
+                  background: 'none',
+                  border: 'none',
+                  color: activeTab === 'logs' ? 'var(--accent-blue)' : 'var(--text-secondary)',
+                  borderBottom: activeTab === 'logs' ? '2px solid var(--accent-blue)' : '2px solid transparent',
+                  fontWeight: 700,
+                  fontSize: '0.92rem',
+                  cursor: 'pointer',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                <History size={17} />
+                <span>Master Audit Trail</span>
+              </button>
+            )}
           </div>
 
           {/* Clean Primary Action */}
@@ -2501,7 +2503,7 @@ export default function DashboardPage() {
               setUpdateUrl(task.attachment_url || '');
               setUpdateDriveLink(task.drive_link || '');
               setUpdateActionPlan(task.action_plan || '');
-              setUpdateDeadline(task.deadline ? new Date(task.deadline).toISOString().split('T')[0] : '');
+              setUpdateDeadline(task.deadline ? (() => { const d = new Date(task.deadline); return isNaN(d.getTime()) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })() : '');
               setIsUpdateTaskOpen(true);
             }}
             onRequestDeanMeeting={handleTaskMeetingAction}
@@ -2792,7 +2794,7 @@ export default function DashboardPage() {
                 setUpdateStatus((task.status as any) || 'in_progress');
                 setUpdateNotes(task.completion_notes || '');
                 setUpdateUrl(task.completion_url || '');
-                setUpdateDeadline(task.deadline ? new Date(task.deadline).toISOString().split('T')[0] : '');
+                setUpdateDeadline(task.deadline ? (() => { const d = new Date(task.deadline); return isNaN(d.getTime()) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })() : '');
                 setIsUpdateTaskOpen(true);
               } else {
                 setSelectedTask(task);
@@ -3041,7 +3043,7 @@ export default function DashboardPage() {
           setUpdateUrl(t.attachment_url || '');
           setUpdateDriveLink(t.drive_link || '');
           setUpdateActionPlan(t.action_plan || '');
-          setUpdateDeadline(t.deadline ? new Date(t.deadline).toISOString().split('T')[0] : '');
+          setUpdateDeadline(t.deadline ? (() => { const d = new Date(t.deadline); return isNaN(d.getTime()) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })() : '');
           setIsUpdateTaskOpen(true);
         }}
         onDeanAcknowledge={handleDeanAcknowledge}

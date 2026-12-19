@@ -62,7 +62,7 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
   const [date, setDate] = useState(() => new Date().toISOString().split('T')[0]);
   const [location, setLocation] = useState('Faculty Conference Room (Building A)');
   const [chair, setChair] = useState(currentUser?.full_name ? `${currentUser.title || ''} ${currentUser.full_name}`.trim() : 'Prof. Dr. Gehan Safwat');
-  const [rapporteur, setRapporteur] = useState(currentUser?.full_name ? `${currentUser.title || ''} ${currentUser.full_name}`.trim() : 'Prof. Dr. Gehan Safwat');
+  const [rapporteur, setRapporteur] = useState(currentUser?.full_name ? formatStaffDisplayName(currentUser.title, currentUser.full_name) : 'Prof. Dr. Gehan Safwat');
   const [objective, setObjective] = useState('');
   const [recurrencePattern, setRecurrencePattern] = useState<'none' | 'weekly' | 'biweekly' | 'monthly'>('none');
   const [repeatCount, setRepeatCount] = useState<number>(4);
@@ -139,7 +139,7 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
       setDate(new Date().toISOString().split('T')[0]);
       setLocation('Presidential Boardroom (Building A)');
       setChair('University President');
-      setRapporteur(currentUser?.full_name ? `${currentUser.title || ''} ${currentUser.full_name}`.trim() : 'Prof. Dr. Gehan Safwat');
+      setRapporteur(currentUser?.full_name ? formatStaffDisplayName(currentUser.title, currentUser.full_name) : 'Prof. Dr. Gehan Safwat');
       setObjective('');
       setSelectedStaffIds(currentUser ? [currentUser.id] : [6496]);
       setAgendaList(['']);
@@ -463,7 +463,7 @@ export const NewMeetingModal: React.FC<NewMeetingModalProps> = ({
                     if (c) {
                       setType('committee');
                       setChair(`${c.chair_title ? c.chair_title + ' ' : ''}${c.chair_name}`.trim());
-                      setRapporteur(`${c.rapporteur_title ? c.rapporteur_title + ' ' : ''}${c.rapporteur_name}`.trim());
+                      setRapporteur(formatStaffDisplayName(c.rapporteur_title, c.rapporteur_name));
                       const memberIds = (c.members || []).map((m) => m.user_id).filter(Boolean);
                       const allIds = Array.from(new Set([c.chair_id, c.rapporteur_id, ...memberIds].filter(Boolean)));
                       if (allIds.length > 0) setSelectedStaffIds(allIds);

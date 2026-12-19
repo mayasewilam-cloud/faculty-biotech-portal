@@ -46,7 +46,9 @@ export const ManageAssigneesModal: React.FC<ManageAssigneesModalProps> = ({
       if (initial.length === 0 && task.assignee_name) {
         initial = [task.assignee_name];
       }
-      setSelectedMembers(initial.filter(Boolean));
+      setSelectedMembers(
+        initial.filter((m) => Boolean(m && m.trim() && m.trim().toLowerCase() !== 'unassigned'))
+      );
     }
   }, [task]);
 

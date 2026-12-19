@@ -257,8 +257,8 @@ export const UpdateTaskModal: React.FC<UpdateTaskModalProps> = ({
 
         {/* Submission Form */}
         <form onSubmit={onSubmit}>
-          {/* Editable Due Date for Members */}
-          {setUpdateDeadline && (
+          {/* Editable Due Date (Leadership only) */}
+          {isDean && setUpdateDeadline && (
             <div className="form-group" style={{ marginBottom: '18px' }}>
               <label className="form-label" style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                 <Calendar size={14} color="var(--accent-blue)" />
@@ -371,7 +371,9 @@ export const UpdateTaskModal: React.FC<UpdateTaskModalProps> = ({
           {/* Text Description of Work Done */}
           <div className="form-group">
             <label className="form-label">
-              Describe What You Did (Private to Prof. Dr. Gehan Safwat) *
+              {isDean
+                ? 'Executive Progress Notes / Review Update *'
+                : 'Describe What You Did (Private to Prof. Dr. Gehan Safwat) *'}
             </label>
             <textarea
               className="form-textarea"

@@ -151,44 +151,45 @@ export const CommitteesView: React.FC<CommitteesViewProps> = ({
                 </button>
             )}
 
-            <button
-              className="btn btn-secondary"
-              onClick={() => onOpenCreateCommittee('delegation')}
-              style={{
-                padding: '9px 15px',
-                fontWeight: 700,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '7px',
-                fontSize: '0.85rem',
-                color: '#a855f7',
-                borderColor: 'rgba(168, 85, 247, 0.4)',
-                backgroundColor: 'rgba(168, 85, 247, 0.08)',
-              }}
-              title="Add a Presidential Delegation team for a specific topic"
-            >
-              <span>Add Delegation Team</span>
-            </button>
+            {isDeanOrAdmin && (
+              <>
+                <button
+                  className="btn btn-secondary"
+                  onClick={() => onOpenCreateCommittee('delegation')}
+                  style={{
+                    padding: '9px 15px',
+                    fontWeight: 700,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '7px',
+                    fontSize: '0.85rem',
+                    color: '#a855f7',
+                    borderColor: 'rgba(168, 85, 247, 0.4)',
+                    backgroundColor: 'rgba(168, 85, 247, 0.08)',
+                  }}
+                  title="Add a Presidential Delegation team for a specific topic"
+                >
+                  <span>Add Delegation Team</span>
+                </button>
 
-            <button
-              className="btn btn-primary"
-              onClick={() => onOpenCreateCommittee('standing')}
-              style={{
-                background: 'linear-gradient(135deg, #3b82f6, #1d4ed8)',
-                borderColor: '#2563eb',
-                boxShadow: '0 4px 16px rgba(59, 130, 246, 0.35)',
-                padding: '9px 16px',
-                fontWeight: 700,
-                display: 'flex',
-                alignItems: 'center',
-                gap: '8px',
-                fontSize: '0.85rem'
-              }}
-              title="Add a committee if it is not listed"
-            >
-              <Plus size={16} />
-              <span>Add Committee</span>
-            </button>
+                <button
+                  className="btn btn-primary"
+                  onClick={() => onOpenCreateCommittee('standing')}
+                  style={{
+                    padding: '9px 16px',
+                    fontWeight: 700,
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    fontSize: '0.85rem'
+                  }}
+                  title="Add a committee if it is not listed"
+                >
+                  <Plus size={16} />
+                  <span>Add Committee</span>
+                </button>
+              </>
+            )}
           </div>
         </div>
 

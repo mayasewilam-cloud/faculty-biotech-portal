@@ -76,3 +76,18 @@ export function formatStaffDisplayName(title?: string | null, fullName?: string 
   }
   return `${cleanTitle} ${cleanName}`;
 }
+
+/**
+ * Extracts 2-letter personal initials after stripping academic titles
+ * (e.g., "Prof. Dr. Gehan Safwat" -> "GS", "TA. Hala Moataz" -> "HM").
+ */
+export function getStaffInitials(fullName?: string | null): string {
+  const cleaned = (fullName || '')
+    .replace(/^(prof\.?\s*dr\.?|assoc\.?\s*prof\.?|asst\.?\s*prof\.?|prof\.?|dr\.?|la\.?|ta\.?|ra\.?|eng\.?|ms\.?|mrs\.?|mr\.?)\s+/gi, '')
+    .replace(/^(prof\.?\s*dr\.?|dr\.?|la\.?|ta\.?|eng\.?|ms\.?|mr\.?)\s+/gi, '')
+    .trim();
+  const parts = cleaned.split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return 'FM';
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+}
