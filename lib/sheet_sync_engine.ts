@@ -4,7 +4,7 @@ import path from 'node:path';
 import { createSheetsClient, getGoogleSheetsConfig, isGoogleSheetsConfigured } from './google_auth';
 import { loadStateFromDisk, saveStateToDisk, FacultyPersistedState } from './storage';
 import { INITIAL_STAFF_SEED, QUADRUPLET_ALIASES } from './staff_seed';
-import { execute } from './db';
+import { execute, queryAll } from './db';
 import { FALL_2026_TASKS } from './fall_2026_seed_tasks';
 
 export interface SheetTaskMapping {
@@ -367,11 +367,18 @@ export async function executeBidirectionalSync(
       };
     }
 
-    const tasks: any[] = (Array.isArray(g.__memoryTasks) && g.__memoryTasks.length > 0)
-      ? g.__memoryTasks
-      : (Array.isArray(state.tasks) && state.tasks.length > 0)
-        ? state.tasks
-        : JSON.parse(JSON.stringify(FALL_2026_TASKS));
+    let dbTasks: any[] = [];
+    try {
+      dbTasks = (await queryAll('SELECT * FROM tasks WHERE parent_task_id IS NULL')) as any[];
+    } catch {}
+
+    const tasks: any[] = dbTasks.length > 0
+      ? dbTasks
+      : (Array.isArray(g.__memoryTasks) && g.__memoryTasks.length > 0)
+        ? g.__memoryTasks
+        : (Array.isArray(state.tasks) && state.tasks.length > 0)
+          ? state.tasks
+          : JSON.parse(JSON.stringify(FALL_2026_TASKS));
     const mappings: SheetTaskMapping[] = g.__sheetMappings || state.sheet_mappings || [];
     const syncLogs: SheetSyncLog[] = g.__sheetSyncLogs || state.sheet_sync_logs || [];
     const recordedConflicts: SyncConflict[] = g.__sheetConflicts || state.sheet_conflicts || [];
@@ -437,32 +444,39 @@ export async function executeBidirectionalSync(
             const csvRes = await fetch(csvUrl, { cache: 'no-store' });
             if (csvRes.ok) {
               const text = await csvRes.text();
-              rows = text
-                .split(/\r?\n/)
-                .filter(Boolean)
-                .map(line => {
-                  const cells: string[] = [];
-                  let current = '';
-                  let inQuotes = false;
-                  for (let i = 0; i < line.length; i++) {
-                    const ch = line[i];
-                    if (ch === '"') {
-                      if (inQuotes && line[i + 1] === '"') {
-                        current += '"';
-                        i++;
-                      } else {
-                        inQuotes = !inQuotes;
-                      }
-                    } else if (ch === ',' && !inQuotes) {
-                      cells.push(current.trim());
-                      current = '';
-                    } else {
-                      current += ch;
-                    }
+              const parsedGrid: string[][] = [];
+              let currentRow: string[] = [];
+              let currentCell = '';
+              let inQuotes = false;
+              for (let i = 0; i < text.length; i++) {
+                const ch = text[i];
+                if (ch === '"') {
+                  if (inQuotes && text[i + 1] === '"') {
+                    currentCell += '"';
+                    i++;
+                  } else {
+                    inQuotes = !inQuotes;
                   }
-                  cells.push(current.trim());
-                  return cells;
-                });
+                } else if (ch === ',' && !inQuotes) {
+                  currentRow.push(currentCell.trim());
+                  currentCell = '';
+                } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+                  if (ch === '\r' && text[i + 1] === '\n') i++;
+                  currentRow.push(currentCell.trim());
+                  if (currentRow.some((c) => c !== '')) {
+                    parsedGrid.push(currentRow);
+                  }
+                  currentRow = [];
+                  currentCell = '';
+                } else {
+                  currentCell += ch;
+                }
+              }
+              currentRow.push(currentCell.trim());
+              if (currentRow.some((c) => c !== '')) {
+                parsedGrid.push(currentRow);
+              }
+              rows = parsedGrid;
             }
           } catch (fetchErr: any) {
             errors.push(`Fallback fetch for tab "${tab.title}" failed: ${fetchErr.message}`);
@@ -471,11 +485,14 @@ export async function executeBidirectionalSync(
 
         if (rows.length <= 1) continue;
 
-        // Locate header row
+        // Locate header row (require both "task" and a companion column so banner rows are skipped)
         let headerRowIdx = 0;
-        for (let r = 0; r < Math.min(rows.length, 5); r++) {
+        for (let r = 0; r < Math.min(rows.length, 10); r++) {
           const joined = rows[r].join(' ').toLowerCase();
-          if (joined.includes('task') || joined.includes('priority')) {
+          if (
+            joined.includes('task') &&
+            (joined.includes('priority') || joined.includes('status') || joined.includes('owner') || joined.includes('due'))
+          ) {
             headerRowIdx = r;
             break;
           }
@@ -616,6 +633,31 @@ export async function executeBidirectionalSync(
                   matchingTask.dean_acknowledged = 1;
                   matchingTask.completed_at = matchingTask.completed_at || new Date().toISOString();
                 }
+                try {
+                  await execute(
+                    `UPDATE tasks
+                     SET priority = ?, deadline = ?, start_date = ?, due_time = ?,
+                         task_owner_name = ?, status = ?,
+                         completion_notes = COALESCE(?, completion_notes),
+                         received_by = COALESCE(?, received_by),
+                         dean_acknowledged = ?,
+                         updated_at = ?
+                     WHERE id = ?`,
+                    [
+                      mappedPriority,
+                      deadline,
+                      matchingTask.start_date || null,
+                      matchingTask.due_time || null,
+                      matchingTask.task_owner_name || null,
+                      mappedStatus,
+                      rawComment || null,
+                      rawReceived || null,
+                      matchingTask.dean_acknowledged ? 1 : 0,
+                      matchingTask.updated_at,
+                      matchingTask.id,
+                    ]
+                  );
+                } catch {}
               }
               recordsUpdated++;
             } else {
@@ -683,9 +725,46 @@ export async function executeBidirectionalSync(
             };
 
             if (!dryRun) {
+              try {
+                const insertRes = await execute(
+                  `INSERT INTO tasks (
+                    tr, title, description, assigned_by_id, assigned_to_id, department, category,
+                    priority, deadline, start_date, due_time, status, dean_acknowledged,
+                    comment_type, completion_notes, received_by, task_owner_id, task_owner_name,
+                    assigned_members, requires_dean_approval, responsibility_model, source,
+                    created_at, updated_at
+                  ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, 'standard', 'sheet', ?, ?)`,
+                  [
+                    rawTr ? Number(rawTr) : null,
+                    rawTitle,
+                    `Synchronized from academic follow-up tracker (${tab.title.trim()}).`,
+                    6496,
+                    assignee.id,
+                    assignee.department || tab.title.trim(),
+                    tab.title.trim(),
+                    mappedPriority,
+                    deadline,
+                    startDate || new Date().toISOString().slice(0, 10),
+                    rawDueTime || 'Not Specified',
+                    mappedStatus,
+                    mappedStatus === 'done' ? 1 : 0,
+                    rawComment || null,
+                    rawComment || null,
+                    rawReceived || 'Prof. Dr. Gehan Safwat',
+                    assignee.id,
+                    rawOwner || assignee.name,
+                    rawOwner ? JSON.stringify([rawOwner]) : JSON.stringify([assignee.name]),
+                    newTaskRecord.created_at,
+                    newTaskRecord.updated_at,
+                  ]
+                );
+                if (insertRes?.lastInsertRowid) {
+                  newTaskRecord.id = Number(insertRes.lastInsertRowid);
+                }
+              } catch {}
               tasks.push(newTaskRecord);
               mappings.push({
-                portal_task_id: newTaskId,
+                portal_task_id: newTaskRecord.id,
                 spreadsheet_id: spreadsheetId,
                 sheet_name: tab.title,
                 sheet_gid: String(tab.sheetId),

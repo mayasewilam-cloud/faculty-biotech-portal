@@ -116,11 +116,18 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
   const [manageAssigneesTask, setManageAssigneesTask] = useState<Task | null>(null);
   const [selectedStatus, setSelectedStatus] = useState<string>(statusFilter || 'all');
   const [localSyncing, setLocalSyncing] = useState(false);
+  const DEFAULT_FOLLOW_UP_SHEET_URL =
+    'https://docs.google.com/spreadsheets/d/18ptos5jsQWknMQUy9AEjhhyAlCvmlU_LreOlHALGUcA/edit?usp=sharing';
+
   const [sheetLinkInput, setSheetLinkInput] = useState<string>(() => {
     if (typeof window !== 'undefined') {
-      return localStorage.getItem('faculty_target_sheet_url') || 'https://docs.google.com/spreadsheets/d/1GefF-4biP4ihch2sDOTfbr_FgURMbrelnaUbT7P96JE/edit?usp=sharing';
+      const saved = localStorage.getItem('faculty_target_sheet_url');
+      if (saved && !saved.includes('1GefF-4biP4ihch2sDOTfbr_FgURMbrelnaUbT7P96JE')) {
+        return saved;
+      }
+      return DEFAULT_FOLLOW_UP_SHEET_URL;
     }
-    return 'https://docs.google.com/spreadsheets/d/1GefF-4biP4ihch2sDOTfbr_FgURMbrelnaUbT7P96JE/edit?usp=sharing';
+    return DEFAULT_FOLLOW_UP_SHEET_URL;
   });
 
   const extractSpreadsheetId = (urlOrId: string): string | undefined => {
@@ -553,21 +560,23 @@ export const TasksTableView: React.FC<TasksTableViewProps> = ({
       <div
         className="tasks-hero-banner"
         style={{
-          background: 'linear-gradient(135deg, #072618 0%, #154734 50%, #0c3322 100%)',
+          background: 'linear-gradient(135deg, #072618 0%, #154734 55%, #0c3322 100%)',
           color: '#ffffff',
-          borderRadius: '16px',
-          padding: '20px 24px',
+          borderRadius: '18px',
+          padding: '22px 24px',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
-          border: '1px solid #1e6b4c',
-          boxShadow: '0 8px 24px rgba(7, 38, 24, 0.45)',
+          flexWrap: 'wrap',
+          gap: '16px',
+          border: '1px solid rgba(255, 255, 255, 0.12)',
+          boxShadow: '0 10px 28px rgba(7, 38, 24, 0.28)',
           position: 'relative',
           overflow: 'hidden',
         }}
       >
         {/* Left: MSA University Crest & Typography */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '14px', zIndex: 1 }}>
+        <div className="tasks-hero-brand" style={{ display: 'flex', alignItems: 'center', gap: '14px', zIndex: 1 }}>
           <div
             style={{
               width: '52px',

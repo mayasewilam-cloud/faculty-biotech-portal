@@ -5,6 +5,7 @@ import { User, Task, ActivityLog } from '@/types';
 import { Sun, Moon, LogOut, Smartphone, UserCheck, Key, BellRing } from 'lucide-react';
 import { NotificationCenter } from '@/components/notifications/NotificationCenter';
 import { playNotificationChime } from '@/lib/audioChime';
+import { formatStaffDisplayName } from '@/lib/permissions';
 
 interface HeaderProps {
   currentUser: User | null;
@@ -195,11 +196,24 @@ export const Header: React.FC<HeaderProps> = ({
             }}
           >
             <span style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--text-main)' }}>
-              {currentUser?.full_name || 'Faculty Member'}
+              {formatStaffDisplayName(currentUser?.title, currentUser?.full_name) || 'Faculty Member'}
             </span>
-            <span style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-              ({currentUser?.title || currentUser?.role || 'Staff'})
-            </span>
+            {(currentUser?.role === 'dean' || currentUser?.role === 'vice_dean' || currentUser?.role === 'admin') && (
+              <span
+                style={{
+                  fontSize: '0.68rem',
+                  fontWeight: 700,
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.04em',
+                  padding: '2px 6px',
+                  borderRadius: '999px',
+                  background: 'rgba(21, 71, 52, 0.12)',
+                  color: '#154734',
+                }}
+              >
+                {currentUser.role === 'vice_dean' ? 'Vice Dean' : currentUser.role}
+              </span>
+            )}
           </div>
 
           {/* Direct Mobile Phone Notification Button */}

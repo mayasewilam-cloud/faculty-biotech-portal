@@ -1822,3 +1822,49 @@ table.custom-table tr:last-child td, table.table tr:last-child td {
   color: var(--accent-blue);
   background: rgba(59, 130, 246, 0.12);
 }
+
+
+/* ── Executive Visual Polish & Mobile Cleanliness ── */
+.card,
+.kpi-card {
+  border-radius: 16px !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #154734 0%, #1e6b4c 100%) !important;
+  border-color: #154734 !important;
+  box-shadow: 0 4px 12px rgba(21, 71, 52, 0.22);
+  transition: transform 0.14s ease, box-shadow 0.14s ease, opacity 0.14s ease;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(21, 71, 52, 0.3);
+}
+
+@media (max-width: 768px) {
+  .desktop-primary-tabs {
+    display: none !important;
+  }
+
+  .tasks-hero-brand {
+    display: none !important;
+  }
+
+  .tasks-hero-banner {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    text-align: center !important;
+    padding: 18px 16px !important;
+  }
+
+  .tasks-hero-banner > div {
+    justify-content: center !important;
+  }
+}

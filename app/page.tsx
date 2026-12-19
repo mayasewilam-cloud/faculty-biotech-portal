@@ -2151,6 +2151,7 @@ export default function DashboardPage() {
         >
           {/* Primary Tabs */}
           <div
+            className="desktop-primary-tabs"
             style={{
               display: 'flex',
               alignItems: 'center',
