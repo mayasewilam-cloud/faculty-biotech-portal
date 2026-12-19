@@ -308,9 +308,8 @@ export const DeanOverviewView: React.FC<DeanOverviewViewProps> = ({
       </div>
 
       {/* ── 1. EXECUTIVE 6 KPI METRICS TILES (HIGH CONTRAST & READABLE FONTS) ── */}
-      <div style={{
+      <div className="overview-kpi-grid" style={{
         display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
         gap: '16px'
       }}>
         {/* 1. TOTAL TASKS UPLOADED */}

@@ -141,7 +141,7 @@ export const AccreditationQAView: React.FC<AccreditationQAViewProps> = ({
               onClick={() => setCategoryFilter('quality_assurance')}
               style={{ fontWeight: 700, padding: '7px 14px' }}
             >
-              ✅ Quality Assurance Team
+              Quality Assurance Team
             </button>
           </div>
 
@@ -359,7 +359,7 @@ export const AccreditationQAView: React.FC<AccreditationQAViewProps> = ({
                   <div>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', flexWrap: 'wrap', marginBottom: '6px' }}>
                       <span style={{ fontSize: '0.72rem', fontWeight: 800, padding: '2px 8px', borderRadius: '999px', background: isQA ? 'rgba(16,185,129,0.14)' : 'rgba(37,99,235,0.14)', color: badgeColor }}>
-                        {isQA ? '✅ Quality Assurance' : 'National Accreditation'}
+                        {isQA ? 'Quality Assurance' : 'National Accreditation'}
                       </span>
                       <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
                         {session.date ? new Date(session.date).toLocaleDateString() : 'TBD'}

@@ -181,8 +181,8 @@ export function calculateTaskMetrics(
   const totalCount = topTasks.length;
   const awaitingDeanReviewCount = topTasks.filter((t) => isTaskAwaitingDeanReview(t)).length;
   const doneCount = topTasks.filter((t) => t.status === 'done' && !isTaskAwaitingDeanReview(t)).length;
-  const inProgressCount = topTasks.filter((t) => t.status === 'in_progress').length;
   const overdueCount = topTasks.filter((t) => isTaskOverdue(t, now)).length;
+  const inProgressCount = topTasks.filter((t) => t.status === 'in_progress' && !isTaskOverdue(t, now)).length;
   const pendingCount = topTasks.filter((t) => t.status === 'pending' && !isTaskOverdue(t, now)).length;
   const revisionRequestedCount = topTasks.filter((t) => t.status === 'revision_requested').length;
   const completionRate = totalCount > 0 ? Math.round((doneCount / totalCount) * 100) : 0;
